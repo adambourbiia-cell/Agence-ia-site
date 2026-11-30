@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070a1f; }
+      #root { width: 100%; height: 100%; position: relative; background: #070a1f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="156.024" data-width="1080" data-height="1920">
+      <div id="slot-world" class="clip" data-composition-id="world" data-composition-src="compositions/world.html" data-track-kind="graphics" data-start="0" data-duration="156.024" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-s1" class="clip" data-composition-id="s1" data-composition-src="compositions/s1.html" data-track-kind="graphics" data-start="0" data-duration="20.44" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s2" class="clip" data-composition-id="s2" data-composition-src="compositions/s2.html" data-track-kind="graphics" data-start="20.44" data-duration="26.66" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s3" class="clip" data-composition-id="s3" data-composition-src="compositions/s3.html" data-track-kind="graphics" data-start="47.1" data-duration="14.8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s4" class="clip" data-composition-id="s4" data-composition-src="compositions/s4.html" data-track-kind="graphics" data-start="61.9" data-duration="21.1" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s5" class="clip" data-composition-id="s5" data-composition-src="compositions/s5.html" data-track-kind="graphics" data-start="83" data-duration="10.6" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s6" class="clip" data-composition-id="s6" data-composition-src="compositions/s6.html" data-track-kind="graphics" data-start="93.6" data-duration="18.85" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s7" class="clip" data-composition-id="s7" data-composition-src="compositions/s7.html" data-track-kind="graphics" data-start="112.45" data-duration="13.15" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s8" class="clip" data-composition-id="s8" data-composition-src="compositions/s8.html" data-track-kind="graphics" data-start="125.6" data-duration="15.8" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <div id="slot-s9" class="clip" data-composition-id="s9" data-composition-src="compositions/s9.html" data-track-kind="graphics" data-start="141.4" data-duration="14.624" data-track-index="1" data-width="1080" data-height="1920"></div>
+      <audio id="song" src="assets/audio/song.mp3" data-start="0" data-duration="156.024" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

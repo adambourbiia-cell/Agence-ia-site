@@ -1,0 +1,9 @@
+node_modules/
+.hyperframes/
+portrait/.hyperframes/
+snapshots/
+renders/*
+!renders/clip-16x9.mp4
+!renders/clip-9x16.mp4
+transcribe.log
+audio-err.log

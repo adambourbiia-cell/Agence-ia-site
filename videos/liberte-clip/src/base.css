@@ -1,0 +1,41 @@
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "League Gothic", sans-serif;
+}
+.cam {
+  --ink: #ffffff;
+  --acc: #ffb23f;
+  --shadow: 0 6px 40px rgba(4, 4, 20, 0.55);
+  color: var(--ink);
+}
+.cam.light {
+  --ink: #1b1033;
+  --acc: #e23d1f;
+  --shadow: 0 6px 34px rgba(255, 240, 210, 0.55);
+}
+#root * { box-sizing: border-box; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.layer { position: absolute; inset: 0; }
+.lyr { position: absolute; inset: 0; }
+.grp {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-shadow: var(--shadow);
+  will-change: transform, opacity, filter;
+}
+.grp .ln { display: block; }
+.grp .wm { display: inline-block; }
+.grp.sub .wm { overflow: hidden; padding: 0.04em 0.02em 0.1em; margin: -0.04em -0.02em -0.1em; vertical-align: bottom; }
+.grp .w { display: inline-block; transform-origin: 50% 60%; }
+.grp .w.em { color: var(--acc); }
+.grp.hero { line-height: 1; letter-spacing: -0.01em; }
+.grp.hero .ch { display: inline-block; }
+.grp.sub { letter-spacing: 0.06em; }
+.motif { position: absolute; inset: 0; }

@@ -1,0 +1,596 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "League Gothic", sans-serif;
+}
+.cam {
+  --ink: #ffffff;
+  --acc: #ffb23f;
+  --shadow: 0 6px 40px rgba(4, 4, 20, 0.55);
+  color: var(--ink);
+}
+.cam.light {
+  --ink: #1b1033;
+  --acc: #e23d1f;
+  --shadow: 0 6px 34px rgba(255, 240, 210, 0.55);
+}
+#root * { box-sizing: border-box; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.layer { position: absolute; inset: 0; }
+.lyr { position: absolute; inset: 0; }
+.grp {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-shadow: var(--shadow);
+  will-change: transform, opacity, filter;
+}
+.grp .ln { display: block; }
+.grp .wm { display: inline-block; }
+.grp.sub .wm { overflow: hidden; padding: 0.04em 0.02em 0.1em; margin: -0.04em -0.02em -0.1em; vertical-align: bottom; }
+.grp .w { display: inline-block; transform-origin: 50% 60%; }
+.grp .w.em { color: var(--acc); }
+.grp.hero { line-height: 1; letter-spacing: -0.01em; }
+.grp.hero .ch { display: inline-block; }
+.grp.sub { letter-spacing: 0.06em; }
+.motif { position: absolute; inset: 0; }
+
+
+.chain { position: absolute; left: 0; top: 0; overflow: visible; }
+.chain rect { fill: none; stroke: #c9cde0; stroke-width: 9; }
+
+.cam.light .chain rect { stroke: #4a3f5e; }
+.feet { position: absolute; inset: 0; }
+.foot { position: absolute; left: 0; top: 0; width: 120px; height: 190px; margin: -95px 0 0 -60px; }
+.foot path, .foot ellipse { fill: var(--acc); }
+.dust { position: absolute; left: 0; top: 0; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border: 5px solid var(--acc); }
+
+      </style>
+      <div id="root" data-composition-id="s5" data-width="1920" data-height="1080" data-duration="10.6">
+<div class="cam"><div class="motif"><svg class="chain"><g class="cl"></g><g class="cr"></g></svg>
+<div class="feet"></div></div><div class="lyr"></div></div>
+      </div>
+      <script>
+// Shared, deterministic motion helpers. Inlined into every scene by tools/build.mjs.
+// Everything is a pure function of scene time t (seconds) — no clocks, no randomness.
+window.VX = window.VX || (function () {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, t0, t1) => (t1 <= t0 ? (t >= t1 ? 1 : 0) : clamp((t - t0) / (t1 - t0)));
+  const E = {
+    lin: (p) => p,
+    outCubic: (p) => 1 - Math.pow(1 - p, 3),
+    inCubic: (p) => p * p * p,
+    inOutCubic: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    outQuart: (p) => 1 - Math.pow(1 - p, 4),
+    outExpo: (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)),
+    inExpo: (p) => (p <= 0 ? 0 : Math.pow(2, 10 * p - 10)),
+    inOutExpo: (p) =>
+      p <= 0 ? 0 : p >= 1 ? 1 : p < 0.5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2,
+    inOutSine: (p) => -(Math.cos(Math.PI * p) - 1) / 2,
+  };
+  const tw = (t, t0, t1, a, b, ease = E.outCubic) => lerp(a, b, ease(prog(t, t0, t1)));
+
+  // Closed-form step response of a damped spring (unit step at tau = 0).
+  function step(tau, f, z) {
+    if (tau <= 0) return 0;
+    const w = 2 * Math.PI * f;
+    if (z >= 1) return 1 - Math.exp(-w * tau) * (1 + w * tau);
+    const wd = w * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w * tau) * (Math.cos(wd * tau) + ((z * w) / wd) * Math.sin(wd * tau));
+  }
+  // Spring through a list of target changes: keys = [[t0, v0], [t1, v1], ...].
+  // Value = v0 + sum of (vi - v(i-1)) * step(t - ti): one step response per target change.
+  function spring(t, keys, f = 2.4, z = 0.74) {
+    let v = keys[0][1];
+    for (let i = 1; i < keys.length; i++) v += (keys[i][1] - keys[i - 1][1]) * step(t - keys[i][0], f, z);
+    return v;
+  }
+  // Spring 0 -> 1 starting at t0.
+  const sp = (t, t0, f = 2.4, z = 0.74) => step(t - t0, f, z);
+
+  // Seeded PRNG (mulberry32) for deterministic scatter.
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let r = Math.imul(a ^ (a >>> 15), 1 | a);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const set = (el, css) => {
+    if (!el) return;
+    for (const k in css) {
+      if (k.startsWith("--")) el.style.setProperty(k, css[k]);
+      else el.style[k] = css[k];
+    }
+  };
+  const tf = (el, s) => el && (el.style.transform = s);
+  const op = (el, v) => el && (el.style.opacity = String(clamp(v)));
+
+  // Split an element's words into mask-reveal structures: <span.mw><span.mwi>word</span></span>
+  function splitWords(el) {
+    const parts = [];
+    const walk = (node, cls) => {
+      for (const child of Array.from(node.childNodes)) {
+        if (child.nodeType === 3) {
+          child.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) parts.push({ space: true });
+            else parts.push({ w, cls });
+          });
+        } else if (child.nodeType === 1) {
+          walk(child, (cls ? cls + " " : "") + (child.className || ""));
+        }
+      }
+    };
+    walk(el, "");
+    el.innerHTML = "";
+    const words = [];
+    parts.forEach((p) => {
+      if (p.space) {
+        el.appendChild(document.createTextNode(" "));
+        return;
+      }
+      const mw = document.createElement("span");
+      mw.className = "mw";
+      const mwi = document.createElement("span");
+      mwi.className = "mwi" + (p.cls ? " " + p.cls : "");
+      mwi.textContent = p.w;
+      mw.appendChild(mwi);
+      el.appendChild(mw);
+      words.push(mwi);
+    });
+    return words;
+  }
+  // Mask reveal: word rises from below a cut line. times[i] = start time of word i.
+  function revealWords(words, t, times, dur = 0.42) {
+    words.forEach((w, i) => {
+      const t0 = times[Math.min(i, times.length - 1)];
+      const p = sp(t, t0, 2.6, 0.78);
+      tf(w, `translate3d(0, ${(1 - p) * 112}%, 0) rotate(${(1 - clamp(p)) * 4}deg)`);
+      w.style.opacity = t < t0 ? "0" : "1";
+    });
+  }
+  // Exit: words drop/rise away.
+  function hideWords(words, t, t0, stagger = 0.02) {
+    words.forEach((w, i) => {
+      const p = E.inCubic(prog(t, t0 + i * stagger, t0 + i * stagger + 0.3));
+      if (p > 0) tf(w, `translate3d(0, ${-p * 112}%, 0)`);
+    });
+  }
+
+  // Text Rotate: swaps words letter by letter. Builds stacked layers inside `el`.
+  function rotator(el, words, opts = {}) {
+    el.innerHTML = "";
+    el.classList.add("rot");
+    el.setAttribute("data-layout-allow-overlap", ""); // stacked letter layers are intentional
+    const layers = words.map((w) => {
+      const lay = document.createElement("span");
+      lay.className = "rot-layer";
+      const letters = Array.from(w).map((ch) => {
+        const m = document.createElement("span");
+        m.className = "rot-m";
+        const l = document.createElement("span");
+        l.className = "rot-l";
+        l.textContent = ch === " " ? " " : ch;
+        m.appendChild(l);
+        lay.appendChild(m);
+        return l;
+      });
+      el.appendChild(lay);
+      return { lay, letters, width: 0 };
+    });
+    let measured = false;
+    const measure = () => {
+      layers.forEach((L, i) => (L.width = textW(words[i].replace(/ /g, "\u00a0"), el)));
+      measured = layers.every((L) => L.width > 0);
+    };
+    const stg = opts.stagger ?? 0.028;
+    const d = opts.dur ?? 0.34;
+    // times[i] = time word i becomes current (times[0] is its entry time, may be -1 for "already there").
+    function render(t, times) {
+      if (!measured) measure();
+      let cur = 0;
+      for (let i = 0; i < times.length; i++) if (t >= times[i]) cur = i;
+      layers.forEach((L, i) => {
+        const tin = times[i];
+        const tout = i + 1 < times.length ? times[i + 1] : 1e9;
+        L.letters.forEach((l, k) => {
+          const pin = tin < 0 ? 1 : E.outCubic(prog(t, tin + k * stg, tin + k * stg + d));
+          const pout = E.inCubic(prog(t, tout + k * stg, tout + k * stg + d * 0.8));
+          const y = (1 - pin) * 105 - pout * 105;
+          l.style.transform = `translate3d(0, ${y}%, 0)`;
+          l.style.opacity = pin > 0 && pout < 1 ? "1" : "0";
+        });
+      });
+      // width follows the current word with a spring
+      const keys = [[0, layers[0].width]];
+      for (let i = 1; i < times.length; i++) keys.push([times[i], layers[i].width]);
+      el.style.width = spring(t, keys, 2.8, 0.8).toFixed(2) + "px";
+      return cur;
+    }
+    return { measure, render, layers };
+  }
+
+  // Border Beam: a light blob travelling around a rounded rect, masked to the border ring.
+  function beam(host, opts = {}) {
+    const ring = document.createElement("div");
+    ring.className = "beam";
+    ring.setAttribute("data-layout-allow-overflow", "");
+    if (opts.radius != null) ring.style.borderRadius = opts.radius + "px";
+    const dot = document.createElement("div");
+    dot.className = "beam-dot";
+    if (opts.size) set(dot, { width: opts.size + "px", height: opts.size + "px", margin: `${-opts.size / 2}px 0 0 ${-opts.size / 2}px` });
+    ring.appendChild(dot);
+    host.appendChild(ring);
+    let W = 0, H = 0;
+    const R = opts.radius ?? 20;
+    const measure = () => {
+      W = host.offsetWidth;
+      H = host.offsetHeight;
+    };
+    function point(u) {
+      // u in [0,1) along a rounded-rect perimeter, clockwise from top-left straight segment
+      const r = Math.min(R, W / 2, H / 2);
+      const sx = W - 2 * r, sy = H - 2 * r, arc = (Math.PI * r) / 2;
+      const P = 2 * sx + 2 * sy + 4 * arc;
+      let d = (((u % 1) + 1) % 1) * P;
+      const segs = [
+        [sx, (q) => [r + q, 0]],
+        [arc, (q) => { const a = -Math.PI / 2 + (q / arc) * (Math.PI / 2); return [W - r + r * Math.cos(a), r + r * Math.sin(a)]; }],
+        [sy, (q) => [W, r + q]],
+        [arc, (q) => { const a = (q / arc) * (Math.PI / 2); return [W - r + r * Math.cos(a), H - r + r * Math.sin(a)]; }],
+        [sx, (q) => [W - r - q, H]],
+        [arc, (q) => { const a = Math.PI / 2 + (q / arc) * (Math.PI / 2); return [r + r * Math.cos(a), H - r + r * Math.sin(a)]; }],
+        [sy, (q) => [0, H - r - q]],
+        [arc, (q) => { const a = Math.PI + (q / arc) * (Math.PI / 2); return [r + r * Math.cos(a), r + r * Math.sin(a)]; }],
+      ];
+      for (const [len, f] of segs) {
+        if (d <= len) return f(d);
+        d -= len;
+      }
+      return [r, 0];
+    }
+    function render(t, speed = 0.42, phase = 0, alpha = 1) {
+      if (!W) measure();
+      const [x, y] = point(t * speed + phase);
+      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      ring.style.opacity = String(alpha);
+    }
+    return { render, measure, ring };
+  }
+
+  // Layout-independent text width (canvas) — works even while the slot is hidden.
+  const _cv = document.createElement("canvas").getContext("2d");
+  function textW(text, el) {
+    const cs = getComputedStyle(el);
+    _cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ls = parseFloat(cs.letterSpacing) || 0;
+    return _cv.measureText(text).width + ls * Array.from(text).length;
+  }
+
+  // Deterministic looping offset (marquee).
+  const loop = (t, speed, len) => (((t * speed) % len) + len) % len;
+
+  // Render clock: a property setter tweened by the paused GSAP timeline calls render(t)
+  // on every seek, so the whole scene state is a pure function of time.
+  function clock(tl, dur, render) {
+    let cur = -1;
+    const proxy = {};
+    Object.defineProperty(proxy, "t", {
+      get: () => cur,
+      set: (v) => {
+        cur = v;
+        render(v);
+      },
+    });
+    tl.fromTo(proxy, { t: 0 }, { t: dur, duration: dur, ease: "none" }, 0);
+    render(0);
+    return tl;
+  }
+
+  async function ready(fonts) {
+    try {
+      await Promise.all(
+        (fonts || ['800 100px "Syne"', '700 100px "Syne"', '400 40px "Inter"', '600 40px "Inter"']).map((f) => document.fonts.load(f)),
+      );
+      await document.fonts.ready;
+    } catch (e) {}
+  }
+
+  return { textW, clamp, lerp, prog, E, tw, step, spring, sp, rng, set, tf, op, splitWords, revealWords, hideWords, rotator, beam, loop, clock, ready };
+})();
+
+// Kinetic lyric engine. Inlined after lib.js into every scene by tools/build.mjs.
+// Groups come from tools/lyrics.json: { text ("/" = line break), t: [word start times], style, emph, end, hero, sub }.
+// Everything is a pure function of absolute song time `ta`.
+window.LY = window.LY || (function () {
+  const { clamp, prog, E, sp, spring, rng, textW } = VX;
+  const ANTICIPATE = 0.035; // a word lands a hair before it is sung
+
+  function words(text) {
+    return text.split("/").map((line) => line.split(" ").filter(Boolean));
+  }
+
+  // Build DOM for every group of a scene. ctx: { W, H, PORTRAIT, dark, accent }
+  function build(container, groups, ctx) {
+    const R = rng(7);
+    const out = groups.map((g, gi) => {
+      const el = document.createElement("div");
+      el.className = "grp" + (g.hero ? " hero" : "") + (g.sub ? " sub" : "") + (g.style === "title" ? " title" : "");
+      const lines = words(g.text);
+      let k = 0;
+      const wordEls = [];
+      lines.forEach((ln) => {
+        const lineEl = document.createElement("div");
+        lineEl.className = "ln";
+        ln.forEach((w, wi) => {
+          const m = document.createElement("span");
+          m.className = "wm";
+          const s = document.createElement("span");
+          s.className = "w" + ((g.emph || []).includes(k) ? " em" : "");
+          if (g.hero) {
+            // hero words animate per letter
+            Array.from(w).forEach((ch) => {
+              const l = document.createElement("span");
+              l.className = "ch";
+              l.textContent = ch;
+              s.appendChild(l);
+            });
+          } else s.textContent = w;
+          m.appendChild(s);
+          lineEl.appendChild(m);
+          if (wi < ln.length - 1) lineEl.appendChild(document.createTextNode(" "));
+          wordEls.push({ el: s, t: g.t[k], letters: g.hero ? Array.from(s.children) : null });
+          k++;
+        });
+        el.appendChild(lineEl);
+      });
+      container.appendChild(el);
+      return { g, el, lines, wordEls, tilt: (R() - 0.5) * 3.2, fs: 0, start: g.t[0] - ANTICIPATE - 0.02, end: 0 };
+    });
+    // end times: explicit, else next group's start; a hero lasts as long as its sub line
+    out.forEach((o, i) => {
+      const nxt = out[i + 1];
+      o.end = o.g.end != null ? o.g.end : nxt ? nxt.start : o.g.t[o.g.t.length - 1] + 1.2;
+    });
+    // second pass, once every end is known
+    out.forEach((o, i) => {
+      const nxt = out[i + 1];
+      if (o.g.hero && nxt && nxt.g.sub) o.end = nxt.end;
+    });
+    return out;
+  }
+
+  // Font size so every line fits the frame (canvas measurement, layout-independent).
+  function layout(items, ctx) {
+    items.forEach((o) => {
+      const probe = o.el.querySelector(".w");
+      const font = o.g.hero ? "Archivo Black" : "League Gothic";
+      const maxW = ctx.W * (ctx.PORTRAIT ? 0.84 : 0.78);
+      const base = o.g.hero ? (ctx.PORTRAIT ? 210 : 300) : o.g.sub ? (ctx.PORTRAIT ? 150 : 170) : o.g.style === "title" ? (ctx.PORTRAIT ? 190 : 200) : ctx.PORTRAIT ? 230 : 240;
+      const widest = Math.max(...o.lines.map((ln) => measure(ln.join(" "), font, o.g.hero)));
+      let fs = Math.min(base, (maxW / widest) * 100);
+      const maxH = ctx.H * (ctx.PORTRAIT ? 0.4 : 0.62);
+      fs = Math.min(fs, maxH / (o.lines.length * 0.98));
+      o.fs = Math.round(fs);
+      o.el.style.fontSize = o.fs + "px";
+      o.el.style.fontFamily = `"${font}", sans-serif`;
+      void probe;
+    });
+    // vertical placement: hero line high, its sub line tucked under it, motif lines make room
+    let hero = null;
+    items.forEach((o) => {
+      const g = o.g;
+      let top = ctx.H * 0.47;
+      if (g.hero) { top = ctx.H * (ctx.PORTRAIT ? 0.42 : 0.4); hero = { top, fs: o.fs }; }
+      else if (g.sub && hero) top = hero.top + hero.fs * 0.62 + o.fs * 0.55;
+      else if (g.steps || g.house) top = ctx.H * (ctx.PORTRAIT ? 0.36 : 0.34);
+      else if (g.crown || g.clock) top = ctx.H * (ctx.PORTRAIT ? 0.56 : 0.6);
+      if (!g.hero && !g.sub) hero = null;
+      o.top = top;
+      o.el.style.top = top.toFixed(1) + "px";
+    });
+  }
+  const _cv = document.createElement("canvas").getContext("2d");
+  function measure(text, family, hero) {
+    _cv.font = `${hero ? 400 : 400} 100px "${family}"`;
+    return _cv.measureText(text).width * (hero ? 1.0 : 1.04);
+  }
+
+  // Render one group at absolute time ta. Returns the group's slam impulse (for camera shake).
+  function render(o, ta, ctx) {
+    const on = ta >= o.start && ta < o.end + 0.2;
+    o.el.style.display = on ? "block" : "none";
+    if (!on) return;
+    const style = o.g.style || "pop";
+    const out = E.inCubic(prog(ta, o.end - 0.04, o.end + 0.14));
+    o.el.style.opacity = String(1 - out);
+    o.el.style.filter = out > 0.01 ? `blur(${(out * 14).toFixed(1)}px)` : "none";
+    const drift = (ta - o.start) * 6; // slow push on the held line
+    o.el.style.transform = `translate(-50%, -50%) rotate(${o.tilt.toFixed(2)}deg) scale(${(1 + out * 0.08 + Math.min(drift, 40) * 0.0008).toFixed(4)})`;
+    o.wordEls.forEach((w) => {
+      const t0 = w.t - ANTICIPATE;
+      if (w.letters) {
+        w.letters.forEach((l, i) => {
+          const p = sp(ta, t0 + i * 0.035, 3.2, 0.62);
+          l.style.transform = `translate3d(0, ${((1 - p) * 70).toFixed(1)}%, 0) scale(${(0.4 + 0.6 * clamp(p, 0, 1.25)).toFixed(3)})`;
+          l.style.opacity = ta < t0 + i * 0.035 ? "0" : String(clamp(p * 2));
+        });
+        return;
+      }
+      if (ta < t0) {
+        w.el.style.opacity = "0";
+        return;
+      }
+      if (style === "slam") {
+        const p = sp(ta, t0, 4.2, 0.5);
+        w.el.style.opacity = "1";
+        w.el.style.transform = `scale(${(2.3 - 1.3 * p).toFixed(4)})`;
+        w.el.style.filter = p < 0.9 ? `blur(${((1 - clamp(p)) * 10).toFixed(1)}px)` : "none";
+      } else if (style === "rise") {
+        const p = sp(ta, t0, 2.8, 0.8);
+        w.el.style.opacity = "1";
+        w.el.style.transform = `translate3d(0, ${((1 - p) * 105).toFixed(1)}%, 0)`;
+        w.el.style.filter = "none";
+      } else {
+        // pop: blur-in with a spring on size
+        const p = sp(ta, t0, 3.6, 0.58);
+        const f = clamp((ta - t0) / 0.1);
+        w.el.style.opacity = String(f);
+        w.el.style.transform = `translate3d(0, ${((1 - clamp(p)) * 30).toFixed(1)}%, 0) scale(${(0.72 + 0.28 * p).toFixed(4)})`;
+        w.el.style.filter = f < 1 ? `blur(${((1 - f) * 10).toFixed(1)}px)` : "none";
+      }
+    });
+  }
+
+  // Sum of decaying impulses at the given times -> camera shake offset.
+  function shake(ta, times, amp, seed = 1) {
+    let x = 0, y = 0, r = 0;
+    times.forEach((t0, i) => {
+      const d = ta - t0;
+      if (d < 0 || d > 0.5) return;
+      const e = Math.exp(-d / 0.07);
+      const ph = (i * 2.3 + seed) % 6.28;
+      x += Math.sin(d * 70 + ph) * e * amp;
+      y += Math.cos(d * 63 + ph * 1.7) * e * amp * 0.7;
+      r += Math.sin(d * 55 + ph) * e * amp * 0.02;
+    });
+    return { x, y, r };
+  }
+
+  // Beat helpers
+  function lastBeat(ta, beats) {
+    let lo = 0, hi = beats.length - 1, ans = -1;
+    while (lo <= hi) {
+      const m = (lo + hi) >> 1;
+      if (beats[m] <= ta) { ans = m; lo = m + 1; } else hi = m - 1;
+    }
+    return ans;
+  }
+  function pulse(ta, beats, decay = 0.11) {
+    const i = lastBeat(ta, beats);
+    if (i < 0) return { v: 0, i };
+    return { v: Math.exp(-(ta - beats[i]) / decay), i };
+  }
+
+  return { build, layout, render, shake, pulse, lastBeat, ANTICIPATE };
+})();
+
+(function () {
+  const ID = "s5";
+  const DUR = 10.6;
+  const T0 = 83;
+  const W = 1920, H = 1080, PORTRAIT = false;
+  const BEATS = [0.455,0.895,1.325,1.745,2.175,2.595,3.035,3.465,3.905,4.325,4.745,5.175,5.595,5.985,6.445,6.855,7.255,7.695,8.155,8.585,9.015,9.455,9.895,10.295,10.725,11.165,11.605,12.035,12.435,12.865,13.315,13.755,14.145,14.595,15.015,15.445,15.875,16.305,16.725,17.155,17.575,18.015,18.445,18.875,19.295,19.725,20.165,20.585,21.005,21.425,21.845,22.315,22.725,23.155,23.575,24.015,24.445,24.865,25.295,25.725,26.145,26.575,26.995,27.435,27.865,28.295,28.705,29.145,29.575,30.005,30.435,30.875,31.305,31.725,32.145,32.585,33.005,33.435,33.865,34.285,34.715,35.155,35.575,36.005,36.435,36.865,37.285,37.715,38.145,38.575,39.005,39.445,39.875,40.295,40.715,41.145,41.575,41.995,42.435,42.865,43.295,43.715,44.145,44.585,44.995,45.455,45.885,46.305,46.715,47.105,47.565,47.985,48.425,48.875,49.285,49.725,50.145,50.575,51.005,51.435,51.855,52.285,52.715,53.145,53.565,53.995,54.415,54.855,55.285,55.725,56.135,56.565,56.995,57.425,57.845,58.285,58.705,59.135,59.565,59.985,60.425,60.845,61.265,61.705,62.135,62.575,62.985,63.415,63.835,64.255,64.695,65.125,65.555,65.985,66.415,66.845,67.265,67.695,68.115,68.555,68.985,69.415,69.835,70.275,70.705,71.105,71.555,71.995,72.405,72.825,73.265,73.685,74.095,74.555,74.975,75.395,75.825,76.245,76.685,77.125,77.535,77.965,78.395,78.825,79.255,79.685,80.105,80.545,80.965,81.385,81.855,82.275,82.695,83.105,83.525,83.975,84.385,84.825,85.235,85.665,86.095,86.525,86.945,87.385,87.805,88.225,88.655,89.085,89.515,89.945,90.355,90.785,91.235,91.655,92.075,92.505,92.945,93.375,93.785,94.225,94.645,95.075,95.495,95.925,96.355,96.775,97.205,97.635,98.065,98.495,98.905,99.345,99.765,100.195,100.635,101.045,101.475,101.915,102.345,102.765,103.195,103.615,104.035,104.475,104.895,105.345,105.745,106.175,106.625,107.025,107.445,107.875,108.305,108.745,109.155,109.605,110.025,110.425,110.865,111.295,111.725,112.175,112.605,113.025,113.445,113.865,114.275,114.715,115.135,115.595,116.005,116.435,116.855,117.285,117.725,118.135,118.555,118.975,119.395,119.835,120.265,120.695,121.115,121.545,121.965,122.395,122.825,123.255,123.675,124.095,124.525,124.945,125.365,125.785,126.215,126.675,127.075,127.505,127.925,128.365,128.775,129.205,129.625,130.065,130.485,130.905,131.335,131.765,132.175,132.615,133.025,133.455,133.895,134.315,134.735,135.175,135.595,136.025,136.445,136.885,137.305,137.725,138.145,138.575,138.995,139.425,139.845,140.275,140.705,141.125,141.545,141.975,142.395,142.825,143.245,143.685,144.105,144.525,144.945,145.375,145.795,146.225,146.645,147.075,147.495,147.925,148.345,148.775,149.205,149.635,150.045,150.485,150.925,151.335,151.745,152.175,152.595,153.035,153.445,153.855];
+  const root = document.querySelector('[data-composition-id="s5"]');
+  const q = (sel) => root.querySelector(sel);
+  const qa = (sel) => Array.from(root.querySelectorAll(sel));
+
+const SC = {"start":83,"end":93.6,"chorus":2,"groups":[{"text":"LIBERTÉ,","t":[83.04],"hero":true,"style":"hero"},{"text":"RÉVEILLE-TOI","t":[83.7],"sub":true,"style":"rise","end":86.5,"brk":true},{"text":"C'EST L'HEURE","t":[86.59,86.97]},{"text":"LÈVE LA VOIX","t":[87.3,87.55,87.84],"emph":[2],"end":88.1},{"text":"UN PAS","t":[88.2,88.32],"steps":1},{"text":"DEUX PAS","t":[88.62,88.86],"steps":2},{"text":"TROIS","t":[89.16],"steps":3,"style":"slam","end":89.6},{"text":"UN PAS","t":[89.65,89.77],"steps":1},{"text":"DEUX PAS","t":[90.07,90.31],"steps":2},{"text":"TROIS","t":[90.79],"steps":3,"style":"slam","end":92.1},{"text":"LIBERTÉ,","t":[92.18],"hero":true,"style":"hero"},{"text":"RÉVEILLE-TOI","t":[92.72],"sub":true,"style":"rise","end":93.55,"brk":true}]};
+const ctx = { W, H, PORTRAIT };
+const cam = q(".cam");
+const lyr = q(".lyr");
+const items = LY.build(lyr, SC.groups, ctx);
+const slams = SC.groups.filter((g) => g.style === "slam" || g.hero).map((g) => g.t[0]);
+let MOTIF = null;
+
+// Chain across the hero word, snapped on "RÉVEILLE-TOI"; footprints on "un pas, deux pas, trois".
+const chain = q(".chain"), cl = q(".cl"), cr = q(".cr");
+chain.setAttribute("width", W); chain.setAttribute("height", H);
+const LW = PORTRAIT ? 64 : 78, LH = PORTRAIT ? 34 : 40, STEP = LW * 0.72;
+const n = Math.ceil(W / STEP) + 2;
+for (let i = 0; i < n; i++) {
+  const x = -STEP + i * STEP;
+  const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  const vert = i % 2 === 1;
+  const w = vert ? LW * 0.62 : LW, h = vert ? LH * 0.55 : LH;
+  r.setAttribute("x", (x - w / 2).toFixed(1)); r.setAttribute("y", (-h / 2).toFixed(1));
+  r.setAttribute("width", w.toFixed(1)); r.setAttribute("height", h.toFixed(1)); r.setAttribute("rx", (h / 2).toFixed(1));
+  (x < W / 2 ? cl : cr).appendChild(r);
+}
+const pairs = [];
+items.forEach((o, i) => { if (o.g.hero && items[i + 1] && items[i + 1].g.brk) pairs.push({ hs: o.g.t[0], bt: items[i + 1].g.t[0], o }); });
+const feet = q(".feet");
+const FS = [];
+items.forEach((o) => {
+  if (!o.g.steps) return;
+  const k = o.g.steps;
+  const el = document.createElement("div");
+  el.className = "foot";
+  el.innerHTML = '<svg viewBox="0 0 60 95"><path d="M30 30c13 0 20 12 19 30-1 16-7 33-19 33S10 76 11 60c-1-18 6-30 19-30z"/><ellipse cx="13" cy="14" rx="6" ry="8"/><ellipse cx="25" cy="8" rx="6" ry="8"/><ellipse cx="37" cy="9" rx="5.5" ry="7.5"/><ellipse cx="47" cy="15" rx="5" ry="6.5"/></svg>';
+  const d = document.createElement("div");
+  d.className = "dust";
+  feet.appendChild(d); feet.appendChild(el);
+  // the series ends with its "TROIS" group
+  let endT = o.end;
+  const idx = items.indexOf(o);
+  for (let j = idx; j < items.length && items[j].g.steps; j++) { endT = items[j].end; if (items[j].g.steps === 3) break; }
+  FS.push({ el, d, k, t0: o.g.t[0], end: endT });
+});
+MOTIF = function (ta) {
+  // chain
+  let vis = false;
+  pairs.forEach((p) => {
+    if (ta < p.hs - 0.05 || ta > p.bt + 0.9) return;
+    vis = true;
+    const y = p.o.top;
+    const pin = VX.E.outCubic(VX.prog(ta, p.hs - 0.05, p.hs + 0.2));
+    const br = VX.prog(ta, p.bt - 0.02, p.bt + 0.85);
+    const fall = VX.E.inCubic(br);
+    const kick = VX.E.outCubic(VX.prog(ta, p.bt - 0.02, p.bt + 0.25));
+    cl.setAttribute("transform", `translate(${(-kick * W * 0.08 - fall * W * 0.15).toFixed(1)} ${(y + fall * H * 0.5).toFixed(1)}) rotate(${(-fall * 28).toFixed(2)} ${W / 2} 0)`);
+    cr.setAttribute("transform", `translate(${(kick * W * 0.08 + fall * W * 0.15).toFixed(1)} ${(y + fall * H * 0.5).toFixed(1)}) rotate(${(fall * 28).toFixed(2)} ${W / 2} 0)`);
+    chain.style.opacity = (pin * (1 - VX.prog(ta, p.bt + 0.5, p.bt + 0.85))).toFixed(3);
+  });
+  if (!vis) chain.style.opacity = "0";
+  // footprints, left-right-left marching across
+  FS.forEach((f) => {
+    const on = ta >= f.t0 - 0.03 && ta < f.end + 0.15;
+    f.el.style.display = f.d.style.display = on ? "block" : "none";
+    if (!on) return;
+    const x = W * (PORTRAIT ? [0.28, 0.5, 0.72] : [0.33, 0.5, 0.67])[f.k - 1];
+    const y = H * (PORTRAIT ? 0.6 : 0.68) + (f.k % 2 ? 22 : -22);
+    const p = VX.sp(ta, f.t0 - 0.03, 4, 0.55);
+    const out = VX.E.inCubic(VX.prog(ta, f.end - 0.05, f.end + 0.15));
+    VX.tf(f.el, `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${f.k % 2 ? -8 : 8}deg) scale(${(VX.clamp(p, 0, 1.2) * (1 - out)).toFixed(3)})`);
+    const dp = VX.prog(ta, f.t0, f.t0 + 0.45);
+    VX.tf(f.d, `translate3d(${x.toFixed(1)}px, ${(y + 40).toFixed(1)}px, 0) scale(${(0.3 + dp * 1.1).toFixed(3)}, ${(0.12 + dp * 0.35).toFixed(3)})`);
+    f.d.style.opacity = dp > 0 && dp < 1 ? (1 - dp).toFixed(3) : "0";
+  });
+};
+
+let laid = false;
+function render(t) {
+  const ta = t + T0;
+  if (!laid) { LY.layout(items, ctx); laid = true; }
+  items.forEach((o) => LY.render(o, ta, ctx));
+  const sh = LY.shake(ta, slams, PORTRAIT ? 12 : 16);
+  const bp = SC.chorus ? LY.pulse(ta, BEATS).v : 0;
+  cam.style.transform = `translate3d(${sh.x.toFixed(1)}px, ${sh.y.toFixed(1)}px, 0) rotate(${sh.r.toFixed(3)}deg) scale(${(1 + bp * 0.014).toFixed(4)})`;
+  if (MOTIF) MOTIF(ta, { t, items, bp });
+}
+VX.ready(['400 100px "League Gothic"', '400 100px "Archivo Black"']).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  VX.clock(tl, DUR, render);
+  window.__timelines[ID] = tl;
+});
+})();
+      </script>
+    </template>
+  </body>
+</html>

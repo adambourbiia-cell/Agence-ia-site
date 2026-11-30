@@ -1,0 +1,51 @@
+<svg class="house"><path class="outline" pathLength="100" d=""/><g class="bricks"></g><rect class="win"/></svg>
+
+<style>
+.house { position: absolute; left: 0; top: 0; overflow: visible; }
+.house .outline { fill: none; stroke: var(--acc); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+.house .bricks rect { fill: var(--acc); }
+.house .win { fill: #fff3c4; }
+</style>
+
+<script>
+// "Je construis ma maison" -> drawn in one stroke; "petit à petit" -> bricks fill; "je le bâtis" -> light on.
+const house = q(".house"), outline = q(".outline"), bricks = q(".bricks"), win = q(".win");
+const HW = PORTRAIT ? 560 : 420, HH = PORTRAIT ? 500 : 340;
+house.setAttribute("width", HW + 40); house.setAttribute("height", HH + 40);
+house.setAttribute("viewBox", `-20 -20 ${HW + 40} ${HH + 40}`);
+const wallTop = HH * 0.42;
+outline.setAttribute("d", `M0 ${HH} L0 ${wallTop} L${HW / 2} 0 L${HW} ${wallTop} L${HW} ${HH} Z M${HW * 0.42} ${HH} L${HW * 0.42} ${HH * 0.68} L${HW * 0.58} ${HH * 0.68} L${HW * 0.58} ${HH}`);
+win.setAttribute("x", HW * 0.68); win.setAttribute("y", HH * 0.52); win.setAttribute("width", HW * 0.16); win.setAttribute("height", HH * 0.14);
+const BR = [];
+const bw = HW / 8, bh = (HH - wallTop) / 7;
+for (let r = 6; r >= 0; r--) for (let c = 0; c < 8; c++) {
+  const x = c * bw + (r % 2 ? bw / 2 : 0);
+  if (x + bw > HW + 0.1) continue;
+  const y = wallTop + r * bh;
+  const inDoor = x + bw > HW * 0.42 && x < HW * 0.58 && y + bh > HH * 0.68;
+  const inWin = x + bw > HW * 0.68 && x < HW * 0.84 && y + bh > HH * 0.52 && y < HH * 0.66;
+  if (inDoor || inWin) continue;
+  const b = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  b.setAttribute("x", (x + 3).toFixed(1)); b.setAttribute("y", (y + 3).toFixed(1));
+  b.setAttribute("width", (bw - 6).toFixed(1)); b.setAttribute("height", (bh - 6).toFixed(1)); b.setAttribute("rx", 3);
+  bricks.appendChild(b); BR.push(b);
+}
+MOTIF = function (ta) {
+  const on = ta > 77.7 && ta < 83.0;
+  house.style.display = on ? "block" : "none";
+  if (!on) return;
+  const out = VX.E.inCubic(VX.prog(ta, 82.75, 83.0));
+  VX.tf(house, `translate3d(${(W / 2 - HW / 2 - 20).toFixed(1)}px, ${(H * 0.95 - HH - 20 + out * 60).toFixed(1)}px, 0)`);
+  house.style.opacity = (1 - out).toFixed(3);
+  outline.style.strokeDashoffset = (100 * (1 - VX.E.inOutCubic(VX.prog(ta, 77.76, 78.6)))).toFixed(2);
+  outline.style.strokeDasharray = "100 120";
+  BR.forEach((b, i) => {
+    const t0 = 78.8 + (i / BR.length) * 1.6;
+    const p = VX.sp(ta, t0, 4, 0.6);
+    b.style.opacity = ta < t0 ? "0" : "0.55";
+    b.style.transform = `translateY(${((1 - VX.clamp(p)) * -18).toFixed(1)}px)`;
+  });
+  const lit = VX.prog(ta, 82.4, 82.6);
+  win.style.opacity = lit.toFixed(3);
+};
+</script>

@@ -1,0 +1,23 @@
+<div class="num n7">7</div><div class="num n8">8</div>
+
+<style>
+.num { position: absolute; left: 0; top: 0; font-family: "League Gothic", sans-serif; line-height: 0.82; color: transparent; -webkit-text-stroke: 6px var(--acc); opacity: 0; transform-origin: 20% 100%; }
+</style>
+
+<script>
+// "Tombe sept fois, lève-toi huit": a giant 7 topples, an 8 springs up.
+const n7 = q(".n7"), n8 = q(".n8");
+const NS = H * (PORTRAIT ? 0.62 : 0.95);
+[n7, n8].forEach((e) => (e.style.fontSize = NS.toFixed(0) + "px"));
+MOTIF = function (ta) {
+  const nw = NS * 0.42;
+  const x = W / 2 - nw / 2, y = H * 0.5 - NS * 0.41;
+  const a = VX.sp(ta, 104.9, 3, 0.7);
+  const fall = VX.E.inCubic(VX.prog(ta, 105.36, 105.85));
+  VX.tf(n7, `translate3d(${x.toFixed(1)}px, ${(y + fall * H * 0.35).toFixed(1)}px, 0) rotate(${(fall * -95).toFixed(2)}deg) scale(${VX.clamp(a, 0, 1.1).toFixed(3)})`);
+  n7.style.opacity = ta < 104.9 || ta > 106 ? "0" : (0.55 * (1 - VX.prog(ta, 105.7, 105.95))).toFixed(3);
+  const u = VX.sp(ta, 105.62, 2.6, 0.62);
+  VX.tf(n8, `translate3d(${x.toFixed(1)}px, ${(y + (1 - u) * H * 0.6).toFixed(1)}px, 0)`);
+  n8.style.opacity = ta < 105.62 || ta > 106.6 ? "0" : (0.55 * (1 - VX.prog(ta, 106.25, 106.55))).toFixed(3);
+};
+</script>

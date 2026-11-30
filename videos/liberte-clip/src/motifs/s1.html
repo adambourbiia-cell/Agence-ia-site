@@ -1,0 +1,20 @@
+<div class="rings"><i></i><i></i><i></i><i></i></div>
+
+<style>
+.rings { position: absolute; left: 50%; top: 47%; width: 0; height: 0; }
+.rings i { position: absolute; display: block; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 6px solid var(--acc); opacity: 0; }
+</style>
+
+<script>
+// "DEBOUT !": alarm shockwaves ripple out from each shout.
+const rings = qa(".rings i");
+const HITS = [2.6, 3.15, 5.95, 7.0];
+MOTIF = function (ta) {
+  rings.forEach((r, i) => {
+    const p = VX.prog(ta, HITS[i], HITS[i] + 0.9);
+    const s = 0.4 + VX.E.outCubic(p) * (PORTRAIT ? 3.2 : 4.6);
+    VX.tf(r, `scale(${s.toFixed(3)})`);
+    r.style.opacity = p > 0 && p < 1 ? ((1 - p) * 0.8).toFixed(3) : "0";
+  });
+};
+</script>

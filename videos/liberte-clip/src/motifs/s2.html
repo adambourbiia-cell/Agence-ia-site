@@ -1,0 +1,35 @@
+<svg class="clock" viewBox="-110 -120 220 240">
+  <g class="bells"><circle cx="-62" cy="-78" r="30"/><circle cx="62" cy="-78" r="30"/></g>
+  <path class="leg" d="M-52 82 L-74 112 M52 82 L74 112"/>
+  <circle class="face" cx="0" cy="0" r="92"/>
+  <path class="hand" d="M0 0 L0 -58 M0 0 L38 18"/>
+  <path class="buzz" d="M-120 -40 l-24 -10 M-122 -6 h-28 M120 -40 l24 -10 M122 -6 h28"/>
+</svg>
+
+<style>
+.clock { position: absolute; left: 0; top: 0; overflow: visible; }
+.clock .face { fill: #12142e; stroke: var(--acc); stroke-width: 12; }
+.clock .bells circle { fill: var(--acc); }
+.clock .leg, .clock .hand { stroke: var(--acc); stroke-width: 12; stroke-linecap: round; fill: none; }
+.clock .hand { stroke: #ffffff; stroke-width: 9; }
+.clock .buzz { stroke: #ffffff; stroke-width: 7; stroke-linecap: round; fill: none; }
+</style>
+
+<script>
+// "Le réveil sonne": an alarm clock rings, then is kicked off screen.
+const clock = q(".clock"), buzz = q(".buzz");
+const CS = PORTRAIT ? 360 : 300;
+clock.setAttribute("width", CS); clock.setAttribute("height", CS * 240 / 220);
+MOTIF = function (ta) {
+  const on = ta > 20.3 && ta < 23.4;
+  clock.style.display = on ? "block" : "none";
+  if (!on) return;
+  const p = VX.sp(ta, 20.35, 3.2, 0.55);
+  const ring = ta < 22.6 ? Math.sin(ta * 2 * Math.PI * 18) * 9 : 0;
+  const out = VX.E.inCubic(VX.prog(ta, 22.95, 23.35));
+  const x = W / 2 - CS / 2 + out * W * 0.6;
+  const y = H * (PORTRAIT ? 0.26 : 0.18) - CS * 0.3 - out * H * 0.3;
+  VX.tf(clock, `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(ring + out * 70).toFixed(2)}deg) scale(${VX.clamp(p, 0, 1.2).toFixed(3)})`);
+  buzz.style.opacity = ta < 22.6 && Math.floor(ta * 14) % 2 === 0 ? "1" : "0.25";
+};
+</script>

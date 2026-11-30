@@ -1,0 +1,80 @@
+<svg class="chain"><g class="cl"></g><g class="cr"></g></svg>
+<div class="feet"></div>
+
+<style>
+.chain { position: absolute; left: 0; top: 0; overflow: visible; }
+.chain rect { fill: none; stroke: #c9cde0; stroke-width: 9; }
+
+.cam.light .chain rect { stroke: #4a3f5e; }
+.feet { position: absolute; inset: 0; }
+.foot { position: absolute; left: 0; top: 0; width: 120px; height: 190px; margin: -95px 0 0 -60px; }
+.foot path, .foot ellipse { fill: var(--acc); }
+.dust { position: absolute; left: 0; top: 0; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border: 5px solid var(--acc); }
+</style>
+
+<script>
+// Chain across the hero word, snapped on "RÉVEILLE-TOI"; footprints on "un pas, deux pas, trois".
+const chain = q(".chain"), cl = q(".cl"), cr = q(".cr");
+chain.setAttribute("width", W); chain.setAttribute("height", H);
+const LW = PORTRAIT ? 64 : 78, LH = PORTRAIT ? 34 : 40, STEP = LW * 0.72;
+const n = Math.ceil(W / STEP) + 2;
+for (let i = 0; i < n; i++) {
+  const x = -STEP + i * STEP;
+  const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  const vert = i % 2 === 1;
+  const w = vert ? LW * 0.62 : LW, h = vert ? LH * 0.55 : LH;
+  r.setAttribute("x", (x - w / 2).toFixed(1)); r.setAttribute("y", (-h / 2).toFixed(1));
+  r.setAttribute("width", w.toFixed(1)); r.setAttribute("height", h.toFixed(1)); r.setAttribute("rx", (h / 2).toFixed(1));
+  (x < W / 2 ? cl : cr).appendChild(r);
+}
+const pairs = [];
+items.forEach((o, i) => { if (o.g.hero && items[i + 1] && items[i + 1].g.brk) pairs.push({ hs: o.g.t[0], bt: items[i + 1].g.t[0], o }); });
+const feet = q(".feet");
+const FS = [];
+items.forEach((o) => {
+  if (!o.g.steps) return;
+  const k = o.g.steps;
+  const el = document.createElement("div");
+  el.className = "foot";
+  el.innerHTML = '<svg viewBox="0 0 60 95"><path d="M30 30c13 0 20 12 19 30-1 16-7 33-19 33S10 76 11 60c-1-18 6-30 19-30z"/><ellipse cx="13" cy="14" rx="6" ry="8"/><ellipse cx="25" cy="8" rx="6" ry="8"/><ellipse cx="37" cy="9" rx="5.5" ry="7.5"/><ellipse cx="47" cy="15" rx="5" ry="6.5"/></svg>';
+  const d = document.createElement("div");
+  d.className = "dust";
+  feet.appendChild(d); feet.appendChild(el);
+  // the series ends with its "TROIS" group
+  let endT = o.end;
+  const idx = items.indexOf(o);
+  for (let j = idx; j < items.length && items[j].g.steps; j++) { endT = items[j].end; if (items[j].g.steps === 3) break; }
+  FS.push({ el, d, k, t0: o.g.t[0], end: endT });
+});
+MOTIF = function (ta) {
+  // chain
+  let vis = false;
+  pairs.forEach((p) => {
+    if (ta < p.hs - 0.05 || ta > p.bt + 0.9) return;
+    vis = true;
+    const y = p.o.top;
+    const pin = VX.E.outCubic(VX.prog(ta, p.hs - 0.05, p.hs + 0.2));
+    const br = VX.prog(ta, p.bt - 0.02, p.bt + 0.85);
+    const fall = VX.E.inCubic(br);
+    const kick = VX.E.outCubic(VX.prog(ta, p.bt - 0.02, p.bt + 0.25));
+    cl.setAttribute("transform", `translate(${(-kick * W * 0.08 - fall * W * 0.15).toFixed(1)} ${(y + fall * H * 0.5).toFixed(1)}) rotate(${(-fall * 28).toFixed(2)} ${W / 2} 0)`);
+    cr.setAttribute("transform", `translate(${(kick * W * 0.08 + fall * W * 0.15).toFixed(1)} ${(y + fall * H * 0.5).toFixed(1)}) rotate(${(fall * 28).toFixed(2)} ${W / 2} 0)`);
+    chain.style.opacity = (pin * (1 - VX.prog(ta, p.bt + 0.5, p.bt + 0.85))).toFixed(3);
+  });
+  if (!vis) chain.style.opacity = "0";
+  // footprints, left-right-left marching across
+  FS.forEach((f) => {
+    const on = ta >= f.t0 - 0.03 && ta < f.end + 0.15;
+    f.el.style.display = f.d.style.display = on ? "block" : "none";
+    if (!on) return;
+    const x = W * (PORTRAIT ? [0.28, 0.5, 0.72] : [0.33, 0.5, 0.67])[f.k - 1];
+    const y = H * (PORTRAIT ? 0.6 : 0.68) + (f.k % 2 ? 22 : -22);
+    const p = VX.sp(ta, f.t0 - 0.03, 4, 0.55);
+    const out = VX.E.inCubic(VX.prog(ta, f.end - 0.05, f.end + 0.15));
+    VX.tf(f.el, `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${f.k % 2 ? -8 : 8}deg) scale(${(VX.clamp(p, 0, 1.2) * (1 - out)).toFixed(3)})`);
+    const dp = VX.prog(ta, f.t0, f.t0 + 0.45);
+    VX.tf(f.d, `translate3d(${x.toFixed(1)}px, ${(y + 40).toFixed(1)}px, 0) scale(${(0.3 + dp * 1.1).toFixed(3)}, ${(0.12 + dp * 0.35).toFixed(3)})`);
+    f.d.style.opacity = dp > 0 && dp < 1 ? (1 - dp).toFixed(3) : "0";
+  });
+};
+</script>

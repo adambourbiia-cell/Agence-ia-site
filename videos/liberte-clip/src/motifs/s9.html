@@ -1,0 +1,29 @@
+<svg class="road"><path class="rd"/><path class="mid" pathLength="100"/></svg>
+<div class="credit">adambourbiia</div>
+
+<style>
+.road { position: absolute; left: 0; top: 0; overflow: visible; }
+.rd { fill: rgba(27, 16, 51, 0.55); }
+.mid { fill: none; stroke: #fff4da; stroke-width: 10; stroke-dasharray: 6 6; }
+.credit { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black", sans-serif; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0; }
+</style>
+
+<script>
+// "Alors avance !": a road runs to the sun; the song's title closes the film, rhyming with the opening.
+const road = q(".road"), rd = q(".rd"), mid = q(".mid"), credit = q(".credit");
+road.setAttribute("width", W); road.setAttribute("height", H);
+const HOR = H * (PORTRAIT ? 0.79 : 0.8);
+rd.setAttribute("d", `M${W / 2 - 6} ${HOR} L${W / 2 + 6} ${HOR} L${W * 0.78} ${H} L${W * 0.22} ${H} Z`);
+mid.setAttribute("d", `M${W / 2} ${HOR} L${W / 2} ${H}`);
+credit.style.fontSize = (PORTRAIT ? 34 : 30) + "px";
+credit.style.top = (H * (PORTRAIT ? 0.62 : 0.7)).toFixed(0) + "px";
+MOTIF = function (ta) {
+  const r = VX.E.outCubic(VX.prog(ta, 146.2, 147.2));
+  road.style.opacity = r.toFixed(3);
+  VX.tf(road, `translate3d(0, ${((1 - r) * 80).toFixed(1)}px, 0)`);
+  mid.style.strokeDashoffset = (-(ta - 146) * 14).toFixed(2); // dashes stream toward the viewer
+  const c = VX.E.outCubic(VX.prog(ta, 151.2, 152.0));
+  credit.style.opacity = c.toFixed(3);
+  VX.tf(credit, `translate3d(0, ${((1 - c) * 20).toFixed(1)}px, 0)`);
+};
+</script>
