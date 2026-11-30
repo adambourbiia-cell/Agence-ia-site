@@ -1,0 +1,41 @@
+<svg class="bulb" viewBox="0 0 120 170"><path d="M60 10 a45 45 0 0 1 28 80 c-6 6-8 12-8 22 H40 c0-10-2-16-8-22 a45 45 0 0 1 28-80z"/><rect x="40" y="118" width="40" height="12" rx="4"/><rect x="44" y="136" width="32" height="12" rx="4"/></svg>
+<div class="bills"></div>
+<svg class="clock" viewBox="-110 -110 220 220"><circle r="96"/><line class="hh" x1="0" y1="0" x2="0" y2="-50"/><line class="mh" x1="0" y1="0" x2="0" y2="-80"/></svg>
+
+<style>
+.bulb { position: absolute; left: 0; top: 0; width: 200px; height: 283px; overflow: visible; }
+.bulb path { fill: #f2c14e; stroke: #fdf7e3; stroke-width: 6; }
+.bulb rect { fill: #fdf7e3; }
+.bills i { position: absolute; left: 0; top: 0; width: 150px; height: 74px; margin: -37px 0 0 -75px; border-radius: 8px; background: linear-gradient(135deg, #9fd8a0, #4f9a5a); border: 3px solid #2d5a33; display: block; }
+.clock { position: absolute; left: 0; top: 0; width: 260px; height: 260px; overflow: visible; }
+.clock circle { fill: #fdf7e3; stroke: #f2c14e; stroke-width: 12; }
+.clock line { stroke: #12301f; stroke-width: 10; stroke-linecap: round; }
+</style>
+
+<script>
+// Verse 3 pictures: the idea (a bulb lights), bills thrown in the air (refused), a clock: time is money.
+const bulb = q(".bulb"), billsEl = q(".bills"), clock = q(".clock"), hh = q(".hh"), mh = q(".mh");
+const MX = W * (PORTRAIT ? 0.5 : 0.4), MY = H * (PORTRAIT ? 0.62 : 0.66);
+const R = VX.rng(4), BL = [];
+for (let i = 0; i < 10; i++) { const b = document.createElement("i"); billsEl.appendChild(b); BL.push({ b, vx: (R() - 0.5) * 900, vy: -900 - R() * 500, rot: (R() - 0.5) * 900 }); }
+MOTIF = function (ta) {
+  const p = VX.clamp(VX.sp(ta, 100.45, 3, 0.6), 0, 1.15) * (1 - VX.E.inCubic(VX.prog(ta, 102.0, 102.3)));
+  VX.tf(bulb, `translate3d(${(MX - 100).toFixed(1)}px, ${(MY - 160).toFixed(1)}px, 0) scale(${p.toFixed(3)})`);
+  bulb.style.opacity = p > 0.01 ? "1" : "0";
+  bulb.style.filter = ta > 101.8 ? "drop-shadow(0 0 40px #f2c14e)" : "none";
+  // bills thrown up, then they fall away
+  BL.forEach((o, i) => {
+    const tt = ta - (111.5 + i * 0.03);
+    const on = tt > 0 && tt < 1.6;
+    o.b.style.opacity = on ? (1 - VX.prog(tt, 1.1, 1.6)).toFixed(3) : "0";
+    if (!on) return;
+    const x = MX + o.vx * tt, y = MY + o.vy * tt + 1600 * tt * tt;
+    VX.tf(o.b, `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(o.rot * tt).toFixed(1)}deg)`);
+  });
+  const c = VX.clamp(VX.sp(ta, 114.5, 3, 0.65), 0, 1.1) * (1 - VX.E.inCubic(VX.prog(ta, 116.9, 117.15)));
+  VX.tf(clock, `translate3d(${(MX - 130).toFixed(1)}px, ${(MY - 120).toFixed(1)}px, 0) scale(${c.toFixed(3)})`);
+  clock.style.opacity = c > 0.01 ? "1" : "0";
+  hh.setAttribute("transform", `rotate(${((ta - 114.5) * 60).toFixed(1)})`);
+  mh.setAttribute("transform", `rotate(${((ta - 114.5) * 720).toFixed(1)})`);
+};
+</script>

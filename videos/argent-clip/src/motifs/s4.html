@@ -1,0 +1,30 @@
+<div class="cc"><div class="chip"></div><div class="rate">20&nbsp;%</div></div>
+<div class="snow"></div>
+
+<style>
+.cc { position: absolute; left: 0; top: 0; width: 520px; height: 320px; border-radius: 28px; background: linear-gradient(135deg, #3a3a3a, #111); border: 4px solid #fdf7e3; padding: 34px 40px; }
+.chip { width: 86px; height: 64px; border-radius: 12px; background: linear-gradient(135deg, #e9c46a, #b8902f); }
+.rate { position: absolute; right: 36px; bottom: 18px; font-family: "Archivo Black", sans-serif; font-size: 120px; color: #ff5a4e; line-height: 1; }
+.snow { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e3eef0 55%, #b9cfd4 100%); }
+</style>
+
+<script>
+// Verse 2 pictures: the revolving-credit card at 20 %, then a snowball (compound interest) rolling and growing.
+const cc = q(".cc"), rate = q(".rate"), snow = q(".snow");
+const MX = W * (PORTRAIT ? 0.5 : 0.4), MY = H * (PORTRAIT ? 0.62 : 0.66);
+MOTIF = function (ta) {
+  const p = VX.clamp(VX.sp(ta, 60.6, 3, 0.65), 0, 1.1) * (1 - VX.E.inCubic(VX.prog(ta, 64.6, 64.95)));
+  VX.tf(cc, `translate3d(${(MX - 260).toFixed(1)}px, ${(MY - 130).toFixed(1)}px, 0) rotate(${(-5 + (1 - VX.clamp(p)) * 20).toFixed(2)}deg) scale(${p.toFixed(3)})`);
+  cc.style.opacity = p > 0.01 ? "1" : "0";
+  const rp = VX.sp(ta, 61.5, 4, 0.5);
+  VX.tf(rate, `scale(${(ta < 61.5 ? 0 : VX.clamp(rp, 0, 1.2)).toFixed(3)})`);
+  // the ball rolls from left to right and keeps getting bigger
+  const r = VX.prog(ta, 80.6, 83.0);
+  const out = VX.prog(ta, 82.6, 83.0);
+  const size = 0.4 + r * 2.6;
+  const x = W * 0.08 + r * W * (PORTRAIT ? 0.7 : 0.55);
+  const y = H * (PORTRAIT ? 0.8 : 0.84) - 50 * size;
+  VX.tf(snow, `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(r * 900).toFixed(1)}deg) scale(${size.toFixed(3)})`);
+  snow.style.opacity = r > 0 && r < 1 ? (1 - out).toFixed(3) : "0";
+};
+</script>

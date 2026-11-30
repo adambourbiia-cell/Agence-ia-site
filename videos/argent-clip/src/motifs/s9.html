@@ -1,0 +1,17 @@
+<div class="credit">adambourbiia</div>
+
+<style>
+.credit { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black", sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: #1d1604; opacity: 0; }
+</style>
+
+<script>
+// End: the title under the grown tree, then the artist name.
+const credit = q(".credit");
+credit.style.fontSize = (PORTRAIT ? 34 : 30) + "px";
+credit.style.top = (H * 0.6).toFixed(0) + "px";
+MOTIF = function (ta) {
+  const c = VX.E.outCubic(VX.prog(ta, 144.6, 145.4));
+  credit.style.opacity = c.toFixed(3);
+  VX.tf(credit, `translate3d(0, ${((1 - c) * 20).toFixed(1)}px, 0)`);
+};
+</script>

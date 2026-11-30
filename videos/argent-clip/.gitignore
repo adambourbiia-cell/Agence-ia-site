@@ -1,0 +1,4 @@
+node_modules/
+.hyperframes/
+renders/*
+!renders/argent-clip-16x9.mp4

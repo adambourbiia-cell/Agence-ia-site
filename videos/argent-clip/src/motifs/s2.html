@@ -1,0 +1,47 @@
+<svg class="jar" viewBox="0 0 300 330"><path class="glass" d="M60 40 h180 v30 c30 20 40 60 40 110 v100 c0 25-20 45-45 45 H65 c-25 0-45-20-45-45 V180 c0-50 10-90 40-110z"/><g class="coins"></g><rect class="lid" x="50" y="10" width="200" height="36" rx="10"/></svg>
+<div class="phone"><div class="scr"><div class="ad">VOITURE<br>DE RÊVE</div><div class="buy">ACHETER</div></div><i class="tap"></i></div>
+<div class="bar"><i class="rest"></i><i class="ten"><b>10&nbsp;%</b></i></div>
+
+<style>
+.jar { position: absolute; left: 0; top: 0; width: 300px; height: 330px; overflow: visible; }
+.glass { fill: rgba(255,255,255,0.08); stroke: #fdf7e3; stroke-width: 9; }
+.lid { fill: #fdf7e3; }
+.coins circle { fill: #f2c14e; stroke: #8a6210; stroke-width: 3; }
+.phone { position: absolute; left: 0; top: 0; width: 250px; height: 470px; border-radius: 38px; background: #0b0f0d; border: 8px solid #fdf7e3; }
+.scr { position: absolute; inset: 22px 14px; border-radius: 20px; background: linear-gradient(160deg, #3b2a66, #b84a7a); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.ad { font-family: "Archivo Black", sans-serif; color: #fff; font-size: 30px; text-align: center; line-height: 1.05; }
+.buy { font-family: "Archivo Black", sans-serif; background: #fff; color: #3b2a66; font-size: 22px; padding: 10px 18px; border-radius: 12px; }
+.tap { position: absolute; left: 125px; top: 330px; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 6px solid #fff; display: block; opacity: 0; }
+.bar { position: absolute; left: 0; top: 0; width: 720px; height: 90px; border-radius: 18px; background: #fdf7e3; overflow: visible; }
+.rest { position: absolute; left: 72px; right: 0; top: 0; bottom: 0; border-radius: 0 18px 18px 0; background: #fdf7e3; display: block; }
+.ten { position: absolute; left: 0; top: 0; width: 72px; height: 90px; border-radius: 18px 0 0 18px; background: #f2c14e; display: block; }
+.ten b { position: absolute; left: 0; top: -70px; font-family: "Archivo Black", sans-serif; font-size: 50px; color: #f2c14e; white-space: nowrap; }
+</style>
+
+<script>
+// Verse 1 pictures: the old jar with a few coins, a phone sold as a dream (three taps), 10 % set aside.
+const jar = q(".jar"), coinsG = q(".coins"), phone = q(".phone"), tap = q(".tap"), bar = q(".bar"), ten = q(".ten");
+const MX = W * (PORTRAIT ? 0.5 : 0.4), MY = H * (PORTRAIT ? 0.62 : 0.66);
+[[95, 290], [140, 296], [185, 290], [118, 268], [163, 270]].forEach(([x, y]) => {
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 22); coinsG.appendChild(c);
+});
+function win(ta, a, b) { return VX.clamp(VX.sp(ta, a, 3, 0.7), 0, 1.1) * (1 - VX.E.inCubic(VX.prog(ta, b - 0.2, b))); }
+MOTIF = function (ta) {
+  const j = win(ta, 16.75, 19.2);
+  VX.tf(jar, `translate3d(${(MX - 150).toFixed(1)}px, ${(MY - 120 + (1 - VX.clamp(j)) * 60).toFixed(1)}px, 0) scale(${j.toFixed(3)})`);
+  jar.style.opacity = j > 0.01 ? "1" : "0";
+  const ph = win(ta, 22.35, 25.9);
+  VX.tf(phone, `translate3d(${(MX - 125).toFixed(1)}px, ${(MY - 200).toFixed(1)}px, 0) rotate(-6deg) scale(${ph.toFixed(3)})`);
+  phone.style.opacity = ph > 0.01 ? "1" : "0";
+  let tp = -1;
+  [24.11, 24.57, 25.29].forEach((t0) => { if (ta >= t0 && ta < t0 + 0.35) tp = VX.prog(ta, t0, t0 + 0.35); });
+  tap.style.opacity = tp >= 0 ? (1 - tp).toFixed(3) : "0";
+  VX.tf(tap, `scale(${(0.3 + Math.max(tp, 0) * 1.1).toFixed(3)})`);
+  const b = win(ta, 37.5, 41.0);
+  VX.tf(bar, `translate3d(${(MX - 360).toFixed(1)}px, ${(MY - 20).toFixed(1)}px, 0) scale(${b.toFixed(3)})`);
+  bar.style.opacity = b > 0.01 ? "1" : "0";
+  const d = VX.E.inOutCubic(VX.prog(ta, 38.3, 39.0));
+  VX.tf(ten, `translate3d(${(d * -40).toFixed(1)}px, ${(d * 70).toFixed(1)}px, 0) rotate(${(d * -12).toFixed(2)}deg)`);
+};
+</script>
