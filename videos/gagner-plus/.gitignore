@@ -1,0 +1,5 @@
+node_modules/
+.hyperframes/
+renders/*
+!renders/gagner-plus-9x16.mp4
+assets/audio/mix.wav

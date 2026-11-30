@@ -1,0 +1,1939 @@
+{
+ "total": 57.0,
+ "vo": [
+  {
+   "id": "vo1",
+   "src": "assets/voice/vo1.mp3",
+   "start": 0.15,
+   "dur": 7.079
+  },
+  {
+   "id": "vo2",
+   "src": "assets/voice/vo2.mp3",
+   "start": 7.45,
+   "dur": 9.169
+  },
+  {
+   "id": "vo3",
+   "src": "assets/voice/vo3.mp3",
+   "start": 16.85,
+   "dur": 8.751
+  },
+  {
+   "id": "vo4",
+   "src": "assets/voice/vo4.mp3",
+   "start": 25.85,
+   "dur": 8.281
+  },
+  {
+   "id": "vo5",
+   "src": "assets/voice/vo5.mp3",
+   "start": 34.35,
+   "dur": 7.393
+  },
+  {
+   "id": "vo6",
+   "src": "assets/voice/vo6.mp3",
+   "start": 41.95,
+   "dur": 6.687
+  },
+  {
+   "id": "vo7",
+   "src": "assets/voice/vo7.mp3",
+   "start": 48.85,
+   "dur": 6.531
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 7.3
+  },
+  {
+   "id": "s2",
+   "start": 7.3,
+   "end": 16.7
+  },
+  {
+   "id": "s3",
+   "start": 16.7,
+   "end": 25.7
+  },
+  {
+   "id": "s4",
+   "start": 25.7,
+   "end": 34.2
+  },
+  {
+   "id": "s5",
+   "start": 34.2,
+   "end": 41.8
+  },
+  {
+   "id": "s6",
+   "start": 41.8,
+   "end": 48.7
+  },
+  {
+   "id": "s7",
+   "start": 48.7,
+   "end": 57.0
+  }
+ ],
+ "captions": [
+  {
+   "words": [
+    {
+     "text": "Partie",
+     "start": 0.22,
+     "end": 0.75
+    },
+    {
+     "text": "2.",
+     "start": 0.75,
+     "end": 1.14
+    }
+   ],
+   "start": 0.22,
+   "end": 1.14
+  },
+  {
+   "words": [
+    {
+     "text": "Pour",
+     "start": 1.14,
+     "end": 1.53
+    },
+    {
+     "text": "devenir",
+     "start": 1.53,
+     "end": 1.83
+    },
+    {
+     "text": "riche",
+     "start": 1.83,
+     "end": 2.14
+    }
+   ],
+   "start": 1.14,
+   "end": 2.14
+  },
+  {
+   "words": [
+    {
+     "text": "plus",
+     "start": 2.14,
+     "end": 2.62
+    },
+    {
+     "text": "tôt,",
+     "start": 2.62,
+     "end": 3.04
+    }
+   ],
+   "start": 2.14,
+   "end": 3.04
+  },
+  {
+   "words": [
+    {
+     "text": "il",
+     "start": 3.04,
+     "end": 3.1
+    },
+    {
+     "text": "faut",
+     "start": 3.1,
+     "end": 3.23
+    },
+    {
+     "text": "aussi",
+     "start": 3.23,
+     "end": 3.55
+    }
+   ],
+   "start": 3.04,
+   "end": 3.55
+  },
+  {
+   "words": [
+    {
+     "text": "gagner",
+     "start": 3.55,
+     "end": 4.0
+    },
+    {
+     "text": "plus.",
+     "start": 4.0,
+     "end": 5.0
+    }
+   ],
+   "start": 3.55,
+   "end": 5.0
+  },
+  {
+   "words": [
+    {
+     "text": "Voici",
+     "start": 5.0,
+     "end": 5.3
+    },
+    {
+     "text": "5",
+     "start": 5.3,
+     "end": 5.51
+    },
+    {
+     "text": "vraies",
+     "start": 5.51,
+     "end": 5.89
+    }
+   ],
+   "start": 5.0,
+   "end": 5.89
+  },
+  {
+   "words": [
+    {
+     "text": "façons,",
+     "start": 5.89,
+     "end": 6.34
+    }
+   ],
+   "start": 5.89,
+   "end": 6.34
+  },
+  {
+   "words": [
+    {
+     "text": "sans",
+     "start": 6.34,
+     "end": 6.64
+    },
+    {
+     "text": "arnaque.",
+     "start": 6.64,
+     "end": 7.129
+    }
+   ],
+   "start": 6.34,
+   "end": 7.129
+  },
+  {
+   "words": [
+    {
+     "text": "Un :",
+     "start": 7.51,
+     "end": 7.97
+    }
+   ],
+   "start": 7.51,
+   "end": 7.97
+  },
+  {
+   "words": [
+    {
+     "text": "négocie",
+     "start": 7.97,
+     "end": 8.56
+    },
+    {
+     "text": "ton",
+     "start": 8.56,
+     "end": 8.82
+    },
+    {
+     "text": "salaire.",
+     "start": 8.82,
+     "end": 9.56
+    }
+   ],
+   "start": 7.97,
+   "end": 9.56
+  },
+  {
+   "words": [
+    {
+     "text": "Note",
+     "start": 9.56,
+     "end": 9.91
+    },
+    {
+     "text": "tes",
+     "start": 9.91,
+     "end": 9.94
+    },
+    {
+     "text": "résultats,",
+     "start": 9.94,
+     "end": 10.57
+    }
+   ],
+   "start": 9.56,
+   "end": 10.57
+  },
+  {
+   "words": [
+    {
+     "text": "compare",
+     "start": 10.57,
+     "end": 10.98
+    },
+    {
+     "text": "les",
+     "start": 10.98,
+     "end": 11.11
+    },
+    {
+     "text": "salaires",
+     "start": 11.11,
+     "end": 11.55
+    }
+   ],
+   "start": 10.57,
+   "end": 11.55
+  },
+  {
+   "words": [
+    {
+     "text": "de",
+     "start": 11.55,
+     "end": 11.65
+    },
+    {
+     "text": "ton",
+     "start": 11.65,
+     "end": 11.87
+    },
+    {
+     "text": "métier,",
+     "start": 11.87,
+     "end": 12.44
+    }
+   ],
+   "start": 11.55,
+   "end": 12.44
+  },
+  {
+   "words": [
+    {
+     "text": "puis",
+     "start": 12.44,
+     "end": 12.49
+    },
+    {
+     "text": "demande",
+     "start": 12.49,
+     "end": 12.93
+    },
+    {
+     "text": "un",
+     "start": 12.93,
+     "end": 13.03
+    }
+   ],
+   "start": 12.44,
+   "end": 13.03
+  },
+  {
+   "words": [
+    {
+     "text": "rendez-vous.",
+     "start": 13.03,
+     "end": 14.05
+    }
+   ],
+   "start": 13.03,
+   "end": 14.05
+  },
+  {
+   "words": [
+    {
+     "text": "Celui",
+     "start": 14.05,
+     "end": 14.13
+    },
+    {
+     "text": "qui",
+     "start": 14.13,
+     "end": 14.33
+    },
+    {
+     "text": "ne",
+     "start": 14.33,
+     "end": 14.56
+    }
+   ],
+   "start": 14.05,
+   "end": 14.56
+  },
+  {
+   "words": [
+    {
+     "text": "demande",
+     "start": 14.56,
+     "end": 15.06
+    },
+    {
+     "text": "rien",
+     "start": 15.06,
+     "end": 15.37
+    },
+    {
+     "text": "n'obtient",
+     "start": 15.37,
+     "end": 16.12
+    }
+   ],
+   "start": 14.56,
+   "end": 16.12
+  },
+  {
+   "words": [
+    {
+     "text": "rien.",
+     "start": 16.12,
+     "end": 16.519
+    }
+   ],
+   "start": 16.12,
+   "end": 16.519
+  },
+  {
+   "words": [
+    {
+     "text": "Deux :",
+     "start": 16.85,
+     "end": 17.85
+    }
+   ],
+   "start": 16.85,
+   "end": 17.85
+  },
+  {
+   "words": [
+    {
+     "text": "vends",
+     "start": 17.85,
+     "end": 18.11
+    },
+    {
+     "text": "ce",
+     "start": 18.11,
+     "end": 18.26
+    },
+    {
+     "text": "que",
+     "start": 18.26,
+     "end": 18.37
+    }
+   ],
+   "start": 17.85,
+   "end": 18.37
+  },
+  {
+   "words": [
+    {
+     "text": "tu",
+     "start": 18.37,
+     "end": 18.46
+    },
+    {
+     "text": "sais",
+     "start": 18.46,
+     "end": 18.67
+    },
+    {
+     "text": "déjà",
+     "start": 18.67,
+     "end": 18.95
+    }
+   ],
+   "start": 18.37,
+   "end": 18.95
+  },
+  {
+   "words": [
+    {
+     "text": "faire.",
+     "start": 18.95,
+     "end": 19.25
+    }
+   ],
+   "start": 18.95,
+   "end": 19.25
+  },
+  {
+   "words": [
+    {
+     "text": "Cours",
+     "start": 19.25,
+     "end": 19.84
+    },
+    {
+     "text": "particuliers,",
+     "start": 19.84,
+     "end": 21.0
+    }
+   ],
+   "start": 19.25,
+   "end": 21.0
+  },
+  {
+   "words": [
+    {
+     "text": "bricolage,",
+     "start": 21.0,
+     "end": 21.85
+    }
+   ],
+   "start": 21.0,
+   "end": 21.85
+  },
+  {
+   "words": [
+    {
+     "text": "jardinage,",
+     "start": 21.85,
+     "end": 22.81
+    }
+   ],
+   "start": 21.85,
+   "end": 22.81
+  },
+  {
+   "words": [
+    {
+     "text": "garde",
+     "start": 22.81,
+     "end": 23.13
+    },
+    {
+     "text": "d'animaux :",
+     "start": 23.13,
+     "end": 23.85
+    }
+   ],
+   "start": 22.81,
+   "end": 23.85
+  },
+  {
+   "words": [
+    {
+     "text": "tes",
+     "start": 23.85,
+     "end": 24.01
+    },
+    {
+     "text": "voisins",
+     "start": 24.01,
+     "end": 24.38
+    },
+    {
+     "text": "ont",
+     "start": 24.38,
+     "end": 24.59
+    }
+   ],
+   "start": 23.85,
+   "end": 24.59
+  },
+  {
+   "words": [
+    {
+     "text": "besoin",
+     "start": 24.59,
+     "end": 24.86
+    },
+    {
+     "text": "de",
+     "start": 24.86,
+     "end": 24.99
+    },
+    {
+     "text": "toi.",
+     "start": 24.99,
+     "end": 25.501
+    }
+   ],
+   "start": 24.59,
+   "end": 25.501
+  },
+  {
+   "words": [
+    {
+     "text": "Trois :",
+     "start": 25.92,
+     "end": 26.49
+    }
+   ],
+   "start": 25.92,
+   "end": 26.49
+  },
+  {
+   "words": [
+    {
+     "text": "apprends",
+     "start": 26.49,
+     "end": 26.8
+    },
+    {
+     "text": "une",
+     "start": 26.8,
+     "end": 26.99
+    },
+    {
+     "text": "compétence",
+     "start": 26.99,
+     "end": 27.61
+    }
+   ],
+   "start": 26.49,
+   "end": 27.61
+  },
+  {
+   "words": [
+    {
+     "text": "qui",
+     "start": 27.61,
+     "end": 27.75
+    },
+    {
+     "text": "paie.",
+     "start": 27.75,
+     "end": 28.61
+    }
+   ],
+   "start": 27.61,
+   "end": 28.61
+  },
+  {
+   "words": [
+    {
+     "text": "Montage",
+     "start": 28.61,
+     "end": 28.8
+    },
+    {
+     "text": "vidéo,",
+     "start": 28.8,
+     "end": 29.57
+    }
+   ],
+   "start": 28.61,
+   "end": 29.57
+  },
+  {
+   "words": [
+    {
+     "text": "design,",
+     "start": 29.57,
+     "end": 30.27
+    }
+   ],
+   "start": 29.57,
+   "end": 30.27
+  },
+  {
+   "words": [
+    {
+     "text": "code",
+     "start": 30.27,
+     "end": 30.59
+    },
+    {
+     "text": "ou",
+     "start": 30.59,
+     "end": 30.73
+    },
+    {
+     "text": "rédaction :",
+     "start": 30.73,
+     "end": 31.68
+    }
+   ],
+   "start": 30.27,
+   "end": 31.68
+  },
+  {
+   "words": [
+    {
+     "text": "quelques",
+     "start": 31.68,
+     "end": 31.87
+    },
+    {
+     "text": "mois",
+     "start": 31.87,
+     "end": 32.05
+    },
+    {
+     "text": "d'apprentissage",
+     "start": 32.05,
+     "end": 32.75
+    }
+   ],
+   "start": 31.68,
+   "end": 32.75
+  },
+  {
+   "words": [
+    {
+     "text": "peuvent",
+     "start": 32.75,
+     "end": 33.09
+    },
+    {
+     "text": "changer",
+     "start": 33.09,
+     "end": 33.41
+    },
+    {
+     "text": "tes",
+     "start": 33.41,
+     "end": 33.55
+    }
+   ],
+   "start": 32.75,
+   "end": 33.55
+  },
+  {
+   "words": [
+    {
+     "text": "revenus.",
+     "start": 33.55,
+     "end": 34.031
+    }
+   ],
+   "start": 33.55,
+   "end": 34.031
+  },
+  {
+   "words": [
+    {
+     "text": "Quatre :",
+     "start": 34.45,
+     "end": 35.35
+    }
+   ],
+   "start": 34.45,
+   "end": 35.35
+  },
+  {
+   "words": [
+    {
+     "text": "revends",
+     "start": 35.35,
+     "end": 35.65
+    },
+    {
+     "text": "ce",
+     "start": 35.65,
+     "end": 35.73
+    },
+    {
+     "text": "qui",
+     "start": 35.73,
+     "end": 35.89
+    }
+   ],
+   "start": 35.35,
+   "end": 35.89
+  },
+  {
+   "words": [
+    {
+     "text": "dort",
+     "start": 35.89,
+     "end": 36.03
+    },
+    {
+     "text": "chez",
+     "start": 36.03,
+     "end": 36.19
+    },
+    {
+     "text": "toi.",
+     "start": 36.19,
+     "end": 36.65
+    }
+   ],
+   "start": 35.89,
+   "end": 36.65
+  },
+  {
+   "words": [
+    {
+     "text": "Vêtements,",
+     "start": 36.65,
+     "end": 37.94
+    }
+   ],
+   "start": 36.65,
+   "end": 37.94
+  },
+  {
+   "words": [
+    {
+     "text": "objets,",
+     "start": 37.94,
+     "end": 38.38
+    }
+   ],
+   "start": 37.94,
+   "end": 38.38
+  },
+  {
+   "words": [
+    {
+     "text": "électronique :",
+     "start": 38.38,
+     "end": 39.53
+    }
+   ],
+   "start": 38.38,
+   "end": 39.53
+  },
+  {
+   "words": [
+    {
+     "text": "c'est",
+     "start": 39.53,
+     "end": 39.79
+    },
+    {
+     "text": "de",
+     "start": 39.79,
+     "end": 39.84
+    },
+    {
+     "text": "l'argent",
+     "start": 39.84,
+     "end": 40.27
+    }
+   ],
+   "start": 39.53,
+   "end": 40.27
+  },
+  {
+   "words": [
+    {
+     "text": "qui",
+     "start": 40.27,
+     "end": 40.44
+    },
+    {
+     "text": "ne",
+     "start": 40.44,
+     "end": 40.54
+    },
+    {
+     "text": "sert",
+     "start": 40.54,
+     "end": 40.76
+    }
+   ],
+   "start": 40.27,
+   "end": 40.76
+  },
+  {
+   "words": [
+    {
+     "text": "à",
+     "start": 40.76,
+     "end": 40.81
+    },
+    {
+     "text": "rien.",
+     "start": 40.81,
+     "end": 41.643
+    }
+   ],
+   "start": 40.76,
+   "end": 41.643
+  },
+  {
+   "words": [
+    {
+     "text": "Cinq :",
+     "start": 41.95,
+     "end": 42.97
+    }
+   ],
+   "start": 41.95,
+   "end": 42.97
+  },
+  {
+   "words": [
+    {
+     "text": "fuis",
+     "start": 42.97,
+     "end": 43.12
+    },
+    {
+     "text": "les",
+     "start": 43.12,
+     "end": 43.25
+    },
+    {
+     "text": "promesses",
+     "start": 43.25,
+     "end": 43.63
+    }
+   ],
+   "start": 42.97,
+   "end": 43.63
+  },
+  {
+   "words": [
+    {
+     "text": "d'argent",
+     "start": 43.63,
+     "end": 43.97
+    },
+    {
+     "text": "facile.",
+     "start": 43.97,
+     "end": 44.5
+    }
+   ],
+   "start": 43.63,
+   "end": 44.5
+  },
+  {
+   "words": [
+    {
+     "text": "Si",
+     "start": 44.5,
+     "end": 44.72
+    },
+    {
+     "text": "on",
+     "start": 44.72,
+     "end": 44.8
+    },
+    {
+     "text": "te",
+     "start": 44.8,
+     "end": 44.95
+    }
+   ],
+   "start": 44.5,
+   "end": 44.95
+  },
+  {
+   "words": [
+    {
+     "text": "promet",
+     "start": 44.95,
+     "end": 45.43
+    },
+    {
+     "text": "de",
+     "start": 45.43,
+     "end": 45.53
+    },
+    {
+     "text": "gagner",
+     "start": 45.53,
+     "end": 45.84
+    }
+   ],
+   "start": 44.95,
+   "end": 45.84
+  },
+  {
+   "words": [
+    {
+     "text": "gros",
+     "start": 45.84,
+     "end": 46.07
+    },
+    {
+     "text": "sans",
+     "start": 46.07,
+     "end": 46.27
+    },
+    {
+     "text": "effort,",
+     "start": 46.27,
+     "end": 47.03
+    }
+   ],
+   "start": 45.84,
+   "end": 47.03
+  },
+  {
+   "words": [
+    {
+     "text": "c'est",
+     "start": 47.03,
+     "end": 47.2
+    },
+    {
+     "text": "toi",
+     "start": 47.2,
+     "end": 47.32
+    },
+    {
+     "text": "qu'on",
+     "start": 47.32,
+     "end": 47.6
+    }
+   ],
+   "start": 47.03,
+   "end": 47.6
+  },
+  {
+   "words": [
+    {
+     "text": "veut",
+     "start": 47.6,
+     "end": 47.7
+    },
+    {
+     "text": "faire",
+     "start": 47.7,
+     "end": 47.96
+    },
+    {
+     "text": "payer.",
+     "start": 47.96,
+     "end": 48.537
+    }
+   ],
+   "start": 47.6,
+   "end": 48.537
+  },
+  {
+   "words": [
+    {
+     "text": "Gagner",
+     "start": 48.85,
+     "end": 49.33
+    },
+    {
+     "text": "plus,",
+     "start": 49.33,
+     "end": 49.89
+    }
+   ],
+   "start": 48.85,
+   "end": 49.89
+  },
+  {
+   "words": [
+    {
+     "text": "épargner,",
+     "start": 49.89,
+     "end": 50.73
+    }
+   ],
+   "start": 49.89,
+   "end": 50.73
+  },
+  {
+   "words": [
+    {
+     "text": "investir :",
+     "start": 50.73,
+     "end": 51.53
+    }
+   ],
+   "start": 50.73,
+   "end": 51.53
+  },
+  {
+   "words": [
+    {
+     "text": "tu",
+     "start": 51.53,
+     "end": 51.64
+    },
+    {
+     "text": "as",
+     "start": 51.64,
+     "end": 51.75
+    },
+    {
+     "text": "maintenant",
+     "start": 51.75,
+     "end": 52.3
+    }
+   ],
+   "start": 51.53,
+   "end": 52.3
+  },
+  {
+   "words": [
+    {
+     "text": "le",
+     "start": 52.3,
+     "end": 52.57
+    },
+    {
+     "text": "plan",
+     "start": 52.57,
+     "end": 52.72
+    },
+    {
+     "text": "complet.",
+     "start": 52.72,
+     "end": 53.31
+    }
+   ],
+   "start": 52.3,
+   "end": 53.31
+  },
+  {
+   "words": [
+    {
+     "text": "Abonne-toi",
+     "start": 53.31,
+     "end": 54.05
+    },
+    {
+     "text": "pour",
+     "start": 54.05,
+     "end": 54.35
+    },
+    {
+     "text": "la",
+     "start": 54.35,
+     "end": 54.5
+    }
+   ],
+   "start": 53.31,
+   "end": 54.5
+  },
+  {
+   "words": [
+    {
+     "text": "partie",
+     "start": 54.5,
+     "end": 54.95
+    },
+    {
+     "text": "3.",
+     "start": 54.95,
+     "end": 55.281
+    }
+   ],
+   "start": 54.5,
+   "end": 55.281
+  }
+ ],
+ "words": [
+  {
+   "text": "Partie",
+   "start": 0.22,
+   "end": 0.75,
+   "line": 0
+  },
+  {
+   "text": "2.",
+   "start": 0.75,
+   "end": 1.14,
+   "line": 0
+  },
+  {
+   "text": "Pour",
+   "start": 1.14,
+   "end": 1.53,
+   "line": 0
+  },
+  {
+   "text": "devenir",
+   "start": 1.53,
+   "end": 1.83,
+   "line": 0
+  },
+  {
+   "text": "riche",
+   "start": 1.83,
+   "end": 2.14,
+   "line": 0
+  },
+  {
+   "text": "plus",
+   "start": 2.14,
+   "end": 2.62,
+   "line": 0
+  },
+  {
+   "text": "tôt,",
+   "start": 2.62,
+   "end": 3.04,
+   "line": 0
+  },
+  {
+   "text": "il",
+   "start": 3.04,
+   "end": 3.1,
+   "line": 0
+  },
+  {
+   "text": "faut",
+   "start": 3.1,
+   "end": 3.23,
+   "line": 0
+  },
+  {
+   "text": "aussi",
+   "start": 3.23,
+   "end": 3.55,
+   "line": 0
+  },
+  {
+   "text": "gagner",
+   "start": 3.55,
+   "end": 4.0,
+   "line": 0
+  },
+  {
+   "text": "plus.",
+   "start": 4.0,
+   "end": 5.0,
+   "line": 0
+  },
+  {
+   "text": "Voici",
+   "start": 5.0,
+   "end": 5.3,
+   "line": 0
+  },
+  {
+   "text": "5",
+   "start": 5.3,
+   "end": 5.51,
+   "line": 0
+  },
+  {
+   "text": "vraies",
+   "start": 5.51,
+   "end": 5.89,
+   "line": 0
+  },
+  {
+   "text": "façons,",
+   "start": 5.89,
+   "end": 6.34,
+   "line": 0
+  },
+  {
+   "text": "sans",
+   "start": 6.34,
+   "end": 6.64,
+   "line": 0
+  },
+  {
+   "text": "arnaque.",
+   "start": 6.64,
+   "end": 7.129,
+   "line": 0
+  },
+  {
+   "text": "Un :",
+   "start": 7.51,
+   "end": 7.97,
+   "line": 1
+  },
+  {
+   "text": "négocie",
+   "start": 7.97,
+   "end": 8.56,
+   "line": 1
+  },
+  {
+   "text": "ton",
+   "start": 8.56,
+   "end": 8.82,
+   "line": 1
+  },
+  {
+   "text": "salaire.",
+   "start": 8.82,
+   "end": 9.56,
+   "line": 1
+  },
+  {
+   "text": "Note",
+   "start": 9.56,
+   "end": 9.91,
+   "line": 1
+  },
+  {
+   "text": "tes",
+   "start": 9.91,
+   "end": 9.94,
+   "line": 1
+  },
+  {
+   "text": "résultats,",
+   "start": 9.94,
+   "end": 10.57,
+   "line": 1
+  },
+  {
+   "text": "compare",
+   "start": 10.57,
+   "end": 10.98,
+   "line": 1
+  },
+  {
+   "text": "les",
+   "start": 10.98,
+   "end": 11.11,
+   "line": 1
+  },
+  {
+   "text": "salaires",
+   "start": 11.11,
+   "end": 11.55,
+   "line": 1
+  },
+  {
+   "text": "de",
+   "start": 11.55,
+   "end": 11.65,
+   "line": 1
+  },
+  {
+   "text": "ton",
+   "start": 11.65,
+   "end": 11.87,
+   "line": 1
+  },
+  {
+   "text": "métier,",
+   "start": 11.87,
+   "end": 12.44,
+   "line": 1
+  },
+  {
+   "text": "puis",
+   "start": 12.44,
+   "end": 12.49,
+   "line": 1
+  },
+  {
+   "text": "demande",
+   "start": 12.49,
+   "end": 12.93,
+   "line": 1
+  },
+  {
+   "text": "un",
+   "start": 12.93,
+   "end": 13.03,
+   "line": 1
+  },
+  {
+   "text": "rendez-vous.",
+   "start": 13.03,
+   "end": 14.05,
+   "line": 1
+  },
+  {
+   "text": "Celui",
+   "start": 14.05,
+   "end": 14.13,
+   "line": 1
+  },
+  {
+   "text": "qui",
+   "start": 14.13,
+   "end": 14.33,
+   "line": 1
+  },
+  {
+   "text": "ne",
+   "start": 14.33,
+   "end": 14.56,
+   "line": 1
+  },
+  {
+   "text": "demande",
+   "start": 14.56,
+   "end": 15.06,
+   "line": 1
+  },
+  {
+   "text": "rien",
+   "start": 15.06,
+   "end": 15.37,
+   "line": 1
+  },
+  {
+   "text": "n'obtient",
+   "start": 15.37,
+   "end": 16.12,
+   "line": 1
+  },
+  {
+   "text": "rien.",
+   "start": 16.12,
+   "end": 16.519,
+   "line": 1
+  },
+  {
+   "text": "Deux :",
+   "start": 16.85,
+   "end": 17.85,
+   "line": 2
+  },
+  {
+   "text": "vends",
+   "start": 17.85,
+   "end": 18.11,
+   "line": 2
+  },
+  {
+   "text": "ce",
+   "start": 18.11,
+   "end": 18.26,
+   "line": 2
+  },
+  {
+   "text": "que",
+   "start": 18.26,
+   "end": 18.37,
+   "line": 2
+  },
+  {
+   "text": "tu",
+   "start": 18.37,
+   "end": 18.46,
+   "line": 2
+  },
+  {
+   "text": "sais",
+   "start": 18.46,
+   "end": 18.67,
+   "line": 2
+  },
+  {
+   "text": "déjà",
+   "start": 18.67,
+   "end": 18.95,
+   "line": 2
+  },
+  {
+   "text": "faire.",
+   "start": 18.95,
+   "end": 19.25,
+   "line": 2
+  },
+  {
+   "text": "Cours",
+   "start": 19.25,
+   "end": 19.84,
+   "line": 2
+  },
+  {
+   "text": "particuliers,",
+   "start": 19.84,
+   "end": 21.0,
+   "line": 2
+  },
+  {
+   "text": "bricolage,",
+   "start": 21.0,
+   "end": 21.85,
+   "line": 2
+  },
+  {
+   "text": "jardinage,",
+   "start": 21.85,
+   "end": 22.81,
+   "line": 2
+  },
+  {
+   "text": "garde",
+   "start": 22.81,
+   "end": 23.13,
+   "line": 2
+  },
+  {
+   "text": "d'animaux :",
+   "start": 23.13,
+   "end": 23.85,
+   "line": 2
+  },
+  {
+   "text": "tes",
+   "start": 23.85,
+   "end": 24.01,
+   "line": 2
+  },
+  {
+   "text": "voisins",
+   "start": 24.01,
+   "end": 24.38,
+   "line": 2
+  },
+  {
+   "text": "ont",
+   "start": 24.38,
+   "end": 24.59,
+   "line": 2
+  },
+  {
+   "text": "besoin",
+   "start": 24.59,
+   "end": 24.86,
+   "line": 2
+  },
+  {
+   "text": "de",
+   "start": 24.86,
+   "end": 24.99,
+   "line": 2
+  },
+  {
+   "text": "toi.",
+   "start": 24.99,
+   "end": 25.501,
+   "line": 2
+  },
+  {
+   "text": "Trois :",
+   "start": 25.92,
+   "end": 26.49,
+   "line": 3
+  },
+  {
+   "text": "apprends",
+   "start": 26.49,
+   "end": 26.8,
+   "line": 3
+  },
+  {
+   "text": "une",
+   "start": 26.8,
+   "end": 26.99,
+   "line": 3
+  },
+  {
+   "text": "compétence",
+   "start": 26.99,
+   "end": 27.61,
+   "line": 3
+  },
+  {
+   "text": "qui",
+   "start": 27.61,
+   "end": 27.75,
+   "line": 3
+  },
+  {
+   "text": "paie.",
+   "start": 27.75,
+   "end": 28.61,
+   "line": 3
+  },
+  {
+   "text": "Montage",
+   "start": 28.61,
+   "end": 28.8,
+   "line": 3
+  },
+  {
+   "text": "vidéo,",
+   "start": 28.8,
+   "end": 29.57,
+   "line": 3
+  },
+  {
+   "text": "design,",
+   "start": 29.57,
+   "end": 30.27,
+   "line": 3
+  },
+  {
+   "text": "code",
+   "start": 30.27,
+   "end": 30.59,
+   "line": 3
+  },
+  {
+   "text": "ou",
+   "start": 30.59,
+   "end": 30.73,
+   "line": 3
+  },
+  {
+   "text": "rédaction :",
+   "start": 30.73,
+   "end": 31.68,
+   "line": 3
+  },
+  {
+   "text": "quelques",
+   "start": 31.68,
+   "end": 31.87,
+   "line": 3
+  },
+  {
+   "text": "mois",
+   "start": 31.87,
+   "end": 32.05,
+   "line": 3
+  },
+  {
+   "text": "d'apprentissage",
+   "start": 32.05,
+   "end": 32.75,
+   "line": 3
+  },
+  {
+   "text": "peuvent",
+   "start": 32.75,
+   "end": 33.09,
+   "line": 3
+  },
+  {
+   "text": "changer",
+   "start": 33.09,
+   "end": 33.41,
+   "line": 3
+  },
+  {
+   "text": "tes",
+   "start": 33.41,
+   "end": 33.55,
+   "line": 3
+  },
+  {
+   "text": "revenus.",
+   "start": 33.55,
+   "end": 34.031,
+   "line": 3
+  },
+  {
+   "text": "Quatre :",
+   "start": 34.45,
+   "end": 35.35,
+   "line": 4
+  },
+  {
+   "text": "revends",
+   "start": 35.35,
+   "end": 35.65,
+   "line": 4
+  },
+  {
+   "text": "ce",
+   "start": 35.65,
+   "end": 35.73,
+   "line": 4
+  },
+  {
+   "text": "qui",
+   "start": 35.73,
+   "end": 35.89,
+   "line": 4
+  },
+  {
+   "text": "dort",
+   "start": 35.89,
+   "end": 36.03,
+   "line": 4
+  },
+  {
+   "text": "chez",
+   "start": 36.03,
+   "end": 36.19,
+   "line": 4
+  },
+  {
+   "text": "toi.",
+   "start": 36.19,
+   "end": 36.65,
+   "line": 4
+  },
+  {
+   "text": "Vêtements,",
+   "start": 36.65,
+   "end": 37.94,
+   "line": 4
+  },
+  {
+   "text": "objets,",
+   "start": 37.94,
+   "end": 38.38,
+   "line": 4
+  },
+  {
+   "text": "électronique :",
+   "start": 38.38,
+   "end": 39.53,
+   "line": 4
+  },
+  {
+   "text": "c'est",
+   "start": 39.53,
+   "end": 39.79,
+   "line": 4
+  },
+  {
+   "text": "de",
+   "start": 39.79,
+   "end": 39.84,
+   "line": 4
+  },
+  {
+   "text": "l'argent",
+   "start": 39.84,
+   "end": 40.27,
+   "line": 4
+  },
+  {
+   "text": "qui",
+   "start": 40.27,
+   "end": 40.44,
+   "line": 4
+  },
+  {
+   "text": "ne",
+   "start": 40.44,
+   "end": 40.54,
+   "line": 4
+  },
+  {
+   "text": "sert",
+   "start": 40.54,
+   "end": 40.76,
+   "line": 4
+  },
+  {
+   "text": "à",
+   "start": 40.76,
+   "end": 40.81,
+   "line": 4
+  },
+  {
+   "text": "rien.",
+   "start": 40.81,
+   "end": 41.643,
+   "line": 4
+  },
+  {
+   "text": "Cinq :",
+   "start": 41.95,
+   "end": 42.97,
+   "line": 5
+  },
+  {
+   "text": "fuis",
+   "start": 42.97,
+   "end": 43.12,
+   "line": 5
+  },
+  {
+   "text": "les",
+   "start": 43.12,
+   "end": 43.25,
+   "line": 5
+  },
+  {
+   "text": "promesses",
+   "start": 43.25,
+   "end": 43.63,
+   "line": 5
+  },
+  {
+   "text": "d'argent",
+   "start": 43.63,
+   "end": 43.97,
+   "line": 5
+  },
+  {
+   "text": "facile.",
+   "start": 43.97,
+   "end": 44.5,
+   "line": 5
+  },
+  {
+   "text": "Si",
+   "start": 44.5,
+   "end": 44.72,
+   "line": 5
+  },
+  {
+   "text": "on",
+   "start": 44.72,
+   "end": 44.8,
+   "line": 5
+  },
+  {
+   "text": "te",
+   "start": 44.8,
+   "end": 44.95,
+   "line": 5
+  },
+  {
+   "text": "promet",
+   "start": 44.95,
+   "end": 45.43,
+   "line": 5
+  },
+  {
+   "text": "de",
+   "start": 45.43,
+   "end": 45.53,
+   "line": 5
+  },
+  {
+   "text": "gagner",
+   "start": 45.53,
+   "end": 45.84,
+   "line": 5
+  },
+  {
+   "text": "gros",
+   "start": 45.84,
+   "end": 46.07,
+   "line": 5
+  },
+  {
+   "text": "sans",
+   "start": 46.07,
+   "end": 46.27,
+   "line": 5
+  },
+  {
+   "text": "effort,",
+   "start": 46.27,
+   "end": 47.03,
+   "line": 5
+  },
+  {
+   "text": "c'est",
+   "start": 47.03,
+   "end": 47.2,
+   "line": 5
+  },
+  {
+   "text": "toi",
+   "start": 47.2,
+   "end": 47.32,
+   "line": 5
+  },
+  {
+   "text": "qu'on",
+   "start": 47.32,
+   "end": 47.6,
+   "line": 5
+  },
+  {
+   "text": "veut",
+   "start": 47.6,
+   "end": 47.7,
+   "line": 5
+  },
+  {
+   "text": "faire",
+   "start": 47.7,
+   "end": 47.96,
+   "line": 5
+  },
+  {
+   "text": "payer.",
+   "start": 47.96,
+   "end": 48.537,
+   "line": 5
+  },
+  {
+   "text": "Gagner",
+   "start": 48.85,
+   "end": 49.33,
+   "line": 6
+  },
+  {
+   "text": "plus,",
+   "start": 49.33,
+   "end": 49.89,
+   "line": 6
+  },
+  {
+   "text": "épargner,",
+   "start": 49.89,
+   "end": 50.73,
+   "line": 6
+  },
+  {
+   "text": "investir :",
+   "start": 50.73,
+   "end": 51.53,
+   "line": 6
+  },
+  {
+   "text": "tu",
+   "start": 51.53,
+   "end": 51.64,
+   "line": 6
+  },
+  {
+   "text": "as",
+   "start": 51.64,
+   "end": 51.75,
+   "line": 6
+  },
+  {
+   "text": "maintenant",
+   "start": 51.75,
+   "end": 52.3,
+   "line": 6
+  },
+  {
+   "text": "le",
+   "start": 52.3,
+   "end": 52.57,
+   "line": 6
+  },
+  {
+   "text": "plan",
+   "start": 52.57,
+   "end": 52.72,
+   "line": 6
+  },
+  {
+   "text": "complet.",
+   "start": 52.72,
+   "end": 53.31,
+   "line": 6
+  },
+  {
+   "text": "Abonne-toi",
+   "start": 53.31,
+   "end": 54.05,
+   "line": 6
+  },
+  {
+   "text": "pour",
+   "start": 54.05,
+   "end": 54.35,
+   "line": 6
+  },
+  {
+   "text": "la",
+   "start": 54.35,
+   "end": 54.5,
+   "line": 6
+  },
+  {
+   "text": "partie",
+   "start": 54.5,
+   "end": 54.95,
+   "line": 6
+  },
+  {
+   "text": "3.",
+   "start": 54.95,
+   "end": 55.281,
+   "line": 6
+  }
+ ]
+}

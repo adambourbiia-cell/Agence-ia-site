@@ -1,0 +1,55 @@
+<div class="cam">
+  <div class="head"><span class="badge">3</span><span class="htitle disp">Une compétence<br>qui paie</span></div>
+
+  <div class="laptop"><div class="lscr"><div class="stack"></div></div><div class="lbase"></div></div>
+  <div class="prog"><i class="pf"></i><span class="disp">Quelques mois</span></div>
+  <div class="up disp">Revenus ↑</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.laptop { position: absolute; left: 190px; top: 470px; width: 700px; }
+.lscr { height: 360px; border-radius: 22px 22px 6px 6px; background: #1d1b17; border: 6px solid var(--ink); padding: 22px; position: relative; overflow: hidden; }
+.lbase { height: 30px; margin: 0 -40px; border-radius: 0 0 20px 20px; background: var(--ink); }
+.stack { display: flex; flex-wrap: wrap; gap: 14px; align-content: flex-start; }
+.stack span { font-family: "Archivo Black", sans-serif; font-size: 34px; text-transform: uppercase; background: var(--green2); color: #fff; padding: 12px 18px; border-radius: 12px; }
+.prog { position: absolute; left: 140px; right: 140px; top: 920px; height: 64px; border-radius: 32px; border: 4px solid var(--ink); background: #fffdf8; overflow: hidden; }
+.pf { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--gold); transform-origin: 0 50%; display: block; }
+.prog span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.up { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font-size: 52px; color: var(--green); }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+function pop(el, ta, t0, f = 3.4, z = 0.6) {
+  const p = VX.sp(ta, t0, f, z);
+  VX.tf(el, `scale(${(ta < t0 ? 0 : VX.clamp(p, 0, 1.15)).toFixed(3)})`);
+  VX.op(el, ta < t0 ? 0 : 1);
+}
+const stack = q(".stack"), laptop = q(".laptop"), pf = q(".pf"), prog = q(".prog"), up = q(".up");
+const SK = [["Montage vidéo", 28.61], ["Design", 29.57], ["Code", 30.27], ["Rédaction", 30.73]].map(([l, t0]) => { const s = document.createElement("span"); s.textContent = l; stack.appendChild(s); return { s, t0 }; });
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  const pl = VX.sp(ta, 27.6, 2.6, 0.78);
+  VX.tf(laptop, `translate3d(0, ${((1 - VX.clamp(pl)) * 160).toFixed(1)}px, 0)`); VX.op(laptop, pl * 1.5);
+  SK.forEach(({ s, t0 }) => pop(s, ta, t0, 3.8, 0.55));
+  VX.op(prog, VX.prog(ta, 31.5, 31.75));
+  VX.tf(pf, `scaleX(${VX.E.inOutSine(VX.prog(ta, 31.7, 33.2)).toFixed(4)})`);
+  pop(up, ta, 33.5, 3.4, 0.55);
+}
+</script>

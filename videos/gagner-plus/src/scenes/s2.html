@@ -1,0 +1,53 @@
+<div class="cam">
+  <div class="head"><span class="badge">1</span><span class="htitle disp">Négocie<br>ton salaire</span></div>
+
+  <div class="card list">
+    <div class="row"><i class="box"><b>✓</b></i>Tes résultats</div>
+    <div class="row"><i class="box"><b>✓</b></i>Salaires du métier</div>
+    <div class="row"><i class="box"><b>✓</b></i>Un rendez-vous</div>
+  </div>
+  <div class="bubble">« Je voudrais parler<br>de mon salaire. »</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.list { left: 110px; right: 110px; top: 500px; padding: 30px 40px; }
+.row { display: flex; align-items: center; gap: 26px; height: 100px; font-family: "Archivo Black", sans-serif; font-size: 44px; text-transform: uppercase; }
+.box { width: 64px; height: 64px; border-radius: 14px; border: 5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-style: normal; }
+.box b { color: var(--green); font-size: 54px; line-height: 1; }
+.bubble { position: absolute; left: 150px; right: 150px; top: 880px; background: var(--green); color: #fff; font-family: "Archivo Black", sans-serif; font-size: 42px; text-align: center; padding: 26px 30px; border-radius: 30px; border: 4px solid var(--ink); }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+function pop(el, ta, t0, f = 3.4, z = 0.6) {
+  const p = VX.sp(ta, t0, f, z);
+  VX.tf(el, `scale(${(ta < t0 ? 0 : VX.clamp(p, 0, 1.15)).toFixed(3)})`);
+  VX.op(el, ta < t0 ? 0 : 1);
+}
+const ticks = qa(".box b"), rows = qa(".row"), list = q(".list"), bubble = q(".bubble");
+const TT = [9.94, 11.87, 13.03];
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  const pl = VX.sp(ta, 9.4, 2.6, 0.78);
+  VX.tf(list, `translate3d(0, ${((1 - VX.clamp(pl)) * 160).toFixed(1)}px, 0)`); VX.op(list, pl * 1.5);
+  ticks.forEach((b, i) => pop(b, ta, TT[i], 4.5, 0.5));
+  rows.forEach((r, i) => VX.op(r, ta < TT[i] - 0.4 ? 0.35 : 1));
+  pop(bubble, ta, 14.1, 3, 0.62);
+}
+</script>

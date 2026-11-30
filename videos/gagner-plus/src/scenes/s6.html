@@ -1,0 +1,51 @@
+<div class="cam">
+  <div class="head"><span class="badge">5</span><span class="htitle disp">Fuis l'argent<br>facile</span></div>
+
+  <div class="phone"><div class="scr" data-layout-allow-overlap><b class="disp">Gagne 10&nbsp;000&nbsp;€<br>par mois</b><span>sans rien faire !</span><i class="btn disp">Clique ici</i></div></div>
+  <div class="stamp disp" data-layout-allow-overlap>Arnaque</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.htitle { color: var(--red); }
+.phone { position: absolute; left: 290px; top: 470px; width: 500px; height: 560px; border-radius: 50px; background: var(--ink); padding: 22px; }
+.scr { height: 100%; border-radius: 32px; background: linear-gradient(160deg, #ffe36b, #ff9f1c); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; padding: 24px; }
+.scr b { font-size: 50px; color: var(--ink); line-height: 1.05; }
+.scr span { font-size: 32px; font-weight: 800; }
+.btn { font-style: normal; background: var(--ink); color: #fff; font-size: 30px; padding: 14px 24px; border-radius: 14px; }
+.stamp { position: absolute; left: 200px; top: 640px; width: 680px; text-align: center; font-size: 110px; color: var(--red); border: 12px solid var(--red); border-radius: 24px; background: rgba(244,239,230,0.85); }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+function pop(el, ta, t0, f = 3.4, z = 0.6) {
+  const p = VX.sp(ta, t0, f, z);
+  VX.tf(el, `scale(${(ta < t0 ? 0 : VX.clamp(p, 0, 1.15)).toFixed(3)})`);
+  VX.op(el, ta < t0 ? 0 : 1);
+}
+const phone = q(".phone"), stamp = q(".stamp");
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  const pp = VX.sp(ta, 44.8, 2.6, 0.75);
+  VX.tf(phone, `translate3d(${((1 - VX.clamp(pp)) * 700).toFixed(1)}px, 0, 0) rotate(${((1 - VX.clamp(pp)) * 14 + 3).toFixed(2)}deg)`);
+  VX.op(phone, ta < 44.8 ? 0 : 1);
+  const ps = VX.sp(ta, 46.27, 4.5, 0.5);
+  VX.tf(stamp, `rotate(-12deg) scale(${(ta < 46.27 ? 0 : 2.2 - 1.2 * VX.clamp(ps, 0, 1.15)).toFixed(3)})`);
+  VX.op(stamp, ta < 46.27 ? 0 : 1);
+}
+</script>

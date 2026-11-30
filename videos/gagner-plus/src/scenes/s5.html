@@ -1,0 +1,65 @@
+<div class="cam">
+  <div class="head"><span class="badge">4</span><span class="htitle disp">Revends ce qui<br>dort chez toi</span></div>
+
+  <div class="boxc"><div class="lid1"></div><div class="lid2"></div></div>
+  <div class="items"><div class="it"><b class="disp">T-shirt</b><span class="tag">€</span></div><div class="it"><b class="disp">Objets</b><span class="tag">€</span></div><div class="it"><b class="disp">Téléphone</b><span class="tag">€</span></div></div>
+  <div class="coins"></div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.boxc { position: absolute; left: 340px; top: 800px; width: 400px; height: 230px; background: #c79a5b; border: 5px solid var(--ink); border-radius: 10px; }
+.lid1, .lid2 { position: absolute; top: -8px; width: 200px; height: 60px; background: #b9894a; border: 5px solid var(--ink); }
+.lid1 { left: -5px; transform-origin: 0 100%; } .lid2 { right: -5px; transform-origin: 100% 100%; }
+.items { position: absolute; left: 90px; right: 90px; top: 480px; display: flex; justify-content: space-between; }
+.it { position: relative; width: 270px; height: 200px; border-radius: 24px; background: #fffdf8; border: 4px solid var(--ink); box-shadow: 7px 8px 0 var(--ink); display: flex; align-items: center; justify-content: center; }
+.it b { font-size: 34px; }
+.tag { position: absolute; right: -14px; top: -20px; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); border: 4px solid var(--ink); font-family: "Archivo Black", sans-serif; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+.coins i { position: absolute; left: 0; top: 0; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: var(--gold); border: 4px solid var(--ink); display: block; }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+function pop(el, ta, t0, f = 3.4, z = 0.6) {
+  const p = VX.sp(ta, t0, f, z);
+  VX.tf(el, `scale(${(ta < t0 ? 0 : VX.clamp(p, 0, 1.15)).toFixed(3)})`);
+  VX.op(el, ta < t0 ? 0 : 1);
+}
+const box = q(".boxc"), l1 = q(".lid1"), l2 = q(".lid2"), its = qa(".it"), tags = qa(".tag"), coinsEl = q(".coins");
+const TI = [36.65, 37.94, 38.38];
+const R = VX.rng(8), CO = [];
+for (let i = 0; i < 9; i++) { const c = document.createElement("i"); coinsEl.appendChild(c); CO.push({ c, vx: (R() - 0.5) * 900, vy: -900 - R() * 400 }); }
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  pop(box, ta, 35.3, 3, 0.7);
+  const o = VX.E.outCubic(VX.prog(ta, 35.85, 36.3));
+  VX.tf(l1, `rotate(${(-o * 120).toFixed(1)}deg)`); VX.tf(l2, `rotate(${(o * 120).toFixed(1)}deg)`);
+  its.forEach((el, i) => {
+    const p = VX.sp(ta, TI[i] - 0.05, 3, 0.62);
+    VX.tf(el, `translate3d(0, ${((1 - VX.clamp(p)) * 330).toFixed(1)}px, 0) scale(${(0.4 + 0.6 * VX.clamp(p, 0, 1.1)).toFixed(3)})`);
+    VX.op(el, ta < TI[i] - 0.05 ? 0 : 1);
+  });
+  tags.forEach((tg, i) => pop(tg, ta, 39.84 + i * 0.1, 4.5, 0.5));
+  CO.forEach((o2, i) => {
+    const tt = ta - 39.84 - i * 0.02;
+    const on = tt > 0 && tt < 1.4;
+    o2.c.style.opacity = on ? (1 - VX.prog(tt, 1.0, 1.4)).toFixed(3) : "0";
+    if (on) VX.tf(o2.c, `translate3d(${(540 + o2.vx * tt).toFixed(1)}px, ${(820 + o2.vy * tt + 1500 * tt * tt).toFixed(1)}px, 0)`);
+  });
+}
+</script>

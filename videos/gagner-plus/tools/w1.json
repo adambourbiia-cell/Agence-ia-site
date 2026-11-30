@@ -1,0 +1,110 @@
+[
+  {
+    "text": "Partie",
+    "start": 0.07,
+    "end": 0.6,
+    "id": "w0"
+  },
+  {
+    "text": "2",
+    "start": 0.6,
+    "end": 0.7,
+    "id": "w1"
+  },
+  {
+    "text": "Pour",
+    "start": 0.99,
+    "end": 1.25,
+    "id": "w2"
+  },
+  {
+    "text": "devenir",
+    "start": 1.38,
+    "end": 1.68,
+    "id": "w3"
+  },
+  {
+    "text": "riche",
+    "start": 1.68,
+    "end": 1.99,
+    "id": "w4"
+  },
+  {
+    "text": "plus",
+    "start": 1.99,
+    "end": 2.47,
+    "id": "w5"
+  },
+  {
+    "text": "tôt,",
+    "start": 2.47,
+    "end": 2.89,
+    "id": "w6"
+  },
+  {
+    "text": "il",
+    "start": 2.89,
+    "end": 2.95,
+    "id": "w7"
+  },
+  {
+    "text": "faut",
+    "start": 2.95,
+    "end": 2.99,
+    "id": "w8"
+  },
+  {
+    "text": "aussi",
+    "start": 3.08,
+    "end": 3.4,
+    "id": "w9"
+  },
+  {
+    "text": "gagner",
+    "start": 3.4,
+    "end": 3.78,
+    "id": "w10"
+  },
+  {
+    "text": "plus.",
+    "start": 3.85,
+    "end": 4.46,
+    "id": "w11"
+  },
+  {
+    "text": "Voici",
+    "start": 4.85,
+    "end": 5.15,
+    "id": "w12"
+  },
+  {
+    "text": "5",
+    "start": 5.15,
+    "end": 5.35,
+    "id": "w13"
+  },
+  {
+    "text": "vrais",
+    "start": 5.36,
+    "end": 5.74,
+    "id": "w14"
+  },
+  {
+    "text": "façons",
+    "start": 5.74,
+    "end": 6.19,
+    "id": "w15"
+  },
+  {
+    "text": "sans",
+    "start": 6.19,
+    "end": 6.49,
+    "id": "w16"
+  },
+  {
+    "text": "arnaque.",
+    "start": 6.49,
+    "end": 7.04,
+    "id": "w17"
+  }
+]

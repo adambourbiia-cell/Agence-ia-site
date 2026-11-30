@@ -1,0 +1,356 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+#root {
+  --paper: #f4efe6;
+  --ink: #15130f;
+  --mute: #5a544a;
+  --green: #0b7a45;
+  --green2: #12a35d;
+  --red: #c8322f;
+  --gold: #f2b705;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+}
+#root * { box-sizing: border-box; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+.disp { font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 0.95; letter-spacing: -0.01em; }
+.num { font-family: "Inter", sans-serif; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.tag { display: inline-flex; align-items: center; gap: 14px; font-family: "Archivo Black", sans-serif; font-size: 34px; text-transform: uppercase; }
+.badge { display: inline-flex; align-items: center; justify-content: center; width: 92px; height: 92px; border-radius: 22px; background: var(--ink); color: var(--paper); font-family: "Archivo Black", sans-serif; font-size: 58px; }
+.card { position: absolute; background: #fffdf8; border: 4px solid var(--ink); border-radius: 28px; box-shadow: 10px 12px 0 var(--ink); }
+.mw { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.04em 0.02em 0.1em; margin: -0.04em -0.02em -0.1em; }
+.mwi { display: inline-block; }
+
+
+.cap { position: absolute; left: 0; right: 0; top: 0; height: 0; }
+.grp { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 1.12; opacity: 0; }
+.cw { display: inline-block; padding: 0.02em 0.16em 0.06em; margin: 0 0.02em; border-radius: 0.18em; color: var(--ink); }
+.cw.on { background: var(--green); color: #ffffff; }
+
+      </style>
+      <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-duration="57">
+<div class="cap"></div>
+      </div>
+      <script>
+// Shared, deterministic motion helpers. Inlined into every scene by tools/build.mjs.
+// Everything is a pure function of scene time t (seconds) — no clocks, no randomness.
+window.VX = window.VX || (function () {
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, t0, t1) => (t1 <= t0 ? (t >= t1 ? 1 : 0) : clamp((t - t0) / (t1 - t0)));
+  const E = {
+    lin: (p) => p,
+    outCubic: (p) => 1 - Math.pow(1 - p, 3),
+    inCubic: (p) => p * p * p,
+    inOutCubic: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    outQuart: (p) => 1 - Math.pow(1 - p, 4),
+    outExpo: (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)),
+    inExpo: (p) => (p <= 0 ? 0 : Math.pow(2, 10 * p - 10)),
+    inOutExpo: (p) =>
+      p <= 0 ? 0 : p >= 1 ? 1 : p < 0.5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2,
+    inOutSine: (p) => -(Math.cos(Math.PI * p) - 1) / 2,
+  };
+  const tw = (t, t0, t1, a, b, ease = E.outCubic) => lerp(a, b, ease(prog(t, t0, t1)));
+
+  // Closed-form step response of a damped spring (unit step at tau = 0).
+  function step(tau, f, z) {
+    if (tau <= 0) return 0;
+    const w = 2 * Math.PI * f;
+    if (z >= 1) return 1 - Math.exp(-w * tau) * (1 + w * tau);
+    const wd = w * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w * tau) * (Math.cos(wd * tau) + ((z * w) / wd) * Math.sin(wd * tau));
+  }
+  // Spring through a list of target changes: keys = [[t0, v0], [t1, v1], ...].
+  // Value = v0 + sum of (vi - v(i-1)) * step(t - ti): one step response per target change.
+  function spring(t, keys, f = 2.4, z = 0.74) {
+    let v = keys[0][1];
+    for (let i = 1; i < keys.length; i++) v += (keys[i][1] - keys[i - 1][1]) * step(t - keys[i][0], f, z);
+    return v;
+  }
+  // Spring 0 -> 1 starting at t0.
+  const sp = (t, t0, f = 2.4, z = 0.74) => step(t - t0, f, z);
+
+  // Seeded PRNG (mulberry32) for deterministic scatter.
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let r = Math.imul(a ^ (a >>> 15), 1 | a);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const set = (el, css) => {
+    if (!el) return;
+    for (const k in css) {
+      if (k.startsWith("--")) el.style.setProperty(k, css[k]);
+      else el.style[k] = css[k];
+    }
+  };
+  const tf = (el, s) => el && (el.style.transform = s);
+  const op = (el, v) => el && (el.style.opacity = String(clamp(v)));
+
+  // Split an element's words into mask-reveal structures: <span.mw><span.mwi>word</span></span>
+  function splitWords(el) {
+    const parts = [];
+    const walk = (node, cls) => {
+      for (const child of Array.from(node.childNodes)) {
+        if (child.nodeType === 3) {
+          child.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) parts.push({ space: true });
+            else parts.push({ w, cls });
+          });
+        } else if (child.nodeType === 1) {
+          walk(child, (cls ? cls + " " : "") + (child.className || ""));
+        }
+      }
+    };
+    walk(el, "");
+    el.innerHTML = "";
+    const words = [];
+    parts.forEach((p) => {
+      if (p.space) {
+        el.appendChild(document.createTextNode(" "));
+        return;
+      }
+      const mw = document.createElement("span");
+      mw.className = "mw";
+      const mwi = document.createElement("span");
+      mwi.className = "mwi" + (p.cls ? " " + p.cls : "");
+      mwi.textContent = p.w;
+      mw.appendChild(mwi);
+      el.appendChild(mw);
+      words.push(mwi);
+    });
+    return words;
+  }
+  // Mask reveal: word rises from below a cut line. times[i] = start time of word i.
+  function revealWords(words, t, times, dur = 0.42) {
+    words.forEach((w, i) => {
+      const t0 = times[Math.min(i, times.length - 1)];
+      const p = sp(t, t0, 2.6, 0.78);
+      tf(w, `translate3d(0, ${(1 - p) * 112}%, 0) rotate(${(1 - clamp(p)) * 4}deg)`);
+      w.style.opacity = t < t0 ? "0" : "1";
+    });
+  }
+  // Exit: words drop/rise away.
+  function hideWords(words, t, t0, stagger = 0.02) {
+    words.forEach((w, i) => {
+      const p = E.inCubic(prog(t, t0 + i * stagger, t0 + i * stagger + 0.3));
+      if (p > 0) tf(w, `translate3d(0, ${-p * 112}%, 0)`);
+    });
+  }
+
+  // Text Rotate: swaps words letter by letter. Builds stacked layers inside `el`.
+  function rotator(el, words, opts = {}) {
+    el.innerHTML = "";
+    el.classList.add("rot");
+    el.setAttribute("data-layout-allow-overlap", ""); // stacked letter layers are intentional
+    const layers = words.map((w) => {
+      const lay = document.createElement("span");
+      lay.className = "rot-layer";
+      const letters = Array.from(w).map((ch) => {
+        const m = document.createElement("span");
+        m.className = "rot-m";
+        const l = document.createElement("span");
+        l.className = "rot-l";
+        l.textContent = ch === " " ? " " : ch;
+        m.appendChild(l);
+        lay.appendChild(m);
+        return l;
+      });
+      el.appendChild(lay);
+      return { lay, letters, width: 0 };
+    });
+    let measured = false;
+    const measure = () => {
+      layers.forEach((L, i) => (L.width = textW(words[i].replace(/ /g, "\u00a0"), el)));
+      measured = layers.every((L) => L.width > 0);
+    };
+    const stg = opts.stagger ?? 0.028;
+    const d = opts.dur ?? 0.34;
+    // times[i] = time word i becomes current (times[0] is its entry time, may be -1 for "already there").
+    function render(t, times) {
+      if (!measured) measure();
+      let cur = 0;
+      for (let i = 0; i < times.length; i++) if (t >= times[i]) cur = i;
+      layers.forEach((L, i) => {
+        const tin = times[i];
+        const tout = i + 1 < times.length ? times[i + 1] : 1e9;
+        L.letters.forEach((l, k) => {
+          const pin = tin < 0 ? 1 : E.outCubic(prog(t, tin + k * stg, tin + k * stg + d));
+          const pout = E.inCubic(prog(t, tout + k * stg, tout + k * stg + d * 0.8));
+          const y = (1 - pin) * 105 - pout * 105;
+          l.style.transform = `translate3d(0, ${y}%, 0)`;
+          l.style.opacity = pin > 0 && pout < 1 ? "1" : "0";
+        });
+      });
+      // width follows the current word with a spring
+      const keys = [[0, layers[0].width]];
+      for (let i = 1; i < times.length; i++) keys.push([times[i], layers[i].width]);
+      el.style.width = spring(t, keys, 2.8, 0.8).toFixed(2) + "px";
+      return cur;
+    }
+    return { measure, render, layers };
+  }
+
+  // Border Beam: a light blob travelling around a rounded rect, masked to the border ring.
+  function beam(host, opts = {}) {
+    const ring = document.createElement("div");
+    ring.className = "beam";
+    ring.setAttribute("data-layout-allow-overflow", "");
+    if (opts.radius != null) ring.style.borderRadius = opts.radius + "px";
+    const dot = document.createElement("div");
+    dot.className = "beam-dot";
+    if (opts.size) set(dot, { width: opts.size + "px", height: opts.size + "px", margin: `${-opts.size / 2}px 0 0 ${-opts.size / 2}px` });
+    ring.appendChild(dot);
+    host.appendChild(ring);
+    let W = 0, H = 0;
+    const R = opts.radius ?? 20;
+    const measure = () => {
+      W = host.offsetWidth;
+      H = host.offsetHeight;
+    };
+    function point(u) {
+      // u in [0,1) along a rounded-rect perimeter, clockwise from top-left straight segment
+      const r = Math.min(R, W / 2, H / 2);
+      const sx = W - 2 * r, sy = H - 2 * r, arc = (Math.PI * r) / 2;
+      const P = 2 * sx + 2 * sy + 4 * arc;
+      let d = (((u % 1) + 1) % 1) * P;
+      const segs = [
+        [sx, (q) => [r + q, 0]],
+        [arc, (q) => { const a = -Math.PI / 2 + (q / arc) * (Math.PI / 2); return [W - r + r * Math.cos(a), r + r * Math.sin(a)]; }],
+        [sy, (q) => [W, r + q]],
+        [arc, (q) => { const a = (q / arc) * (Math.PI / 2); return [W - r + r * Math.cos(a), H - r + r * Math.sin(a)]; }],
+        [sx, (q) => [W - r - q, H]],
+        [arc, (q) => { const a = Math.PI / 2 + (q / arc) * (Math.PI / 2); return [r + r * Math.cos(a), H - r + r * Math.sin(a)]; }],
+        [sy, (q) => [0, H - r - q]],
+        [arc, (q) => { const a = Math.PI + (q / arc) * (Math.PI / 2); return [r + r * Math.cos(a), r + r * Math.sin(a)]; }],
+      ];
+      for (const [len, f] of segs) {
+        if (d <= len) return f(d);
+        d -= len;
+      }
+      return [r, 0];
+    }
+    function render(t, speed = 0.42, phase = 0, alpha = 1) {
+      if (!W) measure();
+      const [x, y] = point(t * speed + phase);
+      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      ring.style.opacity = String(alpha);
+    }
+    return { render, measure, ring };
+  }
+
+  // Layout-independent text width (canvas) — works even while the slot is hidden.
+  const _cv = document.createElement("canvas").getContext("2d");
+  function textW(text, el) {
+    const cs = getComputedStyle(el);
+    _cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ls = parseFloat(cs.letterSpacing) || 0;
+    return _cv.measureText(text).width + ls * Array.from(text).length;
+  }
+
+  // Deterministic looping offset (marquee).
+  const loop = (t, speed, len) => (((t * speed) % len) + len) % len;
+
+  // Render clock: a property setter tweened by the paused GSAP timeline calls render(t)
+  // on every seek, so the whole scene state is a pure function of time.
+  function clock(tl, dur, render) {
+    let cur = -1;
+    const proxy = {};
+    Object.defineProperty(proxy, "t", {
+      get: () => cur,
+      set: (v) => {
+        cur = v;
+        render(v);
+      },
+    });
+    tl.fromTo(proxy, { t: 0 }, { t: dur, duration: dur, ease: "none" }, 0);
+    render(0);
+    return tl;
+  }
+
+  async function ready(fonts) {
+    try {
+      await Promise.all(
+        (fonts || ['800 100px "Syne"', '700 100px "Syne"', '400 40px "Inter"', '600 40px "Inter"']).map((f) => document.fonts.load(f)),
+      );
+      await document.fonts.ready;
+    } catch (e) {}
+  }
+
+  return { textW, clamp, lerp, prog, E, tw, step, spring, sp, rng, set, tf, op, splitWords, revealWords, hideWords, rotator, beam, loop, clock, ready };
+})();
+
+(function () {
+  const ID = "captions";
+  const DUR = 57;
+  const T0 = 0;
+  const A = (x) => x - T0; // absolute (voice-over) time -> scene time
+  const W = 1080, H = 1920;
+  const TL = {"captions":[{"words":[{"text":"Partie","start":0.22,"end":0.75},{"text":"2.","start":0.75,"end":1.14}],"start":0.22,"end":1.14},{"words":[{"text":"Pour","start":1.14,"end":1.53},{"text":"devenir","start":1.53,"end":1.83},{"text":"riche","start":1.83,"end":2.14}],"start":1.14,"end":2.14},{"words":[{"text":"plus","start":2.14,"end":2.62},{"text":"tôt,","start":2.62,"end":3.04}],"start":2.14,"end":3.04},{"words":[{"text":"il","start":3.04,"end":3.1},{"text":"faut","start":3.1,"end":3.23},{"text":"aussi","start":3.23,"end":3.55}],"start":3.04,"end":3.55},{"words":[{"text":"gagner","start":3.55,"end":4},{"text":"plus.","start":4,"end":5}],"start":3.55,"end":5},{"words":[{"text":"Voici","start":5,"end":5.3},{"text":"5","start":5.3,"end":5.51},{"text":"vraies","start":5.51,"end":5.89}],"start":5,"end":5.89},{"words":[{"text":"façons,","start":5.89,"end":6.34}],"start":5.89,"end":6.34},{"words":[{"text":"sans","start":6.34,"end":6.64},{"text":"arnaque.","start":6.64,"end":7.129}],"start":6.34,"end":7.129},{"words":[{"text":"Un :","start":7.51,"end":7.97}],"start":7.51,"end":7.97},{"words":[{"text":"négocie","start":7.97,"end":8.56},{"text":"ton","start":8.56,"end":8.82},{"text":"salaire.","start":8.82,"end":9.56}],"start":7.97,"end":9.56},{"words":[{"text":"Note","start":9.56,"end":9.91},{"text":"tes","start":9.91,"end":9.94},{"text":"résultats,","start":9.94,"end":10.57}],"start":9.56,"end":10.57},{"words":[{"text":"compare","start":10.57,"end":10.98},{"text":"les","start":10.98,"end":11.11},{"text":"salaires","start":11.11,"end":11.55}],"start":10.57,"end":11.55},{"words":[{"text":"de","start":11.55,"end":11.65},{"text":"ton","start":11.65,"end":11.87},{"text":"métier,","start":11.87,"end":12.44}],"start":11.55,"end":12.44},{"words":[{"text":"puis","start":12.44,"end":12.49},{"text":"demande","start":12.49,"end":12.93},{"text":"un","start":12.93,"end":13.03}],"start":12.44,"end":13.03},{"words":[{"text":"rendez-vous.","start":13.03,"end":14.05}],"start":13.03,"end":14.05},{"words":[{"text":"Celui","start":14.05,"end":14.13},{"text":"qui","start":14.13,"end":14.33},{"text":"ne","start":14.33,"end":14.56}],"start":14.05,"end":14.56},{"words":[{"text":"demande","start":14.56,"end":15.06},{"text":"rien","start":15.06,"end":15.37},{"text":"n'obtient","start":15.37,"end":16.12}],"start":14.56,"end":16.12},{"words":[{"text":"rien.","start":16.12,"end":16.519}],"start":16.12,"end":16.519},{"words":[{"text":"Deux :","start":16.85,"end":17.85}],"start":16.85,"end":17.85},{"words":[{"text":"vends","start":17.85,"end":18.11},{"text":"ce","start":18.11,"end":18.26},{"text":"que","start":18.26,"end":18.37}],"start":17.85,"end":18.37},{"words":[{"text":"tu","start":18.37,"end":18.46},{"text":"sais","start":18.46,"end":18.67},{"text":"déjà","start":18.67,"end":18.95}],"start":18.37,"end":18.95},{"words":[{"text":"faire.","start":18.95,"end":19.25}],"start":18.95,"end":19.25},{"words":[{"text":"Cours","start":19.25,"end":19.84},{"text":"particuliers,","start":19.84,"end":21}],"start":19.25,"end":21},{"words":[{"text":"bricolage,","start":21,"end":21.85}],"start":21,"end":21.85},{"words":[{"text":"jardinage,","start":21.85,"end":22.81}],"start":21.85,"end":22.81},{"words":[{"text":"garde","start":22.81,"end":23.13},{"text":"d'animaux :","start":23.13,"end":23.85}],"start":22.81,"end":23.85},{"words":[{"text":"tes","start":23.85,"end":24.01},{"text":"voisins","start":24.01,"end":24.38},{"text":"ont","start":24.38,"end":24.59}],"start":23.85,"end":24.59},{"words":[{"text":"besoin","start":24.59,"end":24.86},{"text":"de","start":24.86,"end":24.99},{"text":"toi.","start":24.99,"end":25.501}],"start":24.59,"end":25.501},{"words":[{"text":"Trois :","start":25.92,"end":26.49}],"start":25.92,"end":26.49},{"words":[{"text":"apprends","start":26.49,"end":26.8},{"text":"une","start":26.8,"end":26.99},{"text":"compétence","start":26.99,"end":27.61}],"start":26.49,"end":27.61},{"words":[{"text":"qui","start":27.61,"end":27.75},{"text":"paie.","start":27.75,"end":28.61}],"start":27.61,"end":28.61},{"words":[{"text":"Montage","start":28.61,"end":28.8},{"text":"vidéo,","start":28.8,"end":29.57}],"start":28.61,"end":29.57},{"words":[{"text":"design,","start":29.57,"end":30.27}],"start":29.57,"end":30.27},{"words":[{"text":"code","start":30.27,"end":30.59},{"text":"ou","start":30.59,"end":30.73},{"text":"rédaction :","start":30.73,"end":31.68}],"start":30.27,"end":31.68},{"words":[{"text":"quelques","start":31.68,"end":31.87},{"text":"mois","start":31.87,"end":32.05},{"text":"d'apprentissage","start":32.05,"end":32.75}],"start":31.68,"end":32.75},{"words":[{"text":"peuvent","start":32.75,"end":33.09},{"text":"changer","start":33.09,"end":33.41},{"text":"tes","start":33.41,"end":33.55}],"start":32.75,"end":33.55},{"words":[{"text":"revenus.","start":33.55,"end":34.031}],"start":33.55,"end":34.031},{"words":[{"text":"Quatre :","start":34.45,"end":35.35}],"start":34.45,"end":35.35},{"words":[{"text":"revends","start":35.35,"end":35.65},{"text":"ce","start":35.65,"end":35.73},{"text":"qui","start":35.73,"end":35.89}],"start":35.35,"end":35.89},{"words":[{"text":"dort","start":35.89,"end":36.03},{"text":"chez","start":36.03,"end":36.19},{"text":"toi.","start":36.19,"end":36.65}],"start":35.89,"end":36.65},{"words":[{"text":"Vêtements,","start":36.65,"end":37.94}],"start":36.65,"end":37.94},{"words":[{"text":"objets,","start":37.94,"end":38.38}],"start":37.94,"end":38.38},{"words":[{"text":"électronique :","start":38.38,"end":39.53}],"start":38.38,"end":39.53},{"words":[{"text":"c'est","start":39.53,"end":39.79},{"text":"de","start":39.79,"end":39.84},{"text":"l'argent","start":39.84,"end":40.27}],"start":39.53,"end":40.27},{"words":[{"text":"qui","start":40.27,"end":40.44},{"text":"ne","start":40.44,"end":40.54},{"text":"sert","start":40.54,"end":40.76}],"start":40.27,"end":40.76},{"words":[{"text":"à","start":40.76,"end":40.81},{"text":"rien.","start":40.81,"end":41.643}],"start":40.76,"end":41.643},{"words":[{"text":"Cinq :","start":41.95,"end":42.97}],"start":41.95,"end":42.97},{"words":[{"text":"fuis","start":42.97,"end":43.12},{"text":"les","start":43.12,"end":43.25},{"text":"promesses","start":43.25,"end":43.63}],"start":42.97,"end":43.63},{"words":[{"text":"d'argent","start":43.63,"end":43.97},{"text":"facile.","start":43.97,"end":44.5}],"start":43.63,"end":44.5},{"words":[{"text":"Si","start":44.5,"end":44.72},{"text":"on","start":44.72,"end":44.8},{"text":"te","start":44.8,"end":44.95}],"start":44.5,"end":44.95},{"words":[{"text":"promet","start":44.95,"end":45.43},{"text":"de","start":45.43,"end":45.53},{"text":"gagner","start":45.53,"end":45.84}],"start":44.95,"end":45.84},{"words":[{"text":"gros","start":45.84,"end":46.07},{"text":"sans","start":46.07,"end":46.27},{"text":"effort,","start":46.27,"end":47.03}],"start":45.84,"end":47.03},{"words":[{"text":"c'est","start":47.03,"end":47.2},{"text":"toi","start":47.2,"end":47.32},{"text":"qu'on","start":47.32,"end":47.6}],"start":47.03,"end":47.6},{"words":[{"text":"veut","start":47.6,"end":47.7},{"text":"faire","start":47.7,"end":47.96},{"text":"payer.","start":47.96,"end":48.537}],"start":47.6,"end":48.537},{"words":[{"text":"Gagner","start":48.85,"end":49.33},{"text":"plus,","start":49.33,"end":49.89}],"start":48.85,"end":49.89},{"words":[{"text":"épargner,","start":49.89,"end":50.73}],"start":49.89,"end":50.73},{"words":[{"text":"investir :","start":50.73,"end":51.53}],"start":50.73,"end":51.53},{"words":[{"text":"tu","start":51.53,"end":51.64},{"text":"as","start":51.64,"end":51.75},{"text":"maintenant","start":51.75,"end":52.3}],"start":51.53,"end":52.3},{"words":[{"text":"le","start":52.3,"end":52.57},{"text":"plan","start":52.57,"end":52.72},{"text":"complet.","start":52.72,"end":53.31}],"start":52.3,"end":53.31},{"words":[{"text":"Abonne-toi","start":53.31,"end":54.05},{"text":"pour","start":54.05,"end":54.35},{"text":"la","start":54.35,"end":54.5}],"start":53.31,"end":54.5},{"words":[{"text":"partie","start":54.5,"end":54.95},{"text":"3.","start":54.95,"end":55.281}],"start":54.5,"end":55.281}]};
+  const root = document.querySelector('[data-composition-id="captions"]');
+  const q = (sel) => root.querySelector(sel);
+  const qa = (sel) => Array.from(root.querySelectorAll(sel));
+
+// Burned-in captions, 1-3 words per group; the word being said lights up green.
+// Bottom of the caption band stays above y = 1248 (the 9:16 platform UI keep-out).
+const cap = q(".cap");
+const BOTTOM = 1236, MAXW = 880;
+const G = TL.captions.map((g) => {
+  const el = document.createElement("div");
+  el.className = "grp";
+  const ws = g.words.map((w) => {
+    const s = document.createElement("span");
+    s.className = "cw";
+    s.textContent = w.text;
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(" "));
+    return { el: s, w };
+  });
+  cap.appendChild(el);
+  return { el, ws, g, fs: 0 };
+});
+// a group leaves exactly when the next one arrives (one group on screen at a time)
+G.forEach((o, i) => { const nx = G[i + 1] ? G[i + 1].g.start - 0.05 : o.g.end + 0.6; o.end = Math.min(nx, o.g.end + 0.7); });
+function render(t) {
+  G.forEach((o) => {
+    if (!o.fs) {
+      const txt = o.g.words.map((w) => w.text).join(" ");
+      const w100 = VX.textW(txt, o.ws[0].el) / (parseFloat(getComputedStyle(o.ws[0].el).fontSize) || 16) * 100;
+      o.fs = Math.max(56, Math.min(92, (MAXW / (w100 * 1.12)) * 100));
+      o.el.style.fontSize = o.fs.toFixed(0) + "px";
+      o.el.style.top = (BOTTOM - o.fs * 1.12 * (w100 * o.fs / 100 * 1.12 > MAXW ? 2 : 1)).toFixed(0) + "px";
+    }
+    const a = o.g.start - 0.05, b = o.end;
+    const on = t >= a && t < b;
+    o.el.style.display = on ? "block" : "none";
+    if (!on) return;
+    const pin = VX.sp(t, a, 4, 0.62);
+    const out = VX.prog(t, b - 0.06, b);
+    o.el.style.opacity = String(VX.clamp(pin * 3) * (1 - out));
+    o.el.style.transform = `translate3d(0, ${((1 - VX.clamp(pin)) * 24).toFixed(1)}px, 0) scale(${(0.86 + 0.14 * VX.clamp(pin, 0, 1.06)).toFixed(4)})`;
+    o.ws.forEach(({ el, w }) => el.classList.toggle("on", t >= w.start - 0.03 && t < w.end));
+  });
+}
+
+  VX.ready(['400 100px "Archivo Black"', '900 100px "Inter"', '600 40px "Inter"']).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    VX.clock(tl, DUR, render);
+    window.__timelines[ID] = tl;
+  });
+})();
+      </script>
+    </template>
+  </body>
+</html>

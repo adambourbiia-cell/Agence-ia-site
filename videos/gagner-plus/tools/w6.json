@@ -1,0 +1,128 @@
+[
+  {
+    "text": "5.",
+    "start": 0,
+    "end": 0.98,
+    "id": "w0"
+  },
+  {
+    "text": "Fuis",
+    "start": 1.02,
+    "end": 1.17,
+    "id": "w1"
+  },
+  {
+    "text": "les",
+    "start": 1.17,
+    "end": 1.3,
+    "id": "w2"
+  },
+  {
+    "text": "promesses",
+    "start": 1.3,
+    "end": 1.68,
+    "id": "w3"
+  },
+  {
+    "text": "d'argent",
+    "start": 1.68,
+    "end": 2.02,
+    "id": "w4"
+  },
+  {
+    "text": "facile.",
+    "start": 2.02,
+    "end": 2.55,
+    "id": "w5"
+  },
+  {
+    "text": "Si",
+    "start": 2.55,
+    "end": 2.77,
+    "id": "w6"
+  },
+  {
+    "text": "on",
+    "start": 2.77,
+    "end": 2.85,
+    "id": "w7"
+  },
+  {
+    "text": "te",
+    "start": 2.85,
+    "end": 3,
+    "id": "w8"
+  },
+  {
+    "text": "promet",
+    "start": 3,
+    "end": 3.48,
+    "id": "w9"
+  },
+  {
+    "text": "de",
+    "start": 3.48,
+    "end": 3.57,
+    "id": "w10"
+  },
+  {
+    "text": "gagner",
+    "start": 3.58,
+    "end": 3.89,
+    "id": "w11"
+  },
+  {
+    "text": "gros",
+    "start": 3.89,
+    "end": 4.12,
+    "id": "w12"
+  },
+  {
+    "text": "sans",
+    "start": 4.12,
+    "end": 4.32,
+    "id": "w13"
+  },
+  {
+    "text": "effort,",
+    "start": 4.32,
+    "end": 5.04,
+    "id": "w14"
+  },
+  {
+    "text": "c'est",
+    "start": 5.08,
+    "end": 5.25,
+    "id": "w15"
+  },
+  {
+    "text": "toi",
+    "start": 5.25,
+    "end": 5.33,
+    "id": "w16"
+  },
+  {
+    "text": "qu'on",
+    "start": 5.37,
+    "end": 5.58,
+    "id": "w17"
+  },
+  {
+    "text": "veut",
+    "start": 5.65,
+    "end": 5.71,
+    "id": "w18"
+  },
+  {
+    "text": "faire",
+    "start": 5.75,
+    "end": 5.95,
+    "id": "w19"
+  },
+  {
+    "text": "payer.",
+    "start": 6.01,
+    "end": 6.3,
+    "id": "w20"
+  }
+]
