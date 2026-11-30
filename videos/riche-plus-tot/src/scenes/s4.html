@@ -1,0 +1,57 @@
+<div class="cam">
+  <div class="head"><span class="badge">3</span><span class="htitle disp">Fuis le<br>crédit conso</span></div>
+
+  <div class="cc"><div class="chip"></div><div class="ctxt disp">Crédit renouvelable</div><div class="cnum num">•••• •••• •••• 4021</div></div>
+  <div class="rate"><span class="approx num">≈</span><span class="rv num">0</span><span class="pc num">&nbsp;%</span></div>
+  <div class="per disp">par an</div>
+  <svg class="cross" viewBox="0 0 200 200"><path pathLength="100" d="M20 20 L180 180"/><path pathLength="100" d="M180 20 L20 180"/></svg>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.htitle { color: var(--red); }
+.cc { position: absolute; left: 190px; top: 520px; width: 700px; height: 420px; border-radius: 34px; background: linear-gradient(135deg, #2a2722, #15130f); box-shadow: 12px 14px 0 rgba(21,19,15,0.25); padding: 44px 50px; color: #f4efe6; }
+.chip { width: 110px; height: 82px; border-radius: 14px; background: linear-gradient(135deg, #e9c46a, #b8902f); }
+.ctxt { font-size: 40px; margin-top: 70px; }
+.cnum { font-size: 40px; font-weight: 600; margin-top: 30px; letter-spacing: 0.08em; }
+.rate { position: absolute; left: 0; right: 0; top: 560px; text-align: center; color: var(--red); font-size: 300px; line-height: 1; }
+.approx { font-size: 180px; vertical-align: 40px; }
+.per { position: absolute; left: 0; right: 0; top: 890px; text-align: center; font-size: 60px; color: var(--red); }
+.cross { position: absolute; left: 440px; top: 630px; width: 200px; height: 200px; overflow: visible; }
+.cross path { stroke: var(--red); stroke-width: 26; stroke-linecap: round; fill: none; stroke-dasharray: 100 120; }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+const cc = q(".cc"), rate = q(".rate"), rv = q(".rv"), per = q(".per"), cross = qa(".cross path"), crossEl = q(".cross");
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  const pc = VX.sp(ta, 21.9, 2.4, 0.75);
+  const away = VX.E.inOutCubic(VX.prog(ta, 24.55, 24.95));
+  VX.tf(cc, `translate3d(${((1 - VX.clamp(pc)) * 900).toFixed(1)}px, ${(away * -40).toFixed(1)}px, 0) rotate(${((1 - VX.clamp(pc)) * 12 - 4 + away * -6).toFixed(2)}deg) scale(${(1 - away * 0.35).toFixed(3)})`);
+  VX.op(cc, (ta < 21.9 ? 0 : 1) * (1 - away));
+  // the rate is the biggest thing on screen
+  const v = 20 * VX.E.outQuart(VX.prog(ta, 24.7, 25.55));
+  rv.textContent = Math.round(v);
+  VX.op(rate, VX.prog(ta, 24.6, 24.75));
+  VX.tf(rate, `scale(${(0.7 + 0.3 * VX.E.outCubic(VX.prog(ta, 24.6, 25.55))).toFixed(4)})`);
+  VX.op(per, VX.prog(ta, 25.5, 25.7));
+  cross.forEach((p, i) => p.style.strokeDashoffset = (100 * (1 - VX.E.outCubic(VX.prog(ta, 26.0 + i * 0.1, 26.22 + i * 0.1)))).toFixed(2));
+  VX.tf(crossEl, `scale(2.2)`);
+}
+</script>

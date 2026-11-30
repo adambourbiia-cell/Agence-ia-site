@@ -1,0 +1,53 @@
+<div class="cam">
+  <div class="hook disp"><div class="l l1">Devenir</div><div class="l l2">riche</div><div class="l l3"><span class="vite" data-layout-allow-overlap>vite ?</span></div></div>
+  <svg class="strike" viewBox="0 0 600 120"><path pathLength="100" d="M10 70 C 120 30, 220 100, 330 55 S 520 40, 590 62"/></svg>
+  <div class="stamp disp" data-layout-allow-overlap>plus tôt.</div>
+  <div class="rules"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  <div class="rlabel disp">5 vraies règles</div>
+</div>
+
+<style>
+.hook { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 168px; }
+.l { display: block; }
+.vite { display: inline-block; }
+.strike { position: absolute; left: 230px; top: 640px; width: 620px; height: 124px; overflow: visible; }
+.strike path { fill: none; stroke: var(--red); stroke-width: 22; stroke-linecap: round; stroke-dasharray: 100 120; }
+.stamp { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 132px; color: var(--green); }
+.rules { position: absolute; left: 0; right: 0; top: 960px; display: flex; justify-content: center; gap: 22px; }
+.rules span { width: 96px; height: 96px; border-radius: 24px; background: var(--ink); color: var(--paper); font-family: "Archivo Black", sans-serif; font-size: 56px; display: flex; align-items: center; justify-content: center; }
+.rlabel { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 46px; color: var(--mute); }
+</style>
+
+<script>
+// Hook: the myth is on screen at frame 0, then struck through and corrected.
+const lines = qa(".l"), vite = q(".vite"), strike = q(".strike path"), stamp = q(".stamp");
+const chips = qa(".rules span"), rlabel = q(".rlabel"), hook = q(".hook"), cam = q(".cam");
+const VITE = 1.89, TOT = 3.96, CINQ = 4.77;
+function render(t) {
+  // frame 0 already reads: tiny settle only
+  lines.forEach((l, i) => VX.tf(l, `translate3d(0, ${((1 - VX.sp(t, -0.2 + i * 0.05, 3, 0.8)) * 20).toFixed(1)}px, 0)`));
+  const s = VX.E.outCubic(VX.prog(t, VITE - 0.05, VITE + 0.22));
+  strike.style.strokeDashoffset = (100 * (1 - s)).toFixed(2);
+  vite.style.color = s > 0.5 ? "#c8322f" : "";
+  vite.style.opacity = (1 - 0.45 * s).toFixed(3);
+  const sh = t > VITE && t < VITE + 0.35 ? Math.sin((t - VITE) * 80) * 14 * Math.exp(-(t - VITE) / 0.1) : 0;
+  const p = VX.sp(t, TOT - 0.04, 4.5, 0.5);
+  VX.tf(stamp, `rotate(-4deg) scale(${(2.2 - 1.2 * p).toFixed(4)})`);
+  VX.op(stamp, t < TOT - 0.04 ? 0 : 1);
+  const lift = VX.E.inOutCubic(VX.prog(t, 4.45, 4.9));
+  VX.tf(hook, `translate3d(0, ${(-lift * 120).toFixed(1)}px, 0) scale(${(1 - lift * 0.22).toFixed(4)})`);
+  VX.tf(stamp, stamp.style.transform + ` translate3d(0, ${(-lift * 150).toFixed(1)}px, 0)`);
+  VX.tf(q(".strike"), `translate3d(0, ${(-lift * 126).toFixed(1)}px, 0) scale(${(1 - lift * 0.22).toFixed(4)})`);
+  chips.forEach((c, i) => {
+    const pc = VX.sp(t, CINQ + i * 0.07, 3.6, 0.6);
+    VX.tf(c, `scale(${VX.clamp(pc, 0, 1.2).toFixed(3)})`);
+  });
+  const pl = VX.sp(t, CINQ, 2.6, 0.8);
+  VX.op(rlabel, pl * 1.4);
+  VX.tf(rlabel, `translate3d(0, ${((1 - VX.clamp(pl)) * 20).toFixed(1)}px, 0)`);
+  // exit: everything slides up for rule 1
+  const out = VX.E.inCubic(VX.prog(t, 5.95, 6.2));
+  VX.tf(cam, `translate3d(${sh.toFixed(1)}px, ${(-out * 500).toFixed(1)}px, 0)`);
+  VX.op(cam, 1 - out);
+}
+</script>

@@ -1,0 +1,51 @@
+<div class="cap"></div>
+
+<style>
+.cap { position: absolute; left: 0; right: 0; top: 0; height: 0; }
+.grp { position: absolute; left: 0; right: 0; text-align: center; font-family: "Archivo Black", sans-serif; text-transform: uppercase; line-height: 1.12; opacity: 0; }
+.cw { display: inline-block; padding: 0.02em 0.16em 0.06em; margin: 0 0.02em; border-radius: 0.18em; color: var(--ink); }
+.cw.on { background: var(--green); color: #ffffff; }
+</style>
+
+<script>
+// Burned-in captions, 1-3 words per group; the word being said lights up green.
+// Bottom of the caption band stays above y = 1248 (the 9:16 platform UI keep-out).
+const cap = q(".cap");
+const BOTTOM = 1236, MAXW = 880;
+const G = TL.captions.map((g) => {
+  const el = document.createElement("div");
+  el.className = "grp";
+  const ws = g.words.map((w) => {
+    const s = document.createElement("span");
+    s.className = "cw";
+    s.textContent = w.text;
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(" "));
+    return { el: s, w };
+  });
+  cap.appendChild(el);
+  return { el, ws, g, fs: 0 };
+});
+// a group leaves exactly when the next one arrives (one group on screen at a time)
+G.forEach((o, i) => { const nx = G[i + 1] ? G[i + 1].g.start - 0.05 : o.g.end + 0.6; o.end = Math.min(nx, o.g.end + 0.7); });
+function render(t) {
+  G.forEach((o) => {
+    if (!o.fs) {
+      const txt = o.g.words.map((w) => w.text).join(" ");
+      const w100 = VX.textW(txt, o.ws[0].el) / (parseFloat(getComputedStyle(o.ws[0].el).fontSize) || 16) * 100;
+      o.fs = Math.max(56, Math.min(92, (MAXW / (w100 * 1.12)) * 100));
+      o.el.style.fontSize = o.fs.toFixed(0) + "px";
+      o.el.style.top = (BOTTOM - o.fs * 1.12 * (w100 * o.fs / 100 * 1.12 > MAXW ? 2 : 1)).toFixed(0) + "px";
+    }
+    const a = o.g.start - 0.05, b = o.end;
+    const on = t >= a && t < b;
+    o.el.style.display = on ? "block" : "none";
+    if (!on) return;
+    const pin = VX.sp(t, a, 4, 0.62);
+    const out = VX.prog(t, b - 0.06, b);
+    o.el.style.opacity = String(VX.clamp(pin * 3) * (1 - out));
+    o.el.style.transform = `translate3d(0, ${((1 - VX.clamp(pin)) * 24).toFixed(1)}px, 0) scale(${(0.86 + 0.14 * VX.clamp(pin, 0, 1.06)).toFixed(4)})`;
+    o.ws.forEach(({ el, w }) => el.classList.toggle("on", t >= w.start - 0.03 && t < w.end));
+  });
+}
+</script>

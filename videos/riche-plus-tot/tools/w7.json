@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Pas",
+    "start": 0.06,
+    "end": 0.18,
+    "id": "w0"
+  },
+  {
+    "text": "de",
+    "start": 0.18,
+    "end": 0.29,
+    "id": "w1"
+  },
+  {
+    "text": "raccourci,",
+    "start": 0.31,
+    "end": 0.89,
+    "id": "w2"
+  },
+  {
+    "text": "juste",
+    "start": 1.16,
+    "end": 1.34,
+    "id": "w3"
+  },
+  {
+    "text": "du",
+    "start": 1.34,
+    "end": 1.4,
+    "id": "w4"
+  },
+  {
+    "text": "temps",
+    "start": 1.49,
+    "end": 1.82,
+    "id": "w5"
+  },
+  {
+    "text": "et",
+    "start": 1.82,
+    "end": 1.96,
+    "id": "w6"
+  },
+  {
+    "text": "de",
+    "start": 1.96,
+    "end": 2.1,
+    "id": "w7"
+  },
+  {
+    "text": "la",
+    "start": 2.1,
+    "end": 2.23,
+    "id": "w8"
+  },
+  {
+    "text": "régularité.",
+    "start": 2.23,
+    "end": 2.98,
+    "id": "w9"
+  },
+  {
+    "text": "Commence",
+    "start": 2.98,
+    "end": 3.54,
+    "id": "w10"
+  },
+  {
+    "text": "aujourd'hui",
+    "start": 3.54,
+    "end": 4.1,
+    "id": "w11"
+  },
+  {
+    "text": "et",
+    "start": 4.13,
+    "end": 4.24,
+    "id": "w12"
+  },
+  {
+    "text": "abonne-toi",
+    "start": 4.24,
+    "end": 4.84,
+    "id": "w13"
+  },
+  {
+    "text": "pour",
+    "start": 4.84,
+    "end": 5.08,
+    "id": "w14"
+  },
+  {
+    "text": "la",
+    "start": 5.08,
+    "end": 5.18,
+    "id": "w15"
+  },
+  {
+    "text": "suite.",
+    "start": 5.27,
+    "end": 5.72,
+    "id": "w16"
+  }
+]

@@ -1,0 +1,6 @@
+node_modules/
+.hyperframes/
+snapshots/
+renders/*
+!renders/riche-plus-tot-9x16.mp4
+assets/audio/mix.wav

@@ -1,0 +1,84 @@
+<div class="cam">
+  <div class="head"><span class="badge">4</span><span class="htitle disp">Investis<br>chaque mois</span></div>
+
+  <div class="chips"><span class="c1">200&nbsp;€/mois</span><span class="c2">7&nbsp;%/an*</span><span class="c3">30 ans</span></div>
+  <div class="card chart">
+    <div class="big num"><span class="bv">0</span>&nbsp;€</div>
+    <svg class="plot" viewBox="0 0 800 380" preserveAspectRatio="none">
+      <path class="area" d=""/><path class="inv" d=""/><path class="bal" d=""/>
+      <line class="ax" x1="0" y1="380" x2="800" y2="380"/>
+    </svg>
+    <div class="lab l72 disp">72&nbsp;000&nbsp;€ versés</div>
+    <div class="lab lint disp">+172&nbsp;000&nbsp;€ d'intérêts composés</div>
+    <div class="yr y0">0</div><div class="yr y30">30 ans</div>
+  </div>
+  <div class="foot">*Hypothèse de rendement moyen, non garantie. Les marchés montent et baissent.</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.chips { position: absolute; left: 110px; right: 80px; top: 460px; display: flex; gap: 18px; }
+.chips span { font-family: "Archivo Black", sans-serif; font-size: 38px; padding: 12px 22px; border-radius: 14px; background: var(--ink); color: var(--paper); text-transform: uppercase; }
+.chart { left: 90px; right: 90px; top: 570px; height: 470px; padding: 24px 30px; overflow: hidden; }
+.big { font-size: 112px; color: var(--green); line-height: 1; }
+.plot { position: absolute; left: 30px; right: 30px; bottom: 50px; height: 250px; width: calc(100% - 60px); overflow: visible; }
+.area { fill: rgba(11,122,69,0.16); }
+.inv { fill: none; stroke: #8b8478; stroke-width: 6; stroke-dasharray: 14 12; }
+.bal { fill: none; stroke: var(--green); stroke-width: 10; stroke-linecap: round; }
+.ax { stroke: var(--ink); stroke-width: 4; }
+.lab { position: absolute; font-size: 30px; }
+.l72 { right: 40px; bottom: 74px; color: var(--mute); }
+.lint { right: 40px; top: 150px; color: var(--ink); background: var(--gold); padding: 8px 14px; border-radius: 10px; }
+.yr { position: absolute; bottom: 12px; font-size: 26px; font-weight: 700; color: var(--mute); }
+.y0 { left: 30px; } .y30 { right: 30px; }
+.foot { position: absolute; left: 110px; right: 90px; top: 1052px; font-size: 22px; color: var(--mute); }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+// One data module drives every figure: 200 EUR a month, 7 %/yr compounded monthly, 30 years.
+const N = 360, r = 0.07 / 12, M = 200;
+const FV = (m) => M * (Math.pow(1 + r, m) - 1) / r;
+const TOTAL = FV(N), PAID = M * N; // ~243 994 and 72 000
+const chips = qa(".chips span"), bv = q(".bv"), area = q(".area"), inv = q(".inv"), bal = q(".bal");
+const l72 = q(".l72"), lint = q(".lint"), foot = q(".foot"), chart = q(".chart");
+const X = (m) => (m / N) * 800, Y = (v) => 380 - (v / TOTAL) * 360;
+function path(k, f) { let d = ""; for (let m = 0; m <= k; m += 3) d += (m ? " L" : "M") + X(m).toFixed(1) + " " + Y(f(m)).toFixed(1); return d; }
+const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  [30.1, 31.6, 35.7].forEach((t0, i) => {
+    const p = VX.sp(ta, t0, 3.4, 0.6);
+    VX.tf(chips[i], `scale(${VX.clamp(p, 0, 1.15).toFixed(3)})`);
+    VX.op(chips[i], ta < t0 ? 0 : 1);
+  });
+  const pc = VX.sp(ta, 28.4, 2.4, 0.8);
+  VX.tf(chart, `translate3d(0, ${((1 - VX.clamp(pc)) * 200).toFixed(1)}px, 0)`); VX.op(chart, pc * 1.5);
+  // the curve draws across 30 years while the total counts up, landing on "244 000"
+  const g = VX.E.inOutSine(VX.prog(ta, 32.6, 34.25));
+  const k = Math.round(g * N / 3) * 3;
+  bal.setAttribute("d", path(k, FV));
+  inv.setAttribute("d", path(k, (m) => M * m));
+  area.setAttribute("d", k ? path(k, FV) + ` L${X(k).toFixed(1)} 380 L0 380 Z` : "");
+  bv.textContent = fmt(FV(k));
+  VX.op(l72, VX.prog(ta, 37.1, 37.4));
+  const pi = VX.sp(ta, 37.85, 3.4, 0.6);
+  VX.tf(lint, `scale(${(ta < 37.85 ? 0 : VX.clamp(pi, 0, 1.15)).toFixed(3)})`);
+  VX.op(foot, VX.prog(ta, 31.7, 32.1));
+}
+</script>

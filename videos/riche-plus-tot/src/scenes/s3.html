@@ -1,0 +1,58 @@
+<div class="cam">
+  <div class="head"><span class="badge">2</span><span class="htitle disp">Ton matelas<br>de sécurité</span></div>
+
+  <div class="months"></div>
+  <div class="mlabel disp">3 à 6 mois de dépenses</div>
+  <div class="hit disp">Imprévu</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.months { position: absolute; left: 120px; right: 120px; top: 720px; height: 150px; display: flex; gap: 18px; }
+.mo { flex: 1; height: 150px; border-radius: 18px; border: 4px solid var(--ink); background: var(--green2); color: #fff; font-family: "Archivo Black", sans-serif; font-size: 40px; display: flex; align-items: center; justify-content: center; box-shadow: 6px 7px 0 var(--ink); }
+.mo.lt { background: #9fd8b6; color: var(--ink); }
+.mlabel { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-size: 48px; }
+.hit { position: absolute; left: 330px; top: 0; width: 420px; height: 130px; border-radius: 22px; background: var(--red); color: #fff; font-size: 52px; display: flex; align-items: center; justify-content: center; border: 4px solid var(--ink); }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+const months = q(".months"), mlabel = q(".mlabel"), hit = q(".hit");
+const MO = [];
+for (let i = 0; i < 6; i++) { const m = document.createElement("div"); m.className = "mo" + (i > 2 ? " lt" : ""); m.textContent = "M" + (i + 1); months.appendChild(m); MO.push(m); }
+const HIT = 19.62;
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  MO.forEach((m, i) => {
+    const t0 = i < 3 ? 15.8 + i * 0.09 : 16.12 + (i - 3) * 0.09;
+    const p = VX.sp(ta, t0, 3.2, 0.62);
+    VX.tf(m, `translate3d(0, ${((1 - p) * -380).toFixed(1)}px, 0)`);
+    VX.op(m, ta < t0 ? 0 : 1);
+  });
+  const pl = VX.sp(ta, 16.8, 2.6, 0.8);
+  VX.op(mlabel, pl * 1.5);
+  // the setback falls on the cushion and bounces off: the wall holds
+  const fall = VX.E.inCubic(VX.prog(ta, HIT - 0.45, HIT));
+  const bounce = ta > HIT ? VX.E.outCubic(VX.prog(ta, HIT, HIT + 0.55)) : 0;
+  const y = 330 + fall * 260 - bounce * 120;
+  VX.tf(hit, `translate3d(${(bounce * 420).toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(bounce * 24).toFixed(2)}deg)`);
+  VX.op(hit, ta < HIT - 0.45 ? 0 : 1 - VX.prog(ta, HIT + 0.3, HIT + 0.6));
+  const sh = ta > HIT && ta < HIT + 0.4 ? Math.sin((ta - HIT) * 70) * 10 * Math.exp(-(ta - HIT) / 0.1) : 0;
+  VX.tf(months, `translate3d(0, ${sh.toFixed(1)}px, 0)`);
+}
+</script>

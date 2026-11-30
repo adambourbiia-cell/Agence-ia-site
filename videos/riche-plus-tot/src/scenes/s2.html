@@ -1,0 +1,60 @@
+<div class="cam">
+  <div class="head"><span class="badge">1</span><span class="htitle disp">Paie-toi<br>en premier</span></div>
+
+  <div class="card pay"><div class="plabel">Ta paie</div><div class="bar"><i class="fill"></i><i class="seg"><b class="num">10&nbsp;%</b></i></div></div>
+  <svg class="jar" viewBox="0 0 300 330"><path class="glass" d="M60 40 h180 v30 c30 20 40 60 40 110 v100 c0 25-20 45-45 45 H65 c-25 0-45-20-45-45 V180 c0-50 10-90 40-110z"/><rect class="lvl" x="24" y="300" width="252" height="0"/><rect class="lid" x="50" y="10" width="200" height="36" rx="10"/></svg>
+  <div class="jlabel disp">Épargne</div>
+  <div class="auto disp">Auto</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.pay { left: 110px; right: 110px; top: 520px; height: 210px; padding: 26px 34px; }
+.plabel { font-family: "Archivo Black", sans-serif; font-size: 40px; text-transform: uppercase; margin-bottom: 18px; }
+.bar { position: relative; height: 92px; border-radius: 16px; background: #e8e1d3; overflow: visible; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 16px; background: var(--ink); transform-origin: 0 50%; display: block; }
+.seg { position: absolute; left: 0; top: 0; height: 92px; width: 10%; border-radius: 16px 0 0 16px; background: var(--gold); display: block; }
+.seg b { position: absolute; left: calc(100% + 20px); top: 14px; font-size: 54px; line-height: 64px; color: #ffffff; white-space: nowrap; }
+.jar { position: absolute; left: 390px; top: 770px; width: 300px; height: 330px; overflow: visible; }
+.glass { fill: rgba(255,255,255,0.6); stroke: var(--ink); stroke-width: 10; }
+.lvl { fill: var(--gold); }
+.lid { fill: var(--ink); }
+.jlabel { position: absolute; left: 0; right: 0; top: 925px; text-align: center; font-size: 44px; }
+.auto { position: absolute; left: 700px; top: 800px; font-size: 40px; color: #fff; background: var(--green); padding: 12px 22px; border-radius: 14px; }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+const fill = q(".fill"), seg = q(".seg"), lvl = q(".lvl"), auto = q(".auto"), jar = q(".jar"), jlabel = q(".jlabel");
+function render(t) {
+  const ta = t + T0;
+  headIn(t, 0.1); camIO(t, DUR);
+  VX.tf(fill, `scaleX(${VX.E.outCubic(VX.prog(ta, 8.3, 8.95)).toFixed(4)})`);
+  const pseg = VX.sp(ta, 9.22, 3.5, 0.6);
+  VX.op(seg, ta < 9.22 ? 0 : 1);
+  // the 10 % slice detaches and drops into the jar
+  const drop = VX.E.inOutCubic(VX.prog(ta, 10.1, 10.75));
+  VX.tf(seg, `translate3d(${(drop * 345).toFixed(1)}px, ${(drop * 330).toFixed(1)}px, 0) scale(${(VX.clamp(pseg, 0, 1.15) * (1 - drop * 0.4)).toFixed(3)})`);
+  if (drop >= 1) VX.op(seg, 0);
+  const lv = VX.E.outCubic(VX.prog(ta, 10.7, 11.2)) * 90 + VX.E.outCubic(VX.prog(ta, 11.65, 12.4)) * 70;
+  lvl.setAttribute("y", (318 - lv).toFixed(1)); lvl.setAttribute("height", lv.toFixed(1));
+  const pj = VX.sp(ta, 9.6, 2.6, 0.75);
+  VX.tf(jar, `translate3d(0, ${((1 - VX.clamp(pj)) * 120).toFixed(1)}px, 0)`); VX.op(jar, pj * 1.5); VX.op(jlabel, pj * 1.5);
+  const pa = VX.sp(ta, 11.62, 4, 0.5);
+  VX.tf(auto, `rotate(-8deg) scale(${(t < A(11.62) ? 0 : 2 - VX.clamp(pa, 0, 1.2)).toFixed(3)})`);
+}
+</script>

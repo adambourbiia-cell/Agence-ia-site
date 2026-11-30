@@ -1,0 +1,65 @@
+<div class="cam">
+  
+
+  <div class="nos disp"><span class="pas">Pas de</span><span class="rac">raccourci.</span></div>
+  <svg class="sc" viewBox="0 0 400 200"><path pathLength="100" d="M20 170 C 120 170, 140 40, 380 30"/><path pathLength="100" class="x" d="M150 50 L250 150 M250 50 L150 150"/></svg>
+  <div class="eq disp"><span class="e1">Temps</span><span class="op">+</span><span class="e2">Régularité</span></div>
+  <div class="go disp">Commence aujourd'hui</div>
+  <div class="sub"><svg class="bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z" fill="#15130f"/><circle cx="12" cy="21" r="2" fill="#15130f"/></svg><span class="sublbl disp">Abonne-toi</span></div>
+  <div class="disc">Contenu éducatif, pas un conseil en investissement.</div>
+</div>
+
+<style>
+.head { position: absolute; left: 110px; right: 80px; top: 300px; display: flex; align-items: center; gap: 30px; }
+.htitle { font-size: 64px; line-height: 0.98; }
+
+.nos { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 120px; }
+.nos span { display: block; }
+.sc { position: absolute; left: 340px; top: 560px; width: 400px; height: 200px; overflow: visible; }
+.sc path { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 100 120; }
+.sc path.x { stroke: var(--red); stroke-width: 18; }
+.eq { position: absolute; left: 0; right: 0; top: 600px; display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 74px; }
+.eq .op { color: var(--green); }
+.go { position: absolute; left: 140px; right: 140px; top: 760px; height: 130px; border-radius: 26px; background: var(--green); color: #fff; font-size: 54px; display: flex; align-items: center; justify-content: center; border: 4px solid var(--ink); box-shadow: 8px 10px 0 var(--ink); }
+.sub { position: absolute; left: 0; right: 0; top: 930px; display: flex; justify-content: center; align-items: center; gap: 16px; }
+.bell { width: 64px; height: 64px; display: block; transform-origin: 50% 10%; }
+.sublbl { font-size: 50px; background: var(--red); color: #fff; padding: 12px 26px; border-radius: 999px; }
+.disc { position: absolute; left: 110px; right: 90px; top: 1052px; font-size: 22px; color: var(--mute); text-align: center; }
+</style>
+
+<script>
+const head = q(".head"), cam = q(".cam");
+function headIn(t, t0) {
+  const p = VX.sp(t, t0, 3, 0.75);
+  VX.tf(head, `translate3d(${((1 - VX.clamp(p)) * -80).toFixed(1)}px, 0, 0)`);
+  VX.op(head, p * 1.6);
+}
+function camIO(t, dur) {
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  const out = VX.E.inCubic(VX.prog(t, dur - 0.28, dur));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420 - out * 520).toFixed(1)}px, 0)`);
+  VX.op(cam, Math.min(pin, 1 - out));
+}
+
+const nos = q(".nos"), sc = qa(".sc path"), scEl = q(".sc"), eq = q(".eq"), e = qa(".eq span"), go = q(".go"), sub = q(".sub"), bell = q(".bell"), disc = q(".disc");
+function render(t) {
+  const ta = t + T0;
+  const pin = VX.E.outCubic(VX.prog(t, 0, 0.35));
+  VX.tf(cam, `translate3d(0, ${((1 - pin) * 420).toFixed(1)}px, 0)`); VX.op(cam, pin);
+  const pn = VX.sp(ta, 45.0, 4.2, 0.55);
+  VX.tf(nos, `scale(${(1.8 - 0.8 * pn).toFixed(4)})`); VX.op(nos, ta < 45.0 ? 0 : 1);
+  sc[0].style.strokeDashoffset = (100 * (1 - VX.E.outCubic(VX.prog(ta, 45.3, 45.7)))).toFixed(2);
+  sc[1].style.strokeDashoffset = (100 * (1 - VX.E.outCubic(VX.prog(ta, 45.75, 46.0)))).toFixed(2);
+  VX.op(scEl, 1 - VX.prog(ta, 46.2, 46.45));
+  const pe = [46.4, 46.95, 47.15].map((t0) => VX.sp(ta, t0, 3.4, 0.6));
+  e.forEach((s, i) => { VX.tf(s, `scale(${VX.clamp(pe[i], 0, 1.12).toFixed(3)})`); VX.op(s, ta < [46.4, 46.95, 47.15][i] ? 0 : 1); });
+  const pg = VX.sp(ta, 47.9, 3.4, 0.55);
+  const press = ta > 48.6 && ta < 48.9 ? 0.94 : 1;
+  VX.tf(go, `scale(${(VX.clamp(pg, 0, 1.12) * press).toFixed(4)})`); VX.op(go, ta < 47.9 ? 0 : 1);
+  const ps = VX.sp(ta, 49.15, 3.4, 0.6);
+  VX.tf(sub, `scale(${VX.clamp(ps, 0, 1.12).toFixed(3)})`); VX.op(sub, ta < 49.15 ? 0 : 1);
+  const ring = ta > 49.3 && ta < 50.6 ? Math.sin((ta - 49.3) * 30) * 18 * Math.exp(-(ta - 49.3) / 0.6) : 0;
+  VX.tf(bell, `rotate(${ring.toFixed(2)}deg)`);
+  VX.op(disc, VX.prog(ta, 49.8, 50.2));
+}
+</script>

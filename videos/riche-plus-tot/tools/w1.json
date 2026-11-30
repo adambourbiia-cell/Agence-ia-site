@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Arrête",
+    "start": 0.04,
+    "end": 0.34,
+    "id": "w0"
+  },
+  {
+    "text": "de",
+    "start": 0.36,
+    "end": 0.48,
+    "id": "w1"
+  },
+  {
+    "text": "chercher",
+    "start": 0.48,
+    "end": 0.96,
+    "id": "w2"
+  },
+  {
+    "text": "à",
+    "start": 0.96,
+    "end": 1.02,
+    "id": "w3"
+  },
+  {
+    "text": "devenir",
+    "start": 1.02,
+    "end": 1.44,
+    "id": "w4"
+  },
+  {
+    "text": "riche",
+    "start": 1.44,
+    "end": 1.74,
+    "id": "w5"
+  },
+  {
+    "text": "vite.",
+    "start": 1.74,
+    "end": 2.04,
+    "id": "w6"
+  },
+  {
+    "text": "Voici",
+    "start": 2.12,
+    "end": 2.42,
+    "id": "w7"
+  },
+  {
+    "text": "comment",
+    "start": 2.43,
+    "end": 2.94,
+    "id": "w8"
+  },
+  {
+    "text": "devenir",
+    "start": 2.94,
+    "end": 3.36,
+    "id": "w9"
+  },
+  {
+    "text": "riche",
+    "start": 3.44,
+    "end": 3.81,
+    "id": "w10"
+  },
+  {
+    "text": "plus",
+    "start": 3.81,
+    "end": 4.02,
+    "id": "w11"
+  },
+  {
+    "text": "tôt,",
+    "start": 4.02,
+    "end": 4.43,
+    "id": "w12"
+  },
+  {
+    "text": "avec",
+    "start": 4.52,
+    "end": 4.62,
+    "id": "w13"
+  },
+  {
+    "text": "cinq",
+    "start": 4.62,
+    "end": 4.81,
+    "id": "w14"
+  },
+  {
+    "text": "vrais",
+    "start": 4.81,
+    "end": 5.04,
+    "id": "w15"
+  },
+  {
+    "text": "règles.",
+    "start": 5.04,
+    "end": 5.48,
+    "id": "w16"
+  }
+]

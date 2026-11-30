@@ -1,0 +1,25 @@
+<div class="paper"></div>
+<div class="grid"></div>
+<div class="margin"></div>
+<div class="grain"></div>
+<div class="vig"></div>
+
+<style>
+.paper { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 35%, #fbf7ef 0%, #f4efe6 60%, #ebe3d4 100%); }
+.grid { position: absolute; left: -120px; top: -120px; width: 1320px; height: 2160px;
+  background-image: linear-gradient(rgba(40, 90, 140, 0.13) 2px, transparent 2px), linear-gradient(90deg, rgba(40, 90, 140, 0.13) 2px, transparent 2px);
+  background-size: 60px 60px; }
+.margin { position: absolute; top: 0; bottom: 0; left: 96px; width: 3px; background: rgba(200, 50, 47, 0.35); }
+.grain { position: absolute; inset: 0; background: url("assets/img/grain.png") repeat; background-size: 360px 360px; opacity: 0.12; mix-blend-mode: multiply; }
+.vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 60%, rgba(60, 45, 20, 0.22) 100%); }
+</style>
+
+<script>
+// Ledger paper: the grid drifts slowly upward, the grain shifts every 8 frames at 60 fps.
+const grid = q(".grid"), grain = q(".grain");
+function render(t) {
+  VX.tf(grid, `translate3d(0, ${(-VX.loop(t, 9, 60)).toFixed(2)}px, 0)`);
+  const k = Math.floor(t * 7.5);
+  grain.style.backgroundPosition = `${(k * 97) % 360}px ${(k * 211) % 360}px`;
+}
+</script>

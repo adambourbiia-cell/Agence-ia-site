@@ -1,0 +1,1847 @@
+{
+ "total": 52.5,
+ "vo": [
+  {
+   "id": "vo1",
+   "src": "assets/voice/vo1.mp3",
+   "start": 0.15,
+   "dur": 5.956
+  },
+  {
+   "id": "vo2",
+   "src": "assets/voice/vo2.mp3",
+   "start": 6.35,
+   "dur": 6.609
+  },
+  {
+   "id": "vo3",
+   "src": "assets/voice/vo3.mp3",
+   "start": 13.2,
+   "dur": 7.079
+  },
+  {
+   "id": "vo4",
+   "src": "assets/voice/vo4.mp3",
+   "start": 20.5,
+   "dur": 6.113
+  },
+  {
+   "id": "vo5",
+   "src": "assets/voice/vo5.mp3",
+   "start": 26.85,
+   "dur": 12.434
+  },
+  {
+   "id": "vo6",
+   "src": "assets/voice/vo6.mp3",
+   "start": 39.55,
+   "dur": 5.146
+  },
+  {
+   "id": "vo7",
+   "src": "assets/voice/vo7.mp3",
+   "start": 44.95,
+   "dur": 5.799
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 6.2
+  },
+  {
+   "id": "s2",
+   "start": 6.2,
+   "end": 13.05
+  },
+  {
+   "id": "s3",
+   "start": 13.05,
+   "end": 20.35
+  },
+  {
+   "id": "s4",
+   "start": 20.35,
+   "end": 26.7
+  },
+  {
+   "id": "s5",
+   "start": 26.7,
+   "end": 39.4
+  },
+  {
+   "id": "s6",
+   "start": 39.4,
+   "end": 44.8
+  },
+  {
+   "id": "s7",
+   "start": 44.8,
+   "end": 52.5
+  }
+ ],
+ "captions": [
+  {
+   "words": [
+    {
+     "text": "Arrête",
+     "start": 0.19,
+     "end": 0.51
+    },
+    {
+     "text": "de",
+     "start": 0.51,
+     "end": 0.63
+    },
+    {
+     "text": "chercher",
+     "start": 0.63,
+     "end": 1.11
+    }
+   ],
+   "start": 0.19,
+   "end": 1.11
+  },
+  {
+   "words": [
+    {
+     "text": "à",
+     "start": 1.11,
+     "end": 1.17
+    },
+    {
+     "text": "devenir",
+     "start": 1.17,
+     "end": 1.59
+    },
+    {
+     "text": "riche",
+     "start": 1.59,
+     "end": 1.89
+    }
+   ],
+   "start": 1.11,
+   "end": 1.89
+  },
+  {
+   "words": [
+    {
+     "text": "vite.",
+     "start": 1.89,
+     "end": 2.27
+    }
+   ],
+   "start": 1.89,
+   "end": 2.27
+  },
+  {
+   "words": [
+    {
+     "text": "Voici",
+     "start": 2.27,
+     "end": 2.58
+    },
+    {
+     "text": "comment",
+     "start": 2.58,
+     "end": 3.09
+    },
+    {
+     "text": "devenir",
+     "start": 3.09,
+     "end": 3.59
+    }
+   ],
+   "start": 2.27,
+   "end": 3.59
+  },
+  {
+   "words": [
+    {
+     "text": "riche",
+     "start": 3.59,
+     "end": 3.96
+    },
+    {
+     "text": "plus",
+     "start": 3.96,
+     "end": 4.17
+    },
+    {
+     "text": "tôt,",
+     "start": 4.17,
+     "end": 4.67
+    }
+   ],
+   "start": 3.59,
+   "end": 4.67
+  },
+  {
+   "words": [
+    {
+     "text": "avec",
+     "start": 4.67,
+     "end": 4.77
+    },
+    {
+     "text": "cinq",
+     "start": 4.77,
+     "end": 4.96
+    },
+    {
+     "text": "vraies",
+     "start": 4.96,
+     "end": 5.19
+    }
+   ],
+   "start": 4.67,
+   "end": 5.19
+  },
+  {
+   "words": [
+    {
+     "text": "règles.",
+     "start": 5.19,
+     "end": 6.006
+    }
+   ],
+   "start": 5.19,
+   "end": 6.006
+  },
+  {
+   "words": [
+    {
+     "text": "Un :",
+     "start": 6.39,
+     "end": 6.83
+    }
+   ],
+   "start": 6.39,
+   "end": 6.83
+  },
+  {
+   "words": [
+    {
+     "text": "paie-toi",
+     "start": 6.83,
+     "end": 7.37
+    },
+    {
+     "text": "en",
+     "start": 7.37,
+     "end": 7.52
+    },
+    {
+     "text": "premier.",
+     "start": 7.52,
+     "end": 8.24
+    }
+   ],
+   "start": 6.83,
+   "end": 8.24
+  },
+  {
+   "words": [
+    {
+     "text": "Le",
+     "start": 8.24,
+     "end": 8.35
+    },
+    {
+     "text": "jour",
+     "start": 8.35,
+     "end": 8.61
+    },
+    {
+     "text": "de",
+     "start": 8.61,
+     "end": 8.68
+    }
+   ],
+   "start": 8.24,
+   "end": 8.68
+  },
+  {
+   "words": [
+    {
+     "text": "ta",
+     "start": 8.68,
+     "end": 8.78
+    },
+    {
+     "text": "paie,",
+     "start": 8.78,
+     "end": 9.27
+    }
+   ],
+   "start": 8.68,
+   "end": 9.27
+  },
+  {
+   "words": [
+    {
+     "text": "10 %",
+     "start": 9.27,
+     "end": 9.64
+    },
+    {
+     "text": "partent",
+     "start": 9.64,
+     "end": 10.16
+    },
+    {
+     "text": "directement",
+     "start": 10.16,
+     "end": 10.9
+    }
+   ],
+   "start": 9.27,
+   "end": 10.9
+  },
+  {
+   "words": [
+    {
+     "text": "en",
+     "start": 10.9,
+     "end": 11.08
+    },
+    {
+     "text": "épargne,",
+     "start": 11.08,
+     "end": 11.65
+    }
+   ],
+   "start": 10.9,
+   "end": 11.65
+  },
+  {
+   "words": [
+    {
+     "text": "automatiquement.",
+     "start": 11.65,
+     "end": 12.859
+    }
+   ],
+   "start": 11.65,
+   "end": 12.859
+  },
+  {
+   "words": [
+    {
+     "text": "Deux :",
+     "start": 13.2,
+     "end": 13.75
+    }
+   ],
+   "start": 13.2,
+   "end": 13.75
+  },
+  {
+   "words": [
+    {
+     "text": "construis",
+     "start": 13.75,
+     "end": 14.2
+    },
+    {
+     "text": "ton",
+     "start": 14.2,
+     "end": 14.4
+    },
+    {
+     "text": "matelas",
+     "start": 14.4,
+     "end": 14.86
+    }
+   ],
+   "start": 13.75,
+   "end": 14.86
+  },
+  {
+   "words": [
+    {
+     "text": "de",
+     "start": 14.86,
+     "end": 14.99
+    },
+    {
+     "text": "sécurité.",
+     "start": 14.99,
+     "end": 15.83
+    }
+   ],
+   "start": 14.86,
+   "end": 15.83
+  },
+  {
+   "words": [
+    {
+     "text": "Trois",
+     "start": 15.83,
+     "end": 15.99
+    },
+    {
+     "text": "à",
+     "start": 15.99,
+     "end": 16.15
+    },
+    {
+     "text": "six",
+     "start": 16.15,
+     "end": 16.36
+    }
+   ],
+   "start": 15.83,
+   "end": 16.36
+  },
+  {
+   "words": [
+    {
+     "text": "mois",
+     "start": 16.36,
+     "end": 16.67
+    },
+    {
+     "text": "de",
+     "start": 16.67,
+     "end": 16.82
+    },
+    {
+     "text": "dépenses",
+     "start": 16.82,
+     "end": 17.44
+    }
+   ],
+   "start": 16.36,
+   "end": 17.44
+  },
+  {
+   "words": [
+    {
+     "text": "de",
+     "start": 17.44,
+     "end": 17.59
+    },
+    {
+     "text": "côté,",
+     "start": 17.59,
+     "end": 18.09
+    }
+   ],
+   "start": 17.44,
+   "end": 18.09
+  },
+  {
+   "words": [
+    {
+     "text": "pour",
+     "start": 18.09,
+     "end": 18.2
+    },
+    {
+     "text": "ne",
+     "start": 18.2,
+     "end": 18.26
+    },
+    {
+     "text": "jamais",
+     "start": 18.26,
+     "end": 18.6
+    }
+   ],
+   "start": 18.09,
+   "end": 18.6
+  },
+  {
+   "words": [
+    {
+     "text": "t'endetter",
+     "start": 18.6,
+     "end": 19.04
+    },
+    {
+     "text": "au",
+     "start": 19.04,
+     "end": 19.16
+    },
+    {
+     "text": "premier",
+     "start": 19.16,
+     "end": 19.6
+    }
+   ],
+   "start": 18.6,
+   "end": 19.6
+  },
+  {
+   "words": [
+    {
+     "text": "imprévu.",
+     "start": 19.6,
+     "end": 20.179
+    }
+   ],
+   "start": 19.6,
+   "end": 20.179
+  },
+  {
+   "words": [
+    {
+     "text": "Trois :",
+     "start": 20.55,
+     "end": 21.5
+    }
+   ],
+   "start": 20.55,
+   "end": 21.5
+  },
+  {
+   "words": [
+    {
+     "text": "fuis",
+     "start": 21.5,
+     "end": 21.76
+    },
+    {
+     "text": "les",
+     "start": 21.76,
+     "end": 21.82
+    },
+    {
+     "text": "crédits",
+     "start": 21.82,
+     "end": 22.15
+    }
+   ],
+   "start": 21.5,
+   "end": 22.15
+  },
+  {
+   "words": [
+    {
+     "text": "à",
+     "start": 22.15,
+     "end": 22.19
+    },
+    {
+     "text": "la",
+     "start": 22.19,
+     "end": 22.28
+    },
+    {
+     "text": "consommation.",
+     "start": 22.28,
+     "end": 22.93
+    }
+   ],
+   "start": 22.15,
+   "end": 22.93
+  },
+  {
+   "words": [
+    {
+     "text": "Un",
+     "start": 22.93,
+     "end": 23.11
+    },
+    {
+     "text": "crédit",
+     "start": 23.11,
+     "end": 23.59
+    },
+    {
+     "text": "renouvelable",
+     "start": 23.59,
+     "end": 24.31
+    }
+   ],
+   "start": 22.93,
+   "end": 24.31
+  },
+  {
+   "words": [
+    {
+     "text": "peut",
+     "start": 24.31,
+     "end": 24.58
+    },
+    {
+     "text": "te",
+     "start": 24.58,
+     "end": 24.74
+    },
+    {
+     "text": "coûter",
+     "start": 24.74,
+     "end": 25.2
+    }
+   ],
+   "start": 24.31,
+   "end": 25.2
+  },
+  {
+   "words": [
+    {
+     "text": "près",
+     "start": 25.2,
+     "end": 25.4
+    },
+    {
+     "text": "de",
+     "start": 25.4,
+     "end": 25.5
+    },
+    {
+     "text": "20 %",
+     "start": 25.5,
+     "end": 26.07
+    }
+   ],
+   "start": 25.2,
+   "end": 26.07
+  },
+  {
+   "words": [
+    {
+     "text": "par",
+     "start": 26.07,
+     "end": 26.32
+    },
+    {
+     "text": "an.",
+     "start": 26.32,
+     "end": 26.513
+    }
+   ],
+   "start": 26.07,
+   "end": 26.513
+  },
+  {
+   "words": [
+    {
+     "text": "Quatre :",
+     "start": 26.94,
+     "end": 27.46
+    }
+   ],
+   "start": 26.94,
+   "end": 27.46
+  },
+  {
+   "words": [
+    {
+     "text": "investis",
+     "start": 27.46,
+     "end": 28.0
+    },
+    {
+     "text": "chaque",
+     "start": 28.0,
+     "end": 28.5
+    },
+    {
+     "text": "mois,",
+     "start": 28.5,
+     "end": 28.96
+    }
+   ],
+   "start": 27.46,
+   "end": 28.96
+  },
+  {
+   "words": [
+    {
+     "text": "même",
+     "start": 28.96,
+     "end": 29.18
+    },
+    {
+     "text": "petit.",
+     "start": 29.18,
+     "end": 30.16
+    }
+   ],
+   "start": 28.96,
+   "end": 30.16
+  },
+  {
+   "words": [
+    {
+     "text": "200 €",
+     "start": 30.16,
+     "end": 30.8
+    },
+    {
+     "text": "par",
+     "start": 30.8,
+     "end": 31.06
+    },
+    {
+     "text": "mois,",
+     "start": 31.06,
+     "end": 31.57
+    }
+   ],
+   "start": 30.16,
+   "end": 31.57
+  },
+  {
+   "words": [
+    {
+     "text": "à",
+     "start": 31.57,
+     "end": 31.66
+    },
+    {
+     "text": "7 %",
+     "start": 31.66,
+     "end": 32.02
+    },
+    {
+     "text": "par",
+     "start": 32.02,
+     "end": 32.29
+    }
+   ],
+   "start": 31.57,
+   "end": 32.29
+  },
+  {
+   "words": [
+    {
+     "text": "an",
+     "start": 32.29,
+     "end": 32.49
+    },
+    {
+     "text": "en",
+     "start": 32.49,
+     "end": 32.65
+    },
+    {
+     "text": "moyenne,",
+     "start": 32.65,
+     "end": 33.37
+    }
+   ],
+   "start": 32.29,
+   "end": 33.37
+  },
+  {
+   "words": [
+    {
+     "text": "ça",
+     "start": 33.37,
+     "end": 33.45
+    },
+    {
+     "text": "peut",
+     "start": 33.45,
+     "end": 33.63
+    },
+    {
+     "text": "faire",
+     "start": 33.63,
+     "end": 33.85
+    }
+   ],
+   "start": 33.37,
+   "end": 33.85
+  },
+  {
+   "words": [
+    {
+     "text": "près",
+     "start": 33.85,
+     "end": 34.1
+    },
+    {
+     "text": "de",
+     "start": 34.1,
+     "end": 34.22
+    },
+    {
+     "text": "244 000 €",
+     "start": 34.22,
+     "end": 35.64
+    }
+   ],
+   "start": 33.85,
+   "end": 35.64
+  },
+  {
+   "words": [
+    {
+     "text": "en",
+     "start": 35.64,
+     "end": 35.76
+    },
+    {
+     "text": "30",
+     "start": 35.76,
+     "end": 36.13
+    },
+    {
+     "text": "ans.",
+     "start": 36.13,
+     "end": 36.37
+    }
+   ],
+   "start": 35.64,
+   "end": 36.37
+  },
+  {
+   "words": [
+    {
+     "text": "Tu",
+     "start": 36.37,
+     "end": 36.62
+    },
+    {
+     "text": "n'en",
+     "start": 36.62,
+     "end": 36.86
+    },
+    {
+     "text": "auras",
+     "start": 36.86,
+     "end": 37.16
+    }
+   ],
+   "start": 36.37,
+   "end": 37.16
+  },
+  {
+   "words": [
+    {
+     "text": "versé",
+     "start": 37.16,
+     "end": 37.51
+    },
+    {
+     "text": "que",
+     "start": 37.51,
+     "end": 37.73
+    },
+    {
+     "text": "72 000.",
+     "start": 37.73,
+     "end": 39.184
+    }
+   ],
+   "start": 37.16,
+   "end": 39.184
+  },
+  {
+   "words": [
+    {
+     "text": "Cinq :",
+     "start": 39.55,
+     "end": 40.7
+    }
+   ],
+   "start": 39.55,
+   "end": 40.7
+  },
+  {
+   "words": [
+    {
+     "text": "augmente",
+     "start": 40.7,
+     "end": 40.98
+    },
+    {
+     "text": "tes",
+     "start": 40.98,
+     "end": 41.14
+    },
+    {
+     "text": "revenus.",
+     "start": 41.14,
+     "end": 41.77
+    }
+   ],
+   "start": 40.7,
+   "end": 41.77
+  },
+  {
+   "words": [
+    {
+     "text": "Une",
+     "start": 41.77,
+     "end": 41.87
+    },
+    {
+     "text": "nouvelle",
+     "start": 41.87,
+     "end": 42.31
+    },
+    {
+     "text": "compétence",
+     "start": 42.31,
+     "end": 42.89
+    }
+   ],
+   "start": 41.77,
+   "end": 42.89
+  },
+  {
+   "words": [
+    {
+     "text": "vaut",
+     "start": 42.89,
+     "end": 43.03
+    },
+    {
+     "text": "plus",
+     "start": 43.03,
+     "end": 43.37
+    },
+    {
+     "text": "que",
+     "start": 43.37,
+     "end": 43.51
+    }
+   ],
+   "start": 42.89,
+   "end": 43.51
+  },
+  {
+   "words": [
+    {
+     "text": "n'importe",
+     "start": 43.51,
+     "end": 44.03
+    },
+    {
+     "text": "quelle",
+     "start": 44.03,
+     "end": 44.31
+    },
+    {
+     "text": "astuce.",
+     "start": 44.31,
+     "end": 44.596
+    }
+   ],
+   "start": 43.51,
+   "end": 44.596
+  },
+  {
+   "words": [
+    {
+     "text": "Pas",
+     "start": 45.01,
+     "end": 45.13
+    },
+    {
+     "text": "de",
+     "start": 45.13,
+     "end": 45.26
+    },
+    {
+     "text": "raccourci.",
+     "start": 45.26,
+     "end": 46.11
+    }
+   ],
+   "start": 45.01,
+   "end": 46.11
+  },
+  {
+   "words": [
+    {
+     "text": "Juste",
+     "start": 46.11,
+     "end": 46.29
+    },
+    {
+     "text": "du",
+     "start": 46.29,
+     "end": 46.44
+    },
+    {
+     "text": "temps",
+     "start": 46.44,
+     "end": 46.77
+    }
+   ],
+   "start": 46.11,
+   "end": 46.77
+  },
+  {
+   "words": [
+    {
+     "text": "et",
+     "start": 46.77,
+     "end": 46.91
+    },
+    {
+     "text": "de",
+     "start": 46.91,
+     "end": 47.05
+    },
+    {
+     "text": "la",
+     "start": 47.05,
+     "end": 47.18
+    }
+   ],
+   "start": 46.77,
+   "end": 47.18
+  },
+  {
+   "words": [
+    {
+     "text": "régularité.",
+     "start": 47.18,
+     "end": 47.93
+    }
+   ],
+   "start": 47.18,
+   "end": 47.93
+  },
+  {
+   "words": [
+    {
+     "text": "Commence",
+     "start": 47.93,
+     "end": 48.49
+    },
+    {
+     "text": "aujourd'hui,",
+     "start": 48.49,
+     "end": 49.08
+    }
+   ],
+   "start": 47.93,
+   "end": 49.08
+  },
+  {
+   "words": [
+    {
+     "text": "et",
+     "start": 49.08,
+     "end": 49.19
+    },
+    {
+     "text": "abonne-toi",
+     "start": 49.19,
+     "end": 49.79
+    },
+    {
+     "text": "pour",
+     "start": 49.79,
+     "end": 50.03
+    }
+   ],
+   "start": 49.08,
+   "end": 50.03
+  },
+  {
+   "words": [
+    {
+     "text": "la",
+     "start": 50.03,
+     "end": 50.22
+    },
+    {
+     "text": "suite.",
+     "start": 50.22,
+     "end": 50.649
+    }
+   ],
+   "start": 50.03,
+   "end": 50.649
+  }
+ ],
+ "words": [
+  {
+   "text": "Arrête",
+   "start": 0.19,
+   "end": 0.51,
+   "line": 0
+  },
+  {
+   "text": "de",
+   "start": 0.51,
+   "end": 0.63,
+   "line": 0
+  },
+  {
+   "text": "chercher",
+   "start": 0.63,
+   "end": 1.11,
+   "line": 0
+  },
+  {
+   "text": "à",
+   "start": 1.11,
+   "end": 1.17,
+   "line": 0
+  },
+  {
+   "text": "devenir",
+   "start": 1.17,
+   "end": 1.59,
+   "line": 0
+  },
+  {
+   "text": "riche",
+   "start": 1.59,
+   "end": 1.89,
+   "line": 0
+  },
+  {
+   "text": "vite.",
+   "start": 1.89,
+   "end": 2.27,
+   "line": 0
+  },
+  {
+   "text": "Voici",
+   "start": 2.27,
+   "end": 2.58,
+   "line": 0
+  },
+  {
+   "text": "comment",
+   "start": 2.58,
+   "end": 3.09,
+   "line": 0
+  },
+  {
+   "text": "devenir",
+   "start": 3.09,
+   "end": 3.59,
+   "line": 0
+  },
+  {
+   "text": "riche",
+   "start": 3.59,
+   "end": 3.96,
+   "line": 0
+  },
+  {
+   "text": "plus",
+   "start": 3.96,
+   "end": 4.17,
+   "line": 0
+  },
+  {
+   "text": "tôt,",
+   "start": 4.17,
+   "end": 4.67,
+   "line": 0
+  },
+  {
+   "text": "avec",
+   "start": 4.67,
+   "end": 4.77,
+   "line": 0
+  },
+  {
+   "text": "cinq",
+   "start": 4.77,
+   "end": 4.96,
+   "line": 0
+  },
+  {
+   "text": "vraies",
+   "start": 4.96,
+   "end": 5.19,
+   "line": 0
+  },
+  {
+   "text": "règles.",
+   "start": 5.19,
+   "end": 6.006,
+   "line": 0
+  },
+  {
+   "text": "Un :",
+   "start": 6.39,
+   "end": 6.83,
+   "line": 1
+  },
+  {
+   "text": "paie-toi",
+   "start": 6.83,
+   "end": 7.37,
+   "line": 1
+  },
+  {
+   "text": "en",
+   "start": 7.37,
+   "end": 7.52,
+   "line": 1
+  },
+  {
+   "text": "premier.",
+   "start": 7.52,
+   "end": 8.24,
+   "line": 1
+  },
+  {
+   "text": "Le",
+   "start": 8.24,
+   "end": 8.35,
+   "line": 1
+  },
+  {
+   "text": "jour",
+   "start": 8.35,
+   "end": 8.61,
+   "line": 1
+  },
+  {
+   "text": "de",
+   "start": 8.61,
+   "end": 8.68,
+   "line": 1
+  },
+  {
+   "text": "ta",
+   "start": 8.68,
+   "end": 8.78,
+   "line": 1
+  },
+  {
+   "text": "paie,",
+   "start": 8.78,
+   "end": 9.27,
+   "line": 1
+  },
+  {
+   "text": "10 %",
+   "start": 9.27,
+   "end": 9.64,
+   "line": 1
+  },
+  {
+   "text": "partent",
+   "start": 9.64,
+   "end": 10.16,
+   "line": 1
+  },
+  {
+   "text": "directement",
+   "start": 10.16,
+   "end": 10.9,
+   "line": 1
+  },
+  {
+   "text": "en",
+   "start": 10.9,
+   "end": 11.08,
+   "line": 1
+  },
+  {
+   "text": "épargne,",
+   "start": 11.08,
+   "end": 11.65,
+   "line": 1
+  },
+  {
+   "text": "automatiquement.",
+   "start": 11.65,
+   "end": 12.859,
+   "line": 1
+  },
+  {
+   "text": "Deux :",
+   "start": 13.2,
+   "end": 13.75,
+   "line": 2
+  },
+  {
+   "text": "construis",
+   "start": 13.75,
+   "end": 14.2,
+   "line": 2
+  },
+  {
+   "text": "ton",
+   "start": 14.2,
+   "end": 14.4,
+   "line": 2
+  },
+  {
+   "text": "matelas",
+   "start": 14.4,
+   "end": 14.86,
+   "line": 2
+  },
+  {
+   "text": "de",
+   "start": 14.86,
+   "end": 14.99,
+   "line": 2
+  },
+  {
+   "text": "sécurité.",
+   "start": 14.99,
+   "end": 15.83,
+   "line": 2
+  },
+  {
+   "text": "Trois",
+   "start": 15.83,
+   "end": 15.99,
+   "line": 2
+  },
+  {
+   "text": "à",
+   "start": 15.99,
+   "end": 16.15,
+   "line": 2
+  },
+  {
+   "text": "six",
+   "start": 16.15,
+   "end": 16.36,
+   "line": 2
+  },
+  {
+   "text": "mois",
+   "start": 16.36,
+   "end": 16.67,
+   "line": 2
+  },
+  {
+   "text": "de",
+   "start": 16.67,
+   "end": 16.82,
+   "line": 2
+  },
+  {
+   "text": "dépenses",
+   "start": 16.82,
+   "end": 17.44,
+   "line": 2
+  },
+  {
+   "text": "de",
+   "start": 17.44,
+   "end": 17.59,
+   "line": 2
+  },
+  {
+   "text": "côté,",
+   "start": 17.59,
+   "end": 18.09,
+   "line": 2
+  },
+  {
+   "text": "pour",
+   "start": 18.09,
+   "end": 18.2,
+   "line": 2
+  },
+  {
+   "text": "ne",
+   "start": 18.2,
+   "end": 18.26,
+   "line": 2
+  },
+  {
+   "text": "jamais",
+   "start": 18.26,
+   "end": 18.6,
+   "line": 2
+  },
+  {
+   "text": "t'endetter",
+   "start": 18.6,
+   "end": 19.04,
+   "line": 2
+  },
+  {
+   "text": "au",
+   "start": 19.04,
+   "end": 19.16,
+   "line": 2
+  },
+  {
+   "text": "premier",
+   "start": 19.16,
+   "end": 19.6,
+   "line": 2
+  },
+  {
+   "text": "imprévu.",
+   "start": 19.6,
+   "end": 20.179,
+   "line": 2
+  },
+  {
+   "text": "Trois :",
+   "start": 20.55,
+   "end": 21.5,
+   "line": 3
+  },
+  {
+   "text": "fuis",
+   "start": 21.5,
+   "end": 21.76,
+   "line": 3
+  },
+  {
+   "text": "les",
+   "start": 21.76,
+   "end": 21.82,
+   "line": 3
+  },
+  {
+   "text": "crédits",
+   "start": 21.82,
+   "end": 22.15,
+   "line": 3
+  },
+  {
+   "text": "à",
+   "start": 22.15,
+   "end": 22.19,
+   "line": 3
+  },
+  {
+   "text": "la",
+   "start": 22.19,
+   "end": 22.28,
+   "line": 3
+  },
+  {
+   "text": "consommation.",
+   "start": 22.28,
+   "end": 22.93,
+   "line": 3
+  },
+  {
+   "text": "Un",
+   "start": 22.93,
+   "end": 23.11,
+   "line": 3
+  },
+  {
+   "text": "crédit",
+   "start": 23.11,
+   "end": 23.59,
+   "line": 3
+  },
+  {
+   "text": "renouvelable",
+   "start": 23.59,
+   "end": 24.31,
+   "line": 3
+  },
+  {
+   "text": "peut",
+   "start": 24.31,
+   "end": 24.58,
+   "line": 3
+  },
+  {
+   "text": "te",
+   "start": 24.58,
+   "end": 24.74,
+   "line": 3
+  },
+  {
+   "text": "coûter",
+   "start": 24.74,
+   "end": 25.2,
+   "line": 3
+  },
+  {
+   "text": "près",
+   "start": 25.2,
+   "end": 25.4,
+   "line": 3
+  },
+  {
+   "text": "de",
+   "start": 25.4,
+   "end": 25.5,
+   "line": 3
+  },
+  {
+   "text": "20 %",
+   "start": 25.5,
+   "end": 26.07,
+   "line": 3
+  },
+  {
+   "text": "par",
+   "start": 26.07,
+   "end": 26.32,
+   "line": 3
+  },
+  {
+   "text": "an.",
+   "start": 26.32,
+   "end": 26.513,
+   "line": 3
+  },
+  {
+   "text": "Quatre :",
+   "start": 26.94,
+   "end": 27.46,
+   "line": 4
+  },
+  {
+   "text": "investis",
+   "start": 27.46,
+   "end": 28.0,
+   "line": 4
+  },
+  {
+   "text": "chaque",
+   "start": 28.0,
+   "end": 28.5,
+   "line": 4
+  },
+  {
+   "text": "mois,",
+   "start": 28.5,
+   "end": 28.96,
+   "line": 4
+  },
+  {
+   "text": "même",
+   "start": 28.96,
+   "end": 29.18,
+   "line": 4
+  },
+  {
+   "text": "petit.",
+   "start": 29.18,
+   "end": 30.16,
+   "line": 4
+  },
+  {
+   "text": "200 €",
+   "start": 30.16,
+   "end": 30.8,
+   "line": 4
+  },
+  {
+   "text": "par",
+   "start": 30.8,
+   "end": 31.06,
+   "line": 4
+  },
+  {
+   "text": "mois,",
+   "start": 31.06,
+   "end": 31.57,
+   "line": 4
+  },
+  {
+   "text": "à",
+   "start": 31.57,
+   "end": 31.66,
+   "line": 4
+  },
+  {
+   "text": "7 %",
+   "start": 31.66,
+   "end": 32.02,
+   "line": 4
+  },
+  {
+   "text": "par",
+   "start": 32.02,
+   "end": 32.29,
+   "line": 4
+  },
+  {
+   "text": "an",
+   "start": 32.29,
+   "end": 32.49,
+   "line": 4
+  },
+  {
+   "text": "en",
+   "start": 32.49,
+   "end": 32.65,
+   "line": 4
+  },
+  {
+   "text": "moyenne,",
+   "start": 32.65,
+   "end": 33.37,
+   "line": 4
+  },
+  {
+   "text": "ça",
+   "start": 33.37,
+   "end": 33.45,
+   "line": 4
+  },
+  {
+   "text": "peut",
+   "start": 33.45,
+   "end": 33.63,
+   "line": 4
+  },
+  {
+   "text": "faire",
+   "start": 33.63,
+   "end": 33.85,
+   "line": 4
+  },
+  {
+   "text": "près",
+   "start": 33.85,
+   "end": 34.1,
+   "line": 4
+  },
+  {
+   "text": "de",
+   "start": 34.1,
+   "end": 34.22,
+   "line": 4
+  },
+  {
+   "text": "244 000 €",
+   "start": 34.22,
+   "end": 35.64,
+   "line": 4
+  },
+  {
+   "text": "en",
+   "start": 35.64,
+   "end": 35.76,
+   "line": 4
+  },
+  {
+   "text": "30",
+   "start": 35.76,
+   "end": 36.13,
+   "line": 4
+  },
+  {
+   "text": "ans.",
+   "start": 36.13,
+   "end": 36.37,
+   "line": 4
+  },
+  {
+   "text": "Tu",
+   "start": 36.37,
+   "end": 36.62,
+   "line": 4
+  },
+  {
+   "text": "n'en",
+   "start": 36.62,
+   "end": 36.86,
+   "line": 4
+  },
+  {
+   "text": "auras",
+   "start": 36.86,
+   "end": 37.16,
+   "line": 4
+  },
+  {
+   "text": "versé",
+   "start": 37.16,
+   "end": 37.51,
+   "line": 4
+  },
+  {
+   "text": "que",
+   "start": 37.51,
+   "end": 37.73,
+   "line": 4
+  },
+  {
+   "text": "72 000.",
+   "start": 37.73,
+   "end": 39.184,
+   "line": 4
+  },
+  {
+   "text": "Cinq :",
+   "start": 39.55,
+   "end": 40.7,
+   "line": 5
+  },
+  {
+   "text": "augmente",
+   "start": 40.7,
+   "end": 40.98,
+   "line": 5
+  },
+  {
+   "text": "tes",
+   "start": 40.98,
+   "end": 41.14,
+   "line": 5
+  },
+  {
+   "text": "revenus.",
+   "start": 41.14,
+   "end": 41.77,
+   "line": 5
+  },
+  {
+   "text": "Une",
+   "start": 41.77,
+   "end": 41.87,
+   "line": 5
+  },
+  {
+   "text": "nouvelle",
+   "start": 41.87,
+   "end": 42.31,
+   "line": 5
+  },
+  {
+   "text": "compétence",
+   "start": 42.31,
+   "end": 42.89,
+   "line": 5
+  },
+  {
+   "text": "vaut",
+   "start": 42.89,
+   "end": 43.03,
+   "line": 5
+  },
+  {
+   "text": "plus",
+   "start": 43.03,
+   "end": 43.37,
+   "line": 5
+  },
+  {
+   "text": "que",
+   "start": 43.37,
+   "end": 43.51,
+   "line": 5
+  },
+  {
+   "text": "n'importe",
+   "start": 43.51,
+   "end": 44.03,
+   "line": 5
+  },
+  {
+   "text": "quelle",
+   "start": 44.03,
+   "end": 44.31,
+   "line": 5
+  },
+  {
+   "text": "astuce.",
+   "start": 44.31,
+   "end": 44.596,
+   "line": 5
+  },
+  {
+   "text": "Pas",
+   "start": 45.01,
+   "end": 45.13,
+   "line": 6
+  },
+  {
+   "text": "de",
+   "start": 45.13,
+   "end": 45.26,
+   "line": 6
+  },
+  {
+   "text": "raccourci.",
+   "start": 45.26,
+   "end": 46.11,
+   "line": 6
+  },
+  {
+   "text": "Juste",
+   "start": 46.11,
+   "end": 46.29,
+   "line": 6
+  },
+  {
+   "text": "du",
+   "start": 46.29,
+   "end": 46.44,
+   "line": 6
+  },
+  {
+   "text": "temps",
+   "start": 46.44,
+   "end": 46.77,
+   "line": 6
+  },
+  {
+   "text": "et",
+   "start": 46.77,
+   "end": 46.91,
+   "line": 6
+  },
+  {
+   "text": "de",
+   "start": 46.91,
+   "end": 47.05,
+   "line": 6
+  },
+  {
+   "text": "la",
+   "start": 47.05,
+   "end": 47.18,
+   "line": 6
+  },
+  {
+   "text": "régularité.",
+   "start": 47.18,
+   "end": 47.93,
+   "line": 6
+  },
+  {
+   "text": "Commence",
+   "start": 47.93,
+   "end": 48.49,
+   "line": 6
+  },
+  {
+   "text": "aujourd'hui,",
+   "start": 48.49,
+   "end": 49.08,
+   "line": 6
+  },
+  {
+   "text": "et",
+   "start": 49.08,
+   "end": 49.19,
+   "line": 6
+  },
+  {
+   "text": "abonne-toi",
+   "start": 49.19,
+   "end": 49.79,
+   "line": 6
+  },
+  {
+   "text": "pour",
+   "start": 49.79,
+   "end": 50.03,
+   "line": 6
+  },
+  {
+   "text": "la",
+   "start": 50.03,
+   "end": 50.22,
+   "line": 6
+  },
+  {
+   "text": "suite.",
+   "start": 50.22,
+   "end": 50.649,
+   "line": 6
+  }
+ ]
+}
