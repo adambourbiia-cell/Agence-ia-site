@@ -2,7 +2,7 @@
 
 ## Titre (100 caractères max)
 ```
-adambourbiia - Vraie Magie (Clip Officiel) | Le Grand Mage n'existe pas
+emervortex - Vraie Magie (Clip Officiel) | Le Grand Mage n'existe pas
 ```
 
 ## Description
@@ -99,7 +99,7 @@ Système… compromis… Le Grand Mage… n'existe… pas…
 Fin de transmission. Maintenant… réveille-toi.
 
 📌 CRÉDITS
-Artiste : adambourbiia
+Artiste : emervortex
 Musique : créée avec Suno (IA)
 Clip : animation motion design
 
@@ -108,14 +108,14 @@ Clip : animation motion design
 
 ## Tags (à coller dans « Tags », 500 caractères max)
 ```
-vraie magie, adambourbiia, rap conscient, rap français, clip officiel, cyberpunk, science fiction, le grand mage, rap engagé, dénonce la magie, illusion, hologramme, algorithme, éveil, réveille-toi, musique ia, suno, synthwave, rap sombre, clip animé, nouveau son 2026
+vraie magie, emervortex, rap conscient, rap français, clip officiel, cyberpunk, science fiction, le grand mage, rap engagé, dénonce la magie, illusion, hologramme, algorithme, éveil, réveille-toi, musique ia, suno, synthwave, rap sombre, clip animé, nouveau son 2026
 ```
 
 ## Réglages à cocher dans YouTube Studio
 | Réglage | Valeur |
 |---|---|
 | Miniature | `miniature_youtube.jpg` |
-| Playlist | crée « adambourbiia – Sons » |
+| Playlist | crée « emervortex – Sons » |
 | Public | **Non, cette vidéo n'est pas conçue pour les enfants** |
 | Contenu modifié ou synthétique | Facultatif : seul le contenu **réaliste** l'exige, et ce clip est animé |
 | Catégorie | **Musique** |
