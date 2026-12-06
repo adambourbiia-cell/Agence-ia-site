@@ -1,0 +1,280 @@
+1
+00:00:07,000 --> 00:00:08,900
+Insert coin…
+
+2
+00:00:08,900 --> 00:00:11,200
+Player one… ready ?
+
+3
+00:00:11,300 --> 00:00:13,100
+Une seule vie.
+
+4
+00:00:13,200 --> 00:00:16,000
+Pas de sauvegarde.
+
+5
+00:00:32,000 --> 00:00:34,400
+J'ai grandi la manette en main, j'connaissais tous les codes
+
+6
+00:00:34,500 --> 00:00:36,900
+Dix vies, des bonus cachés, j'finissais les niveaux en mode
+
+7
+00:00:37,000 --> 00:00:39,400
+Mais la vie c'est pas une console, y'a pas de bouton « recommencer »
+
+8
+00:00:39,500 --> 00:00:41,900
+Quand t'as perdu un an d'ta vie, personne vient te le rembourser
+
+9
+00:00:42,000 --> 00:00:44,600
+J'ai passé des nuits sur l'écran, j'étais roi dans un monde en pixels
+
+10
+00:00:44,700 --> 00:00:46,900
+Pendant qu'dehors mes rêves prenaient la poussière sur l'étagère
+
+11
+00:00:47,000 --> 00:00:50,100
+J'avais des trophées virtuels, mais dans la vraie vie, zéro victoire
+
+12
+00:00:50,200 --> 00:00:52,900
+Alors j'ai éteint la machine, et j'ai regardé mon miroir
+
+13
+00:00:53,000 --> 00:00:54,900
+Le chrono tourne…
+
+14
+00:00:55,000 --> 00:00:57,900
+… la barre de vie descend
+
+15
+00:00:58,100 --> 00:01:00,300
+LÈVE-TOI, JOUEUR, C'EST MAINTENANT !
+
+16
+00:01:00,280 --> 00:01:02,050
+C'EST PAS GAME OVER
+
+17
+00:01:01,980 --> 00:01:03,450
+Tant que j'respire encore
+
+18
+00:01:03,380 --> 00:01:05,750
+Une seule vie, frère, alors je joue la mienne à mort
+
+19
+00:01:05,680 --> 00:01:07,150
+C'EST PAS GAME OVER
+
+20
+00:01:07,080 --> 00:01:08,350
+J'ai pas fini mon histoire
+
+21
+00:01:08,280 --> 00:01:11,050
+Chaque chute, c'est un niveau, chaque boss, c'est ma victoire
+
+22
+00:01:10,980 --> 00:01:13,650
+Pas de continue, pas de triche, pas de code secret
+
+23
+00:01:13,580 --> 00:01:16,150
+Juste mon cœur, ma sueur et les rêves que j'ai faits
+
+24
+00:01:16,080 --> 00:01:18,150
+C'EST PAS GAME OVER (NON, NON)
+
+25
+00:01:18,080 --> 00:01:21,350
+Le meilleur niveau reste à jouer
+
+26
+00:01:23,200 --> 00:01:25,600
+Niveau un : la galère, les poches vides et les doutes
+
+27
+00:01:25,700 --> 00:01:28,000
+Niveau deux : les faux amis qui te laissent seul sur la route
+
+28
+00:01:28,100 --> 00:01:30,500
+Niveau trois : la peur d'échouer, le boss le plus coriace
+
+29
+00:01:30,600 --> 00:01:33,100
+Il t'regarde dans les yeux, il t'dit « t'es trop faible, laisse ta place »
+
+30
+00:01:33,200 --> 00:01:35,600
+Mais j'ai farmé la patience, j'ai monté mon niveau d'mental
+
+31
+00:01:35,700 --> 00:01:38,100
+J'ai pris des coups, j'ai appris les patterns, j'ai trouvé la faille
+
+32
+00:01:38,200 --> 00:01:40,700
+Chaque échec m'a donné de l'XP, chaque larme un nouveau pouvoir
+
+33
+00:01:40,800 --> 00:01:43,300
+Aujourd'hui j'suis level max, et j'écris mon propre savoir
+
+34
+00:01:43,400 --> 00:01:45,300
+Le chrono tourne…
+
+35
+00:01:45,400 --> 00:01:48,500
+… la barre de vie descend
+
+36
+00:01:48,700 --> 00:01:50,900
+LÈVE-TOI, JOUEUR, C'EST MAINTENANT !
+
+37
+00:01:50,880 --> 00:01:52,650
+C'EST PAS GAME OVER
+
+38
+00:01:52,580 --> 00:01:53,950
+Tant que j'respire encore
+
+39
+00:01:53,880 --> 00:01:56,250
+Une seule vie, frère, alors je joue la mienne à mort
+
+40
+00:01:56,180 --> 00:01:57,750
+C'EST PAS GAME OVER
+
+41
+00:01:57,680 --> 00:01:59,050
+J'ai pas fini mon histoire
+
+42
+00:01:58,980 --> 00:02:01,650
+Chaque chute, c'est un niveau, chaque boss, c'est ma victoire
+
+43
+00:02:01,580 --> 00:02:04,350
+Pas de continue, pas de triche, pas de code secret
+
+44
+00:02:04,280 --> 00:02:06,650
+Juste mon cœur, ma sueur et les rêves que j'ai faits
+
+45
+00:02:06,580 --> 00:02:08,750
+C'EST PAS GAME OVER (NON, NON)
+
+46
+00:02:08,680 --> 00:02:10,950
+Le meilleur niveau reste à jouer
+
+47
+00:02:12,100 --> 00:02:14,400
+Si t'es tombé aujourd'hui…
+
+48
+00:02:14,500 --> 00:02:17,800
+Si t'as l'impression d'avoir perdu toutes tes vies…
+
+49
+00:02:17,900 --> 00:02:20,200
+Écoute-moi bien : tant que ton cœur bat…
+
+50
+00:02:20,300 --> 00:02:22,700
+… la partie continue.
+
+51
+00:02:22,800 --> 00:02:23,700
+APPUIE SUR START.
+
+52
+00:02:23,800 --> 00:02:26,200
+C'EST PAS GAME OVER
+
+53
+00:02:26,400 --> 00:02:28,800
+C'EST PAS GAME OVER
+
+54
+00:02:28,900 --> 00:02:31,300
+C'EST PAS GAME OVER
+
+55
+00:02:31,300 --> 00:02:33,700
+C'EST PAS GAME OVER
+
+56
+00:02:34,400 --> 00:02:36,800
+C'EST PAS GAME OVER
+
+57
+00:02:36,780 --> 00:02:38,150
+C'EST PAS GAME OVER
+
+58
+00:02:38,080 --> 00:02:39,550
+Tant que j'respire encore
+
+59
+00:02:39,480 --> 00:02:41,850
+Une seule vie, frère, alors je joue la mienne à mort
+
+60
+00:02:41,780 --> 00:02:43,250
+C'EST PAS GAME OVER
+
+61
+00:02:43,180 --> 00:02:44,450
+J'ai pas fini mon histoire
+
+62
+00:02:44,380 --> 00:02:47,050
+Chaque chute, c'est un niveau, chaque boss, c'est ma victoire
+
+63
+00:02:46,980 --> 00:02:49,850
+Pas de continue, pas de triche, pas de code secret
+
+64
+00:02:49,780 --> 00:02:52,250
+Juste mon cœur, ma sueur et les rêves que j'ai faits
+
+65
+00:02:52,180 --> 00:02:53,350
+C'EST PAS GAME OVER (NON, NON)
+
+66
+00:02:53,280 --> 00:02:56,550
+JAMAIS ! Le meilleur niveau… c'est maintenant
+
+67
+00:03:04,000 --> 00:03:05,000
+Level complete.
+
+68
+00:03:05,100 --> 00:03:08,500
+New high score.
+
+69
+00:03:15,000 --> 00:03:19,000
+Player one… continue ?
+
+70
+00:03:20,600 --> 00:03:23,600
+… Toujours.
+
