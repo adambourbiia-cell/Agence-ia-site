@@ -280,7 +280,7 @@
         form.reset();
       } catch (err) {
         msg.textContent = "L'envoi a échoué. Réessayez ou écrivez à vortex.twitch.live@gmail.com.";
-        label.textContent = 'Demander mon site';
+        label.textContent = 'Être recontacté';
         btn.disabled = false;
       }
     });
