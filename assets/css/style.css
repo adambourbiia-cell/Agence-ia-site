@@ -484,3 +484,90 @@ svg { display: block; }
   .local-text, .local-steps, .local-feats, .local-demo, .local-offer { padding: 72px 0; }
   .local-steps__grid, .local-feats__grid { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   Refonte visuelle (déc. 2026) — titres Schibsted Grotesk,
+   aplats francs à la place des halos et dégradés lumineux.
+   ========================================================= */
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 500 800; font-display: swap; src: url(../fonts/schibsted-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 500 800; font-display: swap; src: url(../fonts/schibsted-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --display: "Schibsted Grotesk", "Inter", sans-serif; --teal: #1597a8; --teal-2: #2bbccd; --teal-dark: #0f7684; --panel: #141b27; }
+/* le logo garde sa police de marque */
+.logo { font-family: "Syne", "Inter", sans-serif; }
+/* titres : une seule couleur, plus serrés */
+.title, .hero__title, .local-title, .local-h2, .contact__title, .project__text h3 { font-weight: 800; letter-spacing: -0.035em; }
+.title em, .title--light em, .hero__title em, .contact__title em, .local-title em { color: inherit; }
+/* boutons pleins, sans reflet ni halo */
+.btn--primary { background: var(--teal); border-color: transparent; box-shadow: none; }
+.btn--primary::after { display: none; }
+.btn--primary:hover { background: var(--teal-dark); box-shadow: none; }
+.scroll-progress span, .steps__line i { background: var(--teal-2); }
+/* fonds : aplats au lieu des halos */
+.scard { background: var(--panel); }
+.scard::before { display: none; }
+.scard:hover { box-shadow: 0 24px 50px -28px rgba(0,0,0,.6); }
+.plan--dark { background: var(--panel); }
+.plan--maint { background: #0f2c35; }
+.work::before, .method::before, .contact::before, .contact__side::before { display: none; }
+.contact__box { background: var(--panel); }
+.contact__side { background: #0f2c35; }
+.local-offer { background: var(--panel); }
+.step__num { background: var(--bg-2); box-shadow: none; }
+.project__visual:hover .project__frame { box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); }
+
+/* ---------- Accueil : hero en deux colonnes avec les produits ---------- */
+.hero--v2 { min-height: 0; padding: 150px 0 0; }
+.hero--v2 .hero__content { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.12fr); gap: 48px; align-items: center; text-align: left; }
+.hero--v2 .hero__text { display: flex; flex-direction: column; align-items: flex-start; }
+.hero--v2 .hero__title { font-size: clamp(38px, 4.3vw, 58px); line-height: 1.03; max-width: 640px; }
+.hero--v2 .hero__lead { max-width: 540px; }
+.hero--v2 .hero__ctas { justify-content: flex-start; }
+.hero--v2 .hero__stats { border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 22px; margin-top: 40px; gap: 36px; }
+.hero--v2 .hstat { padding: 0; text-align: left; }
+.hero--v2 .hstat + .hstat { border-left: 0; }
+.hero--v2 .hstat:hover { background: none; }
+.hero--v2 .hstat strong { color: #fff; font-size: 32px; }
+.hero--v2 .pill__dot { animation: none; }
+
+.hv { position: relative; padding: 40px 0 56px 40px; margin-right: -12px; }
+.hv__site { position: relative; border-radius: 14px; overflow: hidden; background: #0b0f16; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 80px -36px rgba(0,0,0,.85); }
+.hv__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12px; color: #8a94a5; background: #111722; }
+.hv__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.hv__bar span { margin-left: 10px; }
+.hv__site img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.hv__card { position: absolute; width: min(290px, 64%); padding: 16px 18px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 24px 50px -18px rgba(0,0,0,.7); }
+.hv__card--call { left: 0; bottom: 0; }
+.hv__card--rev { right: -18px; top: 0; }
+.hv__head { display: flex; align-items: center; gap: 10px; }
+.hv__ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #e3f5f7; color: var(--teal-dark); flex: none; }
+.hv__ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hv__head b { display: block; font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.hv__head small { display: block; font-size: 12px; color: var(--ink-muted); }
+.hv__card p { margin-top: 10px; padding: 9px 12px; border-radius: 10px 10px 10px 3px; background: #f1f3f6; font-size: 13.5px; line-height: 1.45; color: #2a3140; }
+.hv__stars { margin-top: 10px; display: flex; gap: 3px; color: #f5b301; }
+.hv__stars svg { width: 18px; height: 18px; fill: currentColor; }
+.hv__btn { margin-top: 10px; display: block; text-align: center; padding: 9px 12px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+
+.hero--v2 .sectors { position: relative; left: auto; bottom: auto; transform: none; width: min(900px, 92vw); margin: 70px auto 0; padding: 22px 0; border-top: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.hero--v2 .sectors__track span { font-size: 18px; color: rgba(255,255,255,.38); }
+.js .hero--v2 .sectors[data-reveal] { transform: translateY(26px); }
+.js .hero--v2 .sectors[data-reveal].is-visible { transform: none; }
+
+
+@media (max-width: 1000px) {
+  .hero--v2 .hero__content { grid-template-columns: 1fr; gap: 40px; }
+  .hv { max-width: 560px; padding-left: 0; }
+  .hv__card--rev { right: 0; }
+}
+@media (max-width: 760px) {
+  .hero--v2 { padding-top: 120px; }
+  .hero--v2 .hero__stats { gap: 22px; }
+  .hero--v2 .hstat strong { font-size: 26px; }
+  .hv { padding: 0; margin: 0; }
+  .hv__card { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; padding: 14px 16px; }
+  .hv { display: flex; flex-direction: column; }
+  .hv__card--call { order: 1; margin: -34px 12px 0; }
+  .hv__card--rev { order: 2; }
+  .hv__card--rev { margin: 12px 12px 0; }
+  .hv__card p { font-size: 13px; }
+}

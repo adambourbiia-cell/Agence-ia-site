@@ -31,10 +31,10 @@
   <meta name="twitter:description" content="Assistante téléphonique IA, avis Google automatisés et sites web créés avec l'IA, à Lyon.">
   <meta name="twitter:image" content="https://vortex-agence.fr/assets/img/og-image.jpg">
 
-  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=3b9ea1b4">
-  <link rel="stylesheet" href="assets/css/style.css?v=24de26df">
+  <link rel="stylesheet" href="assets/css/style.css?v=224f1ea9">
 
   <script type="application/ld+json">
   {
@@ -91,10 +91,9 @@
 
   <main id="top">
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <canvas class="hero__stars" aria-hidden="true"></canvas>
-      <div class="hero__grid" aria-hidden="true"></div>
+    <section class="hero hero--v2">
       <div class="container hero__content">
+        <div class="hero__text">
         <div class="pill" data-reveal>
           <span class="pill__dot"></span>
           Agence IA à <strong>Lyon</strong>
@@ -112,11 +111,22 @@
           <div class="hstat"><strong><span data-count="0">0</span>&nbsp;€</strong><span>pour voir sa maquette</span></div>
           <div class="hstat"><strong><span data-count="24">0</span>&nbsp;h</strong><span>pour vous répondre</span></div>
         </div>
-      </div>
-
-      <div class="horizon" aria-hidden="true">
-        <div class="horizon__planet"></div>
-        <div class="horizon__glow"></div>
+        </div>
+        <div class="hv" aria-hidden="true" data-reveal style="--d:.5s">
+          <div class="hv__site">
+            <div class="hv__bar"><i></i><i></i><i></i><span>cuivre-and-co · site créé par Vortex</span></div>
+            <img src="assets/img/demo-cuivre.jpg" width="1200" height="750" alt="" fetchpriority="high" decoding="async">
+          </div>
+          <div class="hv__card hv__card--rev">
+            <div class="hv__head"><span class="hv__ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span><b>Vortex Avis</b><small>Demande d'avis envoyée au client</small></span></div>
+            <div class="hv__stars"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></div>
+            <span class="hv__btn">Laisser un avis sur Google</span>
+          </div>
+          <div class="hv__card hv__card--call">
+            <div class="hv__head"><span class="hv__ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>AI Répondeur</b><small>Exemple · appel pris à 21 h 14</small></span></div>
+            <p>« Fuite sous l'évier, merci de me rappeler demain vers 8 h. » — résumé envoyé par SMS</p>
+          </div>
+        </div>
       </div>
 
       <div class="sectors" data-reveal style="--d:.8s">
@@ -135,9 +145,9 @@
           <p class="muted muted--dark" data-reveal style="--d:.2s">Trois outils pour voir, tout de suite, ce qu'on peut faire pour votre entreprise.</p>
         </div>
         <div class="freebies__grid">
-          <a class="fb" href="/mon-site/" data-reveal><span class="fb__e">🎨</span><b>Voyez votre futur site</b><p>Tapez le nom de votre entreprise : votre site s'affiche à votre nom, en 10 secondes.</p><span class="fb__go">Essayer →</span></a>
-          <a class="fb" href="/audit/" data-reveal style="--d:.08s"><span class="fb__e">🔎</span><b>Audit Google gratuit</b><p>10 questions pour savoir si vos clients vous trouvent. Score sur 100 et conseils.</p><span class="fb__go">Faire le test →</span></a>
-          <a class="fb" href="/repondeur/demo/" data-reveal style="--d:.16s"><span class="fb__e">🎙️</span><b>Parlez à notre IA</b><p>Appelez notre assistante téléphonique : elle répond, comprend et prend le message.</p><span class="fb__go">Tester la démo →</span></a>
+          <a class="fb" href="/mon-site/" data-reveal><span class="fb__e" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h6M7 16h4"/></svg></span><b>Voyez votre futur site</b><p>Tapez le nom de votre entreprise : votre site s'affiche à votre nom, en 10 secondes.</p><span class="fb__go">Essayer →</span></a>
+          <a class="fb" href="/audit/" data-reveal style="--d:.08s"><span class="fb__e" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 12.5v-2M11 12.5v-4M13.5 12.5v-1"/></svg></span><b>Audit Google gratuit</b><p>10 questions pour savoir si vos clients vous trouvent. Score sur 100 et conseils.</p><span class="fb__go">Faire le test →</span></a>
+          <a class="fb" href="/repondeur/demo/" data-reveal style="--d:.16s"><span class="fb__e" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><b>Parlez à notre IA</b><p>Appelez notre assistante téléphonique : elle répond, comprend et prend le message.</p><span class="fb__go">Tester la démo →</span></a>
         </div>
       </div>
     </section>
@@ -145,9 +155,10 @@
       .freebies { padding: 100px 0; background: var(--bg); border-top: 1px solid var(--line); }
       .freebies__grid { display: grid; gap: 16px; margin-top: 40px; }
       @media (min-width: 860px) { .freebies__grid { grid-template-columns: repeat(3, 1fr); } }
-      .fb { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(160deg, rgba(34,193,211,.1), var(--bg-2) 55%); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px 24px; transition: transform .3s var(--ease-out), border-color .3s; }
+      .fb { display: flex; flex-direction: column; gap: 8px; background: var(--panel, #141b27); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px 24px; transition: transform .3s var(--ease-out), border-color .3s; }
       .fb:hover { transform: translateY(-4px); border-color: var(--teal-2); }
-      .fb__e { font-size: 34px; }
+      .fb__e { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: rgba(43,188,205,.12); color: var(--teal-2); margin-bottom: 6px; }
+      .fb__e svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
       .fb b { font-family: var(--display); font-size: 22px; line-height: 1.2; }
       .fb p { color: var(--muted); font-size: 15.5px; }
       .fb__go { margin-top: auto; padding-top: 8px; color: var(--teal-2); font-weight: 700; }
