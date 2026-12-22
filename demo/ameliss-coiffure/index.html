@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Améli'ss Coiffure, maquette de site</title>
+<meta name="claude:search" content="Maquette de site très animée pour un salon de coiffure. Une chevelure en 3D, vue de dos, se lisse, se coupe, se colore puis se noue en chignon quand on fait défiler la page. On essaie ensuite sa prochaine coiffure en réglant longueur, ondulation et couleur. Prestations, horaires et adresse suivent. Bleu lavande, cuivre et prune.">
+<meta name="description" content="Maquette de site proposée par Vortex pour Améli'ss Coiffure, salon femme, homme et enfant à Grigny.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#231338">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4c0ff'/%3E%3Cpath d='M9 4c9 5-5 11 3 24M16 4c9 5-5 11 3 24M23 4c9 5-5 11 3 24' stroke='%23b8481c' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="yeseva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="bar"><span>Maquette préparée par Vortex pour Améli'ss Coiffure</span></p>
+<header class="nav">
+  <a class="logo" href="#haut">Améli'ss</a>
+  <nav aria-label="Navigation"><a href="#essayer" data-go="5.75">Essayer</a><a href="#prestations">Prestations</a><a href="#venir">Venir au salon</a></nav>
+  <a class="btn" href="tel:+33478730079">04 78 73 00 79</a>
+</header>
+<main id="haut">
+  <h1 class="sr">Améli'ss Coiffure, salon femme, homme et enfant à Grigny</h1>
+  <section class="track" id="track">
+    <div class="pin" id="pin">
+      <div class="giant" id="giant" aria-hidden="true"><span>Améli</span><span>'ss</span></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="hero" id="hero"><p>Salon de coiffure à Grigny.<br>Femme, homme et enfant.</p><span>Faites défiler, on vous coiffe</span></div>
+      <article class="beat" data-in="1" data-out="1.95"><h2>On lisse</h2><p>Lissage brésilien et botox capillaire, pour des cheveux qui tombent droit et qui brillent.</p></article>
+      <article class="beat r" data-in="2.12" data-out="2.98"><h2>On coupe</h2><p>Femme, homme, enfant. Juste les pointes, ou le grand changement.</p></article>
+      <article class="beat" data-in="3.16" data-out="4.05"><h2>On colore</h2><p>Couleur, mèches ou ombré. Regardez, ça descend des racines jusqu'aux pointes.</p></article>
+      <article class="beat r" data-in="4.32" data-out="5.12"><h2>On attache</h2><p>Un chignon pour un mariage, une soirée, ou juste parce que c'est beau.</p></article>
+      <form class="try" id="essayer" onsubmit="return false">
+        <h2>Essayez la vôtre</h2>
+        <label for="lon">Longueur</label><input id="lon" type="range" min="0" max="100" value="78">
+        <label for="ond">Ondulation</label><input id="ond" type="range" min="0" max="100" value="45">
+        <fieldset><legend>Couleur</legend><div id="sw"></div></fieldset>
+        <div class="tog"><button type="button" id="omb" aria-pressed="false">Ombré</button><button type="button" id="mec" aria-pressed="true">Mèches</button><button type="button" id="chi" aria-pressed="false">Chignon</button></div>
+        <p class="res" id="res" aria-live="polite"></p>
+        <a class="btn" href="tel:+33478730079">Appeler le salon pour en parler</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="prest" id="prestations">
+    <div class="wrap">
+      <h2>Tout ce qu'on fait au salon</h2>
+      <div class="cols">
+        <div><h3>Tous les jours</h3><ul><li>Coupe femme</li><li>Coupe homme</li><li>Coupe enfant</li><li>Brushing</li></ul></div>
+        <div><h3>Couleur</h3><ul><li>Coloration</li><li>Mèches</li><li>Balayage</li><li>Ombré</li></ul></div>
+        <div><h3>Soin et forme</h3><ul><li>Lissage brésilien</li><li>Botox capillaire</li><li>Permanente</li><li>Chignon</li></ul></div>
+      </div>
+      <p class="prix">Le prix dépend de votre longueur et de votre envie. Appelez, on vous le dit tout de suite.</p>
+    </div>
+  </section>
+
+  <section class="venir" id="venir">
+    <div class="wrap">
+      <div>
+        <h2>68 rue Pasteur, à Grigny</h2>
+        <p class="etat" id="etat"></p>
+        <div class="acts"><a class="btn" href="tel:+33478730079">Appeler le 04 78 73 00 79</a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=68+rue+Pasteur+69520+Grigny">Itinéraire</a></div>
+        <p class="soc"><a href="https://www.instagram.com/amelisscoiffure/">Instagram</a><a href="https://www.facebook.com/p/Am%C3%A9liss-coiffure-100046504526148/">Facebook</a></p>
+      </div>
+      <dl id="hours"></dl>
+    </div>
+  </section>
+</main>
+<footer><p>Maquette de démonstration réalisée par <a href="https://vortex-agence.fr">Vortex</a>. Ce n'est pas encore le site officiel du salon.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
