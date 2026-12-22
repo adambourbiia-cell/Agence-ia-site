@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassure — chocolatier à Lyon (démo Vortex)</title>
+<meta name="claude:search" content="Site de démonstration très animé pour un chocolatier fictif. On fait défiler la page : une tablette de chocolat en 3D tourne, on maintient un bouton pour la casser, les éclats volent, le chocolat fond sur l'écran, puis on choisit ses tablettes et on réserve. Couleurs vives, grandes lettres d'affiche.">
+<meta name="description" content="Démonstration Vortex : le site animé d'un chocolatier, avec tablette 3D à casser, collection et réservation en boutique.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff9db0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b0d0a'/%3E%3Cpath d='M17 5l-5 9 6 3-4 10' stroke='%23ff9db0' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="abril.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#haut">Cassure</a>
+  <nav aria-label="Navigation">
+    <a href="#collection">Tablettes</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#boutique">Boutique</a>
+  </nav>
+  <button id="son" class="chip" type="button" aria-pressed="true">Son activé</button>
+  <a href="#boutique" class="chip fill" id="panier">Réserver</a>
+</header>
+
+<div class="stage" aria-hidden="true">
+  <div class="ground" id="ground"></div>
+  <div class="giant" id="giant">Cassure</div>
+  <canvas id="gl"></canvas>
+</div>
+
+<main id="haut">
+  <section class="track" id="track">
+    <div class="pin">
+      <div class="hero" id="hero">
+        <h1>Le chocolat qui s'écoute.</h1>
+        <div><p>Tablettes fabriquées à la main à Lyon.</p><span class="down">Faites défiler</span></div>
+      </div>
+
+      <p class="beat" data-in="1.0" data-out="1.85" data-pos="tl">Un bon chocolat,</p>
+      <p class="beat" data-in="1.25" data-out="1.95" data-pos="bl">ça brille.</p>
+      <p class="beat" data-in="2.05" data-out="2.95" data-pos="tr">Et surtout,</p>
+      <p class="beat big" data-in="2.3" data-out="3.05" data-pos="br">ça claque.</p>
+
+      <div class="hold" id="hold">
+        <p>À vous de l'entendre.</p>
+        <button id="holdBtn" type="button" aria-label="Maintenir pour casser la tablette">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="1"/></svg>
+          <span>Maintenez</span>
+        </button>
+      </div>
+
+      <p class="beat big center" data-in="4.3" data-out="4.95" data-pos="c">Clac&nbsp;!</p>
+
+      <div class="fact" data-k="0"><b>72&nbsp;%</b><span>de cacao, et rien pour le cacher</span></div>
+      <div class="fact" data-k="1"><b>3&nbsp;jours</b><span>de conchage, pour la douceur</span></div>
+      <div class="fact" data-k="2"><b>0</b><span>arôme ajouté, dans aucune tablette</span></div>
+
+      <p class="beat big center light" data-in="8.1" data-out="8.95" data-pos="c">Puis il fond.</p>
+
+      <div class="shop" id="shop"></div>
+    </div>
+    <span id="collection" class="anchor"></span>
+  </section>
+
+  <section class="band atelier" id="atelier">
+    <div class="wrap">
+      <h2>Pourquoi il claque</h2>
+      <p class="lead">Tout se joue à quelques degrés. On chauffe, on refroidit, on réchauffe : le beurre de cacao se range en cristaux serrés. C'est ce qui donne la brillance, et la cassure nette.</p>
+      <div class="curve">
+        <svg viewBox="0 0 1000 420" id="curve" role="img" aria-label="Courbe de tempérage du chocolat noir : 50 degrés, puis 28 degrés, puis 31 degrés">
+          <path class="area" d="M0 330 C90 330 130 60 260 60 C410 60 430 335 590 335 C720 335 740 278 1000 278 V420 H0Z"/>
+          <path class="line" id="line" pathLength="1" d="M0 330 C90 330 130 60 260 60 C410 60 430 335 590 335 C720 335 740 278 1000 278"/>
+          <circle id="drop" r="15"/>
+        </svg>
+        <div class="pt" style="left:26%;top:14%"><b>50°</b><span>On fait fondre</span></div>
+        <div class="pt low" style="left:59%;top:80%"><b>28°</b><span>On refroidit en remuant</span></div>
+        <div class="pt" style="left:87%;top:66%"><b>31°</b><span>On moule tout de suite</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band boutique" id="boutique">
+    <div class="wrap two">
+      <div>
+        <h2>Réservez, on vous les garde</h2>
+        <p class="lead">Vous payez en boutique, au moment de les récupérer.</p>
+        <dl>
+          <div><dt>Mardi au vendredi</dt><dd>10 h – 19 h</dd></div>
+          <div><dt>Samedi</dt><dd>9 h – 19 h 30</dd></div>
+          <div><dt>Dimanche et lundi</dt><dd>Fermé</dd></div>
+        </dl>
+        <p class="where">12 rue de la Fève, Lyon<br><a href="tel:0400000000">04 00 00 00 00</a></p>
+      </div>
+      <form id="form" novalidate>
+        <div class="basket" id="basket"></div>
+        <label for="f-nom">Votre nom</label>
+        <input id="f-nom" name="nom" autocomplete="name" required>
+        <label for="f-tel">Votre téléphone</label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel" required>
+        <label for="f-jour">Jour de retrait</label>
+        <select id="f-jour" name="jour"><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option selected>Samedi</option></select>
+        <button type="submit">Réserver mes tablettes</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">Cassure</div>
+  <p>Site de démonstration : chocolatier, prix et adresse sont fictifs. <a href="https://vortex-agence.fr/#contact">Réalisé par Vortex, je veux un site comme ça</a></p>
+</footer>
+<script src="/demo/perso.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

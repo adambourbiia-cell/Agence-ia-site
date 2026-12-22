@@ -14,6 +14,7 @@
     artisan: { brand: ['Cuivre & Co'], city: ['Lyon'], logos: ['.logo > span', '.logo--foot > span'], accent: ['--yellow', '--yellow-2'] },
     restaurant: { brand: ['Le Brasier'], alt: [['au Brasier', 'chez ' + name], ['Au Brasier', 'Chez ' + name]], city: ['Lyon'], logos: [], brandEls: ['.brand'], accent: ['--ember', '--ember-2'] },
     coiffure: { brand: ["l'Atelier Lune", 'Atelier Lune'], city: ['Lyon'], logos: ['.logo > span', '.logo--foot > span'], accent: ['--rose', '--rose-2'] },
+    chocolat: { brand: ['Cassure'], city: ['Lyon'], logos: [], accent: ['--rasp'] },
     garage: { brand: ['Delta Auto'], city: ['Vénissieux', 'Lyon'], logos: ['.logo__txt'], accent: ['--orange', '--orange-2'] },
   };
   const key = (location.pathname.match(/\/demo\/([a-z]+)\//) || [])[1];
